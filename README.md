@@ -4,6 +4,19 @@ A workspace of themed, reusable Flutter UI kits. Each kit is its own package
 under `packages/`, with its own example gallery app, and all kits share one
 lint configuration and the conventions below.
 
+## Shared widgets, swappable kits
+
+[`flutter_kit_core`](packages/flutter_kit_core) is one widget library
+(`KitButton`, `KitInput`, `KitSelect`, `KitDialog`, ...) that every kit can
+paint. Apps use those widgets and choose a kit with one theme argument,
+`KitApp(theme: Retro95Kit.classic())` or `KitApp(theme: GlassKit.light())`,
+and can switch at runtime. Sizes and spacing are defined once in the core
+library, so a switch never moves anything on screen. Retro95 and Glass ship
+kit themes today; the other kits will follow. Each kit's own `Retro95*`,
+`Glass*` (and so on) widgets remain as optional, kit-specific extras.
+
+Run the gallery with `cd packages/flutter_kit_core/example && flutter run`.
+
 | Kit | Style | Package |
 | --- | --- | --- |
 | Brutalist | Thick ink outlines, hard offset shadows, loud flat colors | [`flutter_kit_brutalist`](packages/flutter_kit_brutalist) |

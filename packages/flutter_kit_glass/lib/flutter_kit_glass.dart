@@ -10,6 +10,7 @@ export 'src/foundation/glass_background.dart';
 export 'src/foundation/glass_icon.dart';
 export 'src/foundation/glass_interaction.dart';
 export 'src/foundation/glass_surface.dart';
+export 'src/kit/glass_kit.dart';
 export 'src/theme/glass_theme.dart';
 export 'src/theme/glass_theme_data.dart';
 export 'src/widgets/glass_button.dart';

@@ -7,6 +7,7 @@ library;
 export 'src/foundation/bevel.dart';
 export 'src/foundation/glyphs.dart';
 export 'src/foundation/icons.dart';
+export 'src/kit/retro95_kit.dart';
 export 'src/theme/retro95_theme.dart';
 export 'src/widgets/app.dart';
 export 'src/widgets/button.dart';
