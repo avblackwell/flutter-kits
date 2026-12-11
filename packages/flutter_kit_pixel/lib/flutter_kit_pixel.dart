@@ -1,0 +1,20 @@
+/// An original pixel art / 8-bit game UI kit for Flutter.
+///
+/// Wrap your app in a [PixelTheme] and use the `Pixel*` widgets. The kit is
+/// built on `package:flutter/widgets.dart` and needs no Material ancestor.
+library;
+
+export 'src/foundation/pixel_decoration.dart';
+export 'src/foundation/pixel_icon.dart';
+export 'src/foundation/pixel_interaction.dart';
+export 'src/theme/pixel_theme.dart';
+export 'src/widgets/pixel_button.dart';
+export 'src/widgets/pixel_progress.dart';
+export 'src/widgets/pixel_slider.dart';
+export 'src/widgets/pixel_tabs.dart';
+export 'src/widgets/pixel_text_field.dart';
+export 'src/widgets/pixel_toggles.dart';
+export 'src/widgets/pixel_dialog.dart';
+export 'src/widgets/pixel_extras.dart';
+export 'src/widgets/pixel_list.dart';
+export 'src/widgets/pixel_menu.dart';

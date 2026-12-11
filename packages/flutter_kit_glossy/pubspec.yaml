@@ -1,0 +1,21 @@
+name: flutter_kit_glossy
+resolution: workspace
+description: >-
+  A glossy 2000s-style Flutter UI kit: candy-gel buttons, reflections, soft
+  drop shadows and brushed metal panels, all drawn in code and themeable via a
+  ThemeExtension.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.10.0
+  flutter: ">=3.38.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

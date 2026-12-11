@@ -1,0 +1,22 @@
+name: flutter_kit_monochrome_example
+resolution: workspace
+description: Gallery app for flutter_kit_monochrome.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_kit_monochrome:
+    path: ../
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: false

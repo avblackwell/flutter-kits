@@ -1,0 +1,19 @@
+name: flutter_kit_pixel_example
+resolution: workspace
+description: Gallery app showing every widget in flutter_kit_pixel.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_kit_pixel:
+    path: ../
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

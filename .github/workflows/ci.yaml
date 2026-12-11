@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: flutter pub get
+      - run: dart format --output=none --set-exit-if-changed packages
+      - run: flutter analyze
+      - name: Test every package
+        run: |
+          for dir in $(find packages -name pubspec.yaml -not -path '*/build/*' -exec dirname {} \;); do
+            if [ -d "$dir/test" ]; then
+              (cd "$dir" && flutter test) || exit 1
+            fi
+          done

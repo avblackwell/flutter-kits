@@ -1,0 +1,23 @@
+name: flutter_kit_industrial
+resolution: workspace
+description: >-
+  An industrial control panel UI kit for Flutter: gauges, indicator lamps,
+  rocker and selector switches, annunciators, alarm banners, process value
+  readouts, trends and a full set of themed core controls. Built on
+  package:flutter/widgets.dart only, with no Material dependency.
+version: 0.1.0
+publish_to: none
+topics: [ui-kit, widgets, gauges, hmi, design-system]
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

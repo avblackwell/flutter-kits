@@ -1,0 +1,22 @@
+name: flutter_kit_clay
+resolution: workspace
+description: >-
+  A soft clay UI kit for Flutter: puffy, pastel, embossed and debossed
+  widgets built on the widgets layer, with no Material dependency.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:

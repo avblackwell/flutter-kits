@@ -1,0 +1,20 @@
+name: flutter_kit_cyberpunk
+resolution: workspace
+description: >-
+  A Cyberpunk HUD UI kit for Flutter: neon-on-black widgets with chamfered
+  corners, glitch and scanline effects. Built on the widgets layer only.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter

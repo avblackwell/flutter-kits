@@ -1,0 +1,20 @@
+name: flutter_kit_monochrome
+resolution: workspace
+description: >-
+  A 1-bit monochrome desktop UI kit for Flutter: dithered shading, pinstripe
+  title bars, crisp black-and-white controls. Built on the widgets layer only.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

@@ -1,0 +1,27 @@
+name: flutter_kit_pixel
+resolution: workspace
+description: >-
+  An original pixel art / 8-bit game UI kit for Flutter: chunky pixel frames,
+  health bars, typewriter dialog boxes and a bundled bitmap-style font.
+  Built on package:flutter/widgets.dart with no Material dependency.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  fonts:
+    - family: PixelKitMono
+      fonts:
+        - asset: fonts/PixelKitMono.ttf

@@ -1,0 +1,30 @@
+name: cyberpunk_gallery
+resolution: workspace
+description: Example gallery for flutter_kit_cyberpunk, showing every widget.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_kit_cyberpunk:
+    path: ../
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  # Space Mono is licensed under the SIL Open Font License 1.1
+  # (assets/fonts/SpaceMono-OFL.txt). It is bundled only in this example, to
+  # show how to give the kit a font; the kit itself ships no fonts.
+  fonts:
+    - family: SpaceMono
+      fonts:
+        - asset: assets/fonts/SpaceMono-Regular.ttf
+        - asset: assets/fonts/SpaceMono-Bold.ttf
+          weight: 700

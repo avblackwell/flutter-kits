@@ -1,0 +1,28 @@
+name: flutter_kit_eink
+resolution: workspace
+description: >-
+  An e-ink / paper styled UI kit for Flutter: high contrast, no animation,
+  serif type and hairline rules. Built on package:flutter/widgets.dart only.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  fonts:
+    - family: Literata
+      fonts:
+        - asset: fonts/Literata-Variable.ttf
+        - asset: fonts/Literata-Italic-Variable.ttf
+          style: italic

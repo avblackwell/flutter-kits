@@ -1,0 +1,29 @@
+name: flutter_kit_terminal_example
+resolution: workspace
+description: Gallery app for flutter_kit_terminal.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_kit_terminal:
+    path: ../
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  # DejaVu Sans Mono (free licence, see fonts/DEJAVU_LICENSE.txt). Bundled so
+  # the gallery is monospace on the web, where CanvasKit cannot use system fonts.
+  fonts:
+    - family: DejaVu Sans Mono
+      fonts:
+        - asset: fonts/DejaVuSansMono.ttf
+        - asset: fonts/DejaVuSansMono-Bold.ttf
+          weight: 700

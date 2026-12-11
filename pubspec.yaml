@@ -1,0 +1,38 @@
+name: flutter_ui_kits_workspace
+description: Workspace root for the Flutter UI kits. Each kit is its own package under packages/.
+publish_to: none
+
+environment:
+  sdk: ^3.10.0
+
+# Pub workspaces (Dart 3.6+): one shared lockfile and analysis context for all kits.
+workspace:
+  - packages/flutter_kit_brutalist/example
+  - packages/flutter_kit_brutalist
+  - packages/flutter_kit_clay/example
+  - packages/flutter_kit_clay
+  - packages/flutter_kit_cyberpunk/example
+  - packages/flutter_kit_cyberpunk
+  - packages/flutter_kit_eink/example
+  - packages/flutter_kit_eink
+  - packages/flutter_kit_glass/example
+  - packages/flutter_kit_glass
+  - packages/flutter_kit_glossy/example
+  - packages/flutter_kit_glossy
+  - packages/flutter_kit_industrial/example
+  - packages/flutter_kit_industrial
+  - packages/flutter_kit_monochrome/example
+  - packages/flutter_kit_monochrome
+  - packages/flutter_kit_pixel/example
+  - packages/flutter_kit_pixel
+  - packages/flutter_kit_retro95/example
+  - packages/flutter_kit_retro95
+  - packages/flutter_kit_sketch/example
+  - packages/flutter_kit_sketch
+  - packages/flutter_kit_skeuomorphic/example
+  - packages/flutter_kit_skeuomorphic
+  - packages/flutter_kit_terminal/example
+  - packages/flutter_kit_terminal
+
+dev_dependencies:
+  flutter_lints: ^6.0.0

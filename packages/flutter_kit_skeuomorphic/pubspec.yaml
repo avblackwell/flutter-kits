@@ -1,0 +1,23 @@
+name: flutter_kit_skeuomorphic
+resolution: workspace
+description: >-
+  A skeuomorphic Flutter UI kit: stitched leather panels, paper sheets,
+  brushed metal plates, physical toggles, dials, faders and gauges, all drawn
+  in code and themed through SkeuoTheme.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:

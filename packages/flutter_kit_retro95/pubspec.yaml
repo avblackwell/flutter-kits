@@ -1,0 +1,20 @@
+name: flutter_kit_retro95
+description: >-
+  A retro 1990s desktop UI kit for Flutter: beveled buttons, windows with
+  title bars, menus, tabs, scrollbars, progress bars and more, all drawn in code.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.10.0
+  flutter: ">=3.38.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter

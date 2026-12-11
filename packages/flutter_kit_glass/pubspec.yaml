@@ -1,0 +1,28 @@
+name: flutter_kit_glass
+resolution: workspace
+description: >-
+  A frosted-glass UI kit for Flutter: translucent panels, blurred backdrops
+  and thin light borders. Built on the widgets layer only, with no Material
+  or Cupertino dependency.
+version: 0.1.0
+publish_to: none # Remove when publishing to pub.dev.
+topics:
+  - ui
+  - widgets
+  - design-system
+  - glassmorphism
+
+environment:
+  sdk: ^3.14.3
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:

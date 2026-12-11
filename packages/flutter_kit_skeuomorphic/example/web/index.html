@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!-- No <base> tag: assets load relative to this page, so the gallery works
+       from any folder. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Gallery of the flutter_kit_skeuomorphic Flutter UI kit.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Skeuomorphic Kit">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <title>Skeuomorphic Kit Gallery</title>
+  <meta name="claude:search" content="An interactive gallery of a skeuomorphic Flutter UI kit. Press leather and brass buttons, flip metal toggle switches, turn knurled dials, slide faders, type into paper slots and open menus and dialogs. Stitched leather panels, ruled paper and brushed metal on a wooden desk, with a tan and a dark ebony theme.">
+  <link rel="manifest" href="manifest.json">
+  <style>
+    html, body { margin: 0; height: 100%; background: #2b1d14; }
+    #loading { position: fixed; inset: 0; display: grid; place-items: center;
+      color: #f1ddb0; font: 600 16px/1.4 system-ui, sans-serif; }
+  </style>
+</head>
+<body>
+  <div id="loading">Loading the skeuomorphic gallery…</div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var el = document.getElementById('loading');
+      if (el) el.remove();
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

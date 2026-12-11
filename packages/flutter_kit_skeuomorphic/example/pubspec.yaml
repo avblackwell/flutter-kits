@@ -1,0 +1,21 @@
+name: skeuomorphic_gallery
+resolution: workspace
+description: Gallery app showing every widget in flutter_kit_skeuomorphic.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_kit_skeuomorphic:
+    path: ../
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:

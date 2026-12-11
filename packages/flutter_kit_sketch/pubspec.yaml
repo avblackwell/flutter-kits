@@ -1,0 +1,23 @@
+name: flutter_kit_sketch
+resolution: workspace
+description: >-
+  A hand-drawn sketch UI kit for Flutter: wobbly pencil outlines, hatched
+  fills and paper tones, drawn entirely in code. Great for prototypes and
+  wireframes.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
