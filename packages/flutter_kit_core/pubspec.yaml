@@ -1,0 +1,21 @@
+name: flutter_kit_core
+description: >-
+  The shared widget library behind every Flutter UI kit in this workspace.
+  Widgets own behavior and layout; a KitThemeData decides how they look, so
+  switching kits is a theme change.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.10.0
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter

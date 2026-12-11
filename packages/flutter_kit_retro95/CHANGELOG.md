@@ -1,3 +1,8 @@
+## Unreleased
+
+* Kit theme for the shared `flutter_kit_core` widgets: `Retro95Kit.classic()` and `Retro95Kit.highContrast()`. Depends on
+  `flutter_kit_core`.
+
 ## 0.1.0
 
 * Initial release: theme, app wrapper, button, checkbox, radio, text field,

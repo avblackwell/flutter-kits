@@ -1,3 +1,8 @@
+## Unreleased
+
+* Kit theme for the shared `flutter_kit_core` widgets: `GlassKit.light()` and `GlassKit.dark()`. Depends on
+  `flutter_kit_core`.
+
 ## 0.1.0
 
 * Initial release of the glass kit.
