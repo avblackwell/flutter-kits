@@ -1,5 +1,6 @@
 import 'package:flutter_kit_brutalist/flutter_kit_brutalist.dart';
 import 'package:flutter_kit_core/flutter_kit_core.dart';
+import 'package:flutter_kit_cyberpunk/flutter_kit_cyberpunk.dart';
 import 'package:flutter_kit_eink/flutter_kit_eink.dart';
 import 'package:flutter_kit_glass/flutter_kit_glass.dart';
 import 'package:flutter_kit_glossy/flutter_kit_glossy.dart';
@@ -62,7 +63,13 @@ enum GalleryKit {
   monochrome('Monochrome'),
 
   /// One-bit, white ink on black.
-  monochromeDark('Monochrome dark');
+  monochromeDark('Monochrome dark'),
+
+  /// Neon HUD.
+  cyberpunk('Cyberpunk'),
+
+  /// Neon HUD, acid palette.
+  cyberpunkAcid('Cyberpunk acid');
 
   const GalleryKit(this.label);
 
@@ -89,5 +96,7 @@ enum GalleryKit {
     GalleryKit.einkNight => EinkKit.night(),
     GalleryKit.monochrome => MonochromeKit.light(),
     GalleryKit.monochromeDark => MonochromeKit.dark(),
+    GalleryKit.cyberpunk => CyberKit.neon(),
+    GalleryKit.cyberpunkAcid => CyberKit.acid(),
   };
 }
