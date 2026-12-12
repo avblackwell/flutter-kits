@@ -244,3 +244,68 @@ class TerminalRulePainter extends CustomPainter {
       oldDelegate.style != style ||
       oldDelegate.strokeWidth != strokeWidth;
 }
+
+/// Paints a still CRT screen: the screen colour, scanlines and darkened
+/// edges.
+///
+/// This is the static part of `CrtScreen`, used by `TerminalKit` for the
+/// page background. It never animates; wrap an app in `CrtScreen` as well
+/// for flicker and a refresh band.
+class TerminalScreenPainter extends CustomPainter {
+  /// Creates a screen painter.
+  const TerminalScreenPainter({
+    required this.background,
+    this.scanlineOpacity = 0,
+    this.scanlineSpacing = 3,
+    this.vignette = 0,
+  });
+
+  /// The screen colour.
+  final Color background;
+
+  /// Darkness of the scanlines, from 0 (off) to 1.
+  final double scanlineOpacity;
+
+  /// Distance in logical pixels between scanlines.
+  final double scanlineSpacing;
+
+  /// Strength of the darkened edges, from 0 (off) to 1.
+  final double vignette;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (size.isEmpty) return;
+    final Rect bounds = Offset.zero & size;
+    canvas.drawRect(bounds, Paint()..color = background);
+    if (scanlineOpacity > 0 && scanlineSpacing > 0) {
+      final Paint line = Paint()
+        ..color = const Color(0xFF000000)
+            .withValues(alpha: scanlineOpacity.clamp(0.0, 1.0));
+      final double h = scanlineSpacing / 2;
+      for (double y = 0; y < size.height; y += scanlineSpacing) {
+        canvas.drawRect(Rect.fromLTWH(0, y + h, size.width, h), line);
+      }
+    }
+    if (vignette > 0) {
+      canvas.drawRect(
+        bounds,
+        Paint()
+          ..shader = RadialGradient(
+            radius: 0.9,
+            colors: <Color>[
+              const Color(0x00000000),
+              const Color(0xFF000000).withValues(alpha: vignette),
+            ],
+            stops: const <double>[0.7, 1.0],
+          ).createShader(bounds),
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(TerminalScreenPainter oldDelegate) =>
+      oldDelegate.background != background ||
+      oldDelegate.scanlineOpacity != scanlineOpacity ||
+      oldDelegate.scanlineSpacing != scanlineSpacing ||
+      oldDelegate.vignette != vignette;
+}
