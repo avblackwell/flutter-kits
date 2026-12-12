@@ -11,6 +11,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_kit_clay:
+    path: ../../flutter_kit_clay
   flutter_kit_core:
     path: ../
   flutter_kit_glass:
