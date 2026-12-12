@@ -3,6 +3,7 @@ import 'package:flutter_kit_core/flutter_kit_core.dart';
 import 'package:flutter_kit_eink/flutter_kit_eink.dart';
 import 'package:flutter_kit_glass/flutter_kit_glass.dart';
 import 'package:flutter_kit_glossy/flutter_kit_glossy.dart';
+import 'package:flutter_kit_monochrome/flutter_kit_monochrome.dart';
 import 'package:flutter_kit_pixel/flutter_kit_pixel.dart';
 import 'package:flutter_kit_retro95/flutter_kit_retro95.dart';
 import 'package:flutter_kit_terminal/flutter_kit_terminal.dart';
@@ -55,7 +56,13 @@ enum GalleryKit {
   eink('E-ink'),
 
   /// Ink on paper, night.
-  einkNight('E-ink night');
+  einkNight('E-ink night'),
+
+  /// One-bit ink on paper.
+  monochrome('Monochrome'),
+
+  /// One-bit, white ink on black.
+  monochromeDark('Monochrome dark');
 
   const GalleryKit(this.label);
 
@@ -80,5 +87,7 @@ enum GalleryKit {
     GalleryKit.brutalistDark => BrutalistKit.dark(),
     GalleryKit.eink => EinkKit.day(),
     GalleryKit.einkNight => EinkKit.night(),
+    GalleryKit.monochrome => MonochromeKit.light(),
+    GalleryKit.monochromeDark => MonochromeKit.dark(),
   };
 }
