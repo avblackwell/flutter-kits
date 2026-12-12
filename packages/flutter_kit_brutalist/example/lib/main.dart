@@ -11,10 +11,13 @@ void main() {
 /// the kit is built on the widgets layer alone.
 class BrutalistGalleryApp extends StatefulWidget {
   /// Creates the app.
-  const BrutalistGalleryApp({super.key, this.fontFamily});
+  const BrutalistGalleryApp({
+    super.key,
+    this.fontFamily = BrutalistThemeData.bundledFontFamily,
+  });
 
-  /// An optional font family for the whole kit. The default uses the
-  /// platform font.
+  /// The font family for the whole kit. The default is the bundled Space
+  /// Grotesk; pass null to use the platform font.
   final String? fontFamily;
 
   @override
