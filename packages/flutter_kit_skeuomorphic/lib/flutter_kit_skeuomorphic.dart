@@ -10,9 +10,13 @@
 /// )
 /// ```
 ///
+/// To use the shared, swappable widgets from `flutter_kit_core` instead,
+/// give `KitApp` the theme from `SkeuoKit.saddle()` or `SkeuoKit.ebony()`.
+///
 /// The kit depends only on `package:flutter/widgets.dart`.
 library;
 
+export 'src/kit/skeuo_kit.dart';
 export 'src/painting/textures.dart';
 export 'src/theme/skeuo_theme.dart';
 export 'src/theme/skeuo_theme_data.dart';

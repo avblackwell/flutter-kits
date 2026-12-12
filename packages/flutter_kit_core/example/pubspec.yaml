@@ -35,6 +35,8 @@ dependencies:
     path: ../../flutter_kit_retro95
   flutter_kit_sketch:
     path: ../../flutter_kit_sketch
+  flutter_kit_skeuomorphic:
+    path: ../../flutter_kit_skeuomorphic
   flutter_kit_terminal:
     path: ../../flutter_kit_terminal
 
