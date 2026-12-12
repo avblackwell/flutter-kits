@@ -1,3 +1,6 @@
+/// @docImport 'clay_theme.dart';
+library;
+
 import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/foundation.dart';

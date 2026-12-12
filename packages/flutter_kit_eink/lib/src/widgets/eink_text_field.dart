@@ -173,7 +173,6 @@ class _EinkTextFieldState extends State<EinkTextField>
       style: inputStyle,
       cursorColor: theme.ink,
       cursorWidth: 2,
-      cursorOpacityAnimates: false,
       backgroundCursorColor: theme.faintInk,
       selectionColor: theme.wash,
       selectionControls: emptyTextSelectionControls,

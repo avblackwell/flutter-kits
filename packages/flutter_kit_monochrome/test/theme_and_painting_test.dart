@@ -26,10 +26,7 @@ void main() {
     test(
       'lerp interpolates continuous values and switches discrete ones at 0.5',
       () {
-        const MonoThemeData a = MonoThemeData(
-          pixel: 1,
-          desktopPattern: MonoPattern.gray50,
-        );
+        const MonoThemeData a = MonoThemeData(pixel: 1);
         const MonoThemeData b = MonoThemeData(
           pixel: 3,
           desktopPattern: MonoPattern.brick,

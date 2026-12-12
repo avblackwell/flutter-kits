@@ -49,7 +49,6 @@ abstract final class PixelKit {
       typography: const KitTypography(
         fontFamily: fontFamily,
         monoFontFamily: fontFamily,
-        regular: FontWeight.w400,
         medium: FontWeight.w400,
         strong: FontWeight.w400,
       ),

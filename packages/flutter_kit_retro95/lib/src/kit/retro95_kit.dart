@@ -34,7 +34,6 @@ abstract final class Retro95Kit {
       motion: KitMotion.none,
       typography: KitTypography(
         fontFamily: p.textStyle.fontFamily,
-        regular: FontWeight.w400,
         medium: FontWeight.w400,
         strong: FontWeight.w700,
       ),

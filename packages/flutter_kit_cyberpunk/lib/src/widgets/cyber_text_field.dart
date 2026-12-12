@@ -194,7 +194,6 @@ class _CyberTextFieldState extends State<CyberTextField>
           shadows: theme.glow(color, strength: focused ? 0.8 : 0),
         ),
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
           children: <Widget>[
             if (widget.prefixGlyph != null) ...<Widget>[
               CyberGlyph(widget.prefixGlyph!, size: 16, color: color),

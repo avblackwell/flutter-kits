@@ -5,6 +5,9 @@
 /// `flutter_kit_glass`, ...) only ships a theme, so switching kits is a
 /// one-line change that never moves anything on screen: sizes and spacing
 /// come from [KitMetrics], which kits cannot change.
+/// @docImport 'src/foundation/metrics.dart';
+/// @docImport 'src/theme/kit_theme.dart';
+/// @docImport 'src/widgets/app.dart';
 library;
 
 export 'src/foundation/anchored.dart';

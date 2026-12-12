@@ -44,7 +44,6 @@ class EinkScrollbar extends StatelessWidget {
       minThumbLength: 32,
       fadeDuration: Duration.zero,
       timeToFade: Duration.zero,
-      pressDuration: Duration.zero,
       child: child,
     );
   }

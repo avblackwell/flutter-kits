@@ -1,3 +1,6 @@
+/// @docImport 'eink_theme_data.dart';
+library;
+
 import 'dart:ui' show FontVariation, lerpDouble;
 
 import 'package:flutter/foundation.dart';

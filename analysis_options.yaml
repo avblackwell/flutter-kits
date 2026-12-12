@@ -1,12 +1,31 @@
-# Shared lint rules for every kit in this workspace.
+# The one lint configuration for every kit in this workspace.
+#
+# Packages do not carry their own copy: the analyzer finds this file by
+# walking up from each package. Example apps add one small file that
+# includes this one and relaxes API docs (see packages/*/example).
+#
+# Base set: flutter_lints (which includes the Dart team's `lints`
+# recommended set). On top of it, the extra rules below. The last block is
+# borrowed from very_good_analysis: the rules from that set that catch real
+# problems here without fighting this repo's style (explicit local types,
+# relative imports inside a package).
 include: package:flutter_lints/flutter.yaml
 
 analyzer:
+  exclude:
+    - "**/build/**"
+    - "**/android/**"
+    - "**/ios/**"
+    - "**/linux/**"
+    - "**/macos/**"
+    - "**/web/**"
+    - "**/windows/**"
   language:
     strict-casts: true
     strict-inference: true
     strict-raw-types: true
   errors:
+    deprecated_member_use: error
     missing_required_param: error
     missing_return: error
 
@@ -15,6 +34,7 @@ linter:
     - always_declare_return_types
     - avoid_dynamic_calls
     - avoid_print
+    - avoid_unused_constructor_parameters
     - cancel_subscriptions
     - close_sinks
     - directives_ordering
@@ -23,12 +43,23 @@ linter:
     - prefer_const_declarations
     - prefer_const_literals_to_create_immutables
     - prefer_final_fields
+    - prefer_final_in_for_each
     - prefer_final_locals
     - prefer_single_quotes
     - public_member_api_docs
     - sort_child_properties_last
-    - sort_constructors_first
     - type_annotate_public_apis
     - unawaited_futures
     - unnecessary_lambdas
+    - unnecessary_parenthesis
+    - use_colored_box
+    - use_decorated_box
+    - use_named_constants
     - use_super_parameters
+    # Borrowed from very_good_analysis.
+    - avoid_redundant_argument_values
+    - comment_references
+    - discarded_futures
+    - no_default_cases
+    - noop_primitive_operations
+    - parameter_assignments

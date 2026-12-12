@@ -101,11 +101,11 @@ class _SketchSliderState extends State<SketchSlider> {
     ),
   };
 
-  double _snap(double v) {
-    v = v.clamp(widget.min, widget.max);
+  double _snap(double value) {
+    final double v = value.clamp(widget.min, widget.max);
     if (widget.divisions != null) {
       final double step = (widget.max - widget.min) / widget.divisions!;
-      v = widget.min + ((v - widget.min) / step).round() * step;
+      return widget.min + ((v - widget.min) / step).round() * step;
     }
     return v;
   }

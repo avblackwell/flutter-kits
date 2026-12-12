@@ -1,3 +1,6 @@
+/// @docImport '../theme/industrial_theme.dart';
+library;
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_kit_core/flutter_kit_core.dart';
 

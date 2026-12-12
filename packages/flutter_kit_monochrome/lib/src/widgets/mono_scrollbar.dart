@@ -1,3 +1,8 @@
+/// @docImport 'mono_common.dart';
+/// @docImport 'mono_list.dart';
+/// @docImport 'mono_window.dart';
+library;
+
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';

@@ -30,7 +30,6 @@ abstract final class CyberKit {
       brightness: Brightness.dark,
       skin: CyberSkin(c),
       motion: KitMotion(
-        fast: const Duration(milliseconds: 120),
         normal: c.motionDuration,
         slow: const Duration(milliseconds: 260),
       ),

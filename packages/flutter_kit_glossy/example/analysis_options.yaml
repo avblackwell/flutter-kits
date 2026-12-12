@@ -1,16 +1,6 @@
-analyzer:
-  exclude:
-    - build/**
-    - android/**
-    - ios/**
-    - web/**
-    - windows/**
-    - macos/**
-    - linux/**
-include: package:flutter_lints/flutter.yaml
+# Example apps follow the workspace lints, without the public API docs rule.
+include: ../../../analysis_options.yaml
 
 linter:
   rules:
-    - prefer_const_constructors
-    - prefer_final_locals
-    - prefer_single_quotes
+    public_member_api_docs: false

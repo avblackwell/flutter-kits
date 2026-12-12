@@ -67,7 +67,6 @@ abstract final class TerminalKit {
         fontFamilyFallback: t.textStyle.fontFamilyFallback,
         monoFontFamily: t.textStyle.fontFamily,
         regular: FontWeight.w500,
-        medium: FontWeight.w500,
         strong: FontWeight.w700,
       ),
       colors: KitColors(

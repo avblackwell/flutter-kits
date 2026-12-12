@@ -4,6 +4,8 @@
 /// Use [BrutalistKit] to theme the shared `Kit*` widgets from
 /// `flutter_kit_core`, or wrap your app in a [BrutalistTheme] for the
 /// kit's own `Brutal*` widgets.
+/// @docImport 'src/kit/brutalist_kit.dart';
+/// @docImport 'src/theme/brutalist_theme.dart';
 library;
 
 export 'src/foundation/brutal_box.dart';

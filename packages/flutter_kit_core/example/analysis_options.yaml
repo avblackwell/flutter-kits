@@ -1,0 +1,6 @@
+# Example apps follow the workspace lints, without the public API docs rule.
+include: ../../../analysis_options.yaml
+
+linter:
+  rules:
+    public_member_api_docs: false

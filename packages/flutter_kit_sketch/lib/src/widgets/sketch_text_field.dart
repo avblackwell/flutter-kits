@@ -1,3 +1,6 @@
+/// @docImport 'sketch_icon.dart';
+library;
+
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
@@ -254,7 +257,6 @@ class _SketchTextFieldState extends State<SketchTextField>
               ? const EdgeInsets.fromLTRB(2, 10, 2, 10)
               : const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
           child: Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
             children: <Widget>[
               if (widget.prefix != null) ...<Widget>[
                 widget.prefix!,

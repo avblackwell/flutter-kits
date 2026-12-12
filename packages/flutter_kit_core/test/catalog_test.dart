@@ -278,7 +278,6 @@ void main() {
               label: 'Open',
               onPressed: () => showKitSheet<void>(
                 context: context,
-                side: KitSheetSide.end,
                 builder: (BuildContext context) =>
                     const KitSheet(title: 'Edit profile', child: SizedBox()),
               ),
@@ -426,7 +425,7 @@ void main() {
                 KitCalendar.range(
                   range: range,
                   initialMonth: DateTime(2026, 3),
-                  today: DateTime(2026, 3, 1),
+                  today: DateTime(2026, 3),
                   onRangeChanged: (KitDateRange r) => setState(() => range = r),
                 ),
           ),

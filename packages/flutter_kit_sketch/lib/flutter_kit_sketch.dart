@@ -5,6 +5,8 @@
 /// `flutter_kit_core` in the sketch style instead, pass [SketchKit.paper] or
 /// [SketchKit.chalkboard] to `KitApp`. Everything is drawn in code with seeded wobble, so
 /// outlines look hand-made but stay stable between frames.
+/// @docImport 'src/kit/sketch_kit.dart';
+/// @docImport 'src/theme/sketch_theme.dart';
 library;
 
 export 'src/kit/sketch_kit.dart';

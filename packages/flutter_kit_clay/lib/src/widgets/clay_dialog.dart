@@ -1,3 +1,6 @@
+/// @docImport '../foundation/clay_glyph.dart';
+library;
+
 import 'package:flutter/widgets.dart';
 
 import '../foundation/clay_surface.dart';

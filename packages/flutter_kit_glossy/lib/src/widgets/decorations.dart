@@ -1,3 +1,6 @@
+/// @docImport 'button.dart';
+library;
+
 import 'package:flutter/widgets.dart';
 
 import '../painting/gel_painter.dart';

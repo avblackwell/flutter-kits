@@ -1,3 +1,6 @@
+/// @docImport '../effects/crt_screen.dart';
+library;
+
 import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/foundation.dart';

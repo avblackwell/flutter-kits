@@ -1,3 +1,7 @@
+/// @docImport '../widgets/mono_desktop.dart';
+/// @docImport '../widgets/mono_text_field.dart';
+library;
+
 import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/foundation.dart';

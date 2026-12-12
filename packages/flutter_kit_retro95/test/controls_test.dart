@@ -57,13 +57,7 @@ void main() {
       );
       expect(
         tester.getSemantics(find.byType(Retro95Button)),
-        matchesSemantics(
-          label: 'Nope',
-          isButton: true,
-          hasEnabledState: true,
-          isEnabled: false,
-          isFocusable: false,
-        ),
+        matchesSemantics(label: 'Nope', isButton: true, hasEnabledState: true),
       );
       handle.dispose();
     });

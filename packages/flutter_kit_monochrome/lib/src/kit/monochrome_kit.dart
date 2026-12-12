@@ -49,8 +49,6 @@ abstract final class MonochromeKit {
       typography: KitTypography(
         fontFamily: p.textStyle.fontFamily,
         fontFamilyFallback: p.textStyle.fontFamilyFallback,
-        regular: FontWeight.w400,
-        medium: FontWeight.w500,
         strong: FontWeight.w700,
       ),
       colors: KitColors(

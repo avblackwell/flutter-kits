@@ -1,3 +1,7 @@
+/// @docImport 'sketch_button.dart';
+/// @docImport 'sketch_dialog.dart';
+library;
+
 import 'package:flutter/widgets.dart';
 
 import '../painting/sketch_decoration.dart';

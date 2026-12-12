@@ -1,3 +1,6 @@
+/// @docImport '../foundation/glass_icon.dart';
+library;
+
 import 'package:flutter/semantics.dart' show SemanticsRole;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';

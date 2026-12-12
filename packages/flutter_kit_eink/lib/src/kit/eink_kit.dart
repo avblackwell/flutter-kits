@@ -40,7 +40,6 @@ abstract final class EinkKit {
       typography: const KitTypography(
         fontFamily: fontFamily,
         fontFamilyFallback: kEinkFontFallback,
-        regular: FontWeight.w400,
         medium: FontWeight.w600,
         strong: FontWeight.w700,
       ),

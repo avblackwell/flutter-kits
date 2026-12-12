@@ -381,11 +381,7 @@ class CyberTag extends StatelessWidget {
     return DecoratedBox(
       decoration: ShapeDecoration(
         color: filled ? color : color.withValues(alpha: 0.1),
-        shape: ChamferBorder(
-          side: BorderSide(color: color),
-          cut: 5,
-          corners: ChamferCorners.diagonal,
-        ),
+        shape: ChamferBorder(side: BorderSide(color: color), cut: 5),
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),

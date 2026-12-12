@@ -4,6 +4,7 @@
 /// Built on `package:flutter/widgets.dart` only, with no Material or
 /// Cupertino dependency. Wrap your app in a [GlassTheme] and use the `Glass*`
 /// widgets.
+/// @docImport 'src/theme/glass_theme.dart';
 library;
 
 export 'src/foundation/glass_background.dart';

@@ -4,6 +4,8 @@
 /// Built on `package:flutter/widgets.dart` only, so it has no Material or
 /// Cupertino dependency. Wrap your app in [EinkApp], or put an [EinkTheme]
 /// above the widgets, then use the `Eink*` widgets.
+/// @docImport 'src/theme/eink_theme.dart';
+/// @docImport 'src/widgets/eink_app.dart';
 library;
 
 export 'src/foundation/eink_focus_frame.dart';

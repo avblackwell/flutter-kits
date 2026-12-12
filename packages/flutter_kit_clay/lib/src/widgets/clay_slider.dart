@@ -78,8 +78,8 @@ class _ClaySliderState extends State<ClaySlider> {
     return div != null ? 1 / div : 0.05;
   }
 
-  double _snap(double t) {
-    t = t.clamp(0.0, 1.0);
+  double _snap(double fraction) {
+    double t = fraction.clamp(0.0, 1.0);
     final int? div = widget.divisions;
     if (div != null) t = (t * div).round() / div;
     return widget.min + t * (widget.max - widget.min);
