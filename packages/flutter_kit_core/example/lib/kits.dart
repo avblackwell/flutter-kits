@@ -1,5 +1,6 @@
 import 'package:flutter_kit_core/flutter_kit_core.dart';
 import 'package:flutter_kit_glass/flutter_kit_glass.dart';
+import 'package:flutter_kit_monochrome/flutter_kit_monochrome.dart';
 import 'package:flutter_kit_retro95/flutter_kit_retro95.dart';
 
 /// The kits the gallery can switch between.
@@ -20,7 +21,13 @@ enum GalleryKit {
   glass('Glass'),
 
   /// Frosted glass, dark.
-  glassDark('Glass dark');
+  glassDark('Glass dark'),
+
+  /// One-bit ink on paper.
+  monochrome('Monochrome'),
+
+  /// One-bit, white ink on black.
+  monochromeDark('Monochrome dark');
 
   const GalleryKit(this.label);
 
@@ -35,5 +42,7 @@ enum GalleryKit {
     GalleryKit.retro95HighContrast => Retro95Kit.highContrast(),
     GalleryKit.glass => GlassKit.light(),
     GalleryKit.glassDark => GlassKit.dark(),
+    GalleryKit.monochrome => MonochromeKit.light(),
+    GalleryKit.monochromeDark => MonochromeKit.dark(),
   };
 }
