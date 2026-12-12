@@ -9,11 +9,13 @@ publish_to: none
 
 environment:
   sdk: ^3.10.0
-  flutter: ">=3.38.0"
+  flutter: ">=3.50.0"
 
 dependencies:
   flutter:
     sdk: flutter
+  flutter_kit_core:
+    path: ../flutter_kit_core
 
 dev_dependencies:
   flutter_test:

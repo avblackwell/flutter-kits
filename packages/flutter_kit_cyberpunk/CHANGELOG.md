@@ -1,3 +1,9 @@
+## Unreleased
+
+* Add `CyberKit` (`neon()`, `acid()`, `fromCyber()`) and `CyberSkin`: the kit
+  is now a theme for the shared `flutter_kit_core` widgets. The `Cyber*`
+  widgets remain as optional extras.
+
 ## 0.1.0
 
 * Initial release of the Cyberpunk HUD kit.

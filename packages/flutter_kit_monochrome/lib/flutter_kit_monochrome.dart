@@ -3,6 +3,7 @@
 /// layer with no Material or Cupertino dependency.
 library;
 
+export 'src/kit/monochrome_kit.dart';
 export 'src/painting/mono_icons.dart';
 export 'src/painting/mono_painting.dart';
 export 'src/painting/mono_pattern.dart';
