@@ -1,12 +1,15 @@
 /// A neo-brutalist UI kit: thick ink outlines, hard offset shadows and loud
 /// flat colors, built on Flutter's widgets layer.
 ///
-/// Start by wrapping your app in a [BrutalistTheme].
+/// Use [BrutalistKit] to theme the shared `Kit*` widgets from
+/// `flutter_kit_core`, or wrap your app in a [BrutalistTheme] for the
+/// kit's own `Brutal*` widgets.
 library;
 
 export 'src/foundation/brutal_box.dart';
 export 'src/foundation/brutal_icon.dart';
 export 'src/foundation/brutal_pressable.dart';
+export 'src/kit/brutalist_kit.dart';
 export 'src/theme/brutalist_theme.dart';
 export 'src/theme/brutalist_theme_data.dart';
 export 'src/widgets/brutal_button.dart';

@@ -11,6 +11,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_kit_brutalist:
+    path: ../../flutter_kit_brutalist
   flutter_kit_core:
     path: ../
   flutter_kit_glass:
