@@ -17,6 +17,8 @@ dependencies:
     path: ../../flutter_kit_glass
   flutter_kit_glossy:
     path: ../../flutter_kit_glossy
+  flutter_kit_pixel:
+    path: ../../flutter_kit_pixel
   flutter_kit_retro95:
     path: ../../flutter_kit_retro95
   flutter_kit_terminal:
