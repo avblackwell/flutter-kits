@@ -257,14 +257,14 @@ class PixelSkin extends KitSkin {
             ? ColoredBox(color: c.surfaceSunken)
             : const SizedBox.shrink(),
       KitPart.sidebar => _frame(notched: false),
-      KitPart.navItem =>
+      KitPart.navItem || KitPart.listItem =>
         selected
             ? _frame(color: c.primary)
             : hovered || pressed
             ? ColoredBox(color: c.surfaceSunken)
             : const SizedBox.shrink(),
       KitPart.table => _frame(bevel: PixelBevel.flat, color: c.surface),
-      KitPart.tableHeader => DecoratedBox(
+      KitPart.tableHeader || KitPart.tableColumnHeader => DecoratedBox(
         decoration: BoxDecoration(
           color: c.surfaceSunken,
           border: Border(
@@ -340,6 +340,7 @@ class PixelSkin extends KitSkin {
       KitPart.menubarItem =>
         selected || spec.has(WidgetState.pressed) ? c.onPrimary : c.text,
       KitPart.navItem ||
+      KitPart.listItem ||
       KitPart.tableRow ||
       KitPart.calendarDay ||
       KitPart.calendarToday => selected ? c.onPrimary : c.text,
@@ -375,6 +376,7 @@ class PixelSkin extends KitSkin {
       KitPart.sidebar ||
       KitPart.table ||
       KitPart.tableHeader ||
+      KitPart.tableColumnHeader ||
       KitPart.calendarRange ||
       KitPart.carouselIndicator ||
       KitPart.resizeHandle ||
@@ -392,6 +394,7 @@ class PixelSkin extends KitSkin {
     final double inflate = switch (part) {
       KitPart.menuItem ||
       KitPart.navItem ||
+      KitPart.listItem ||
       KitPart.tableRow ||
       KitPart.accordionTrigger ||
       KitPart.menubarItem ||

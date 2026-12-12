@@ -51,7 +51,7 @@ Start by copying `lib/src/plain/plain_skin.dart`; `retro95_kit.dart` and
 * A screenshot of the gallery under the kit looks right (build with
   `flutter build web --no-web-resources-cdn` in the example).
 
-## The parts (54)
+## The parts (56)
 
 | Part | What it is |
 | --- | --- |
@@ -101,6 +101,8 @@ Start by copying `lib/src/plain/plain_skin.dart`; `retro95_kit.dart` and
 | `table` | The frame around a table. |
 | `tableHeader` | The header row of a table. |
 | `tableRow` | One body row of a table. `selected` is in the states for a selected row. |
+| `tableColumnHeader` | A header cell of a desktop table view column. `hovered` and `pressed` when it can sort, `selected` while the table is sorted by it. |
+| `listItem` | One row of a list view, tree view or table view. `selected` for selected rows, `focused` for the row the keyboard is on, `disabled` for rows that cannot be selected. Rows sit edge to edge, so draw the focus ring inside the box. |
 | `calendarDay` | One day in a calendar. `selected` is in the states for a chosen day, `disabled` for days outside the month or the allowed range. |
 | `calendarToday` | Today's date in a calendar. Takes the same states as [calendarDay]. |
 | `calendarRange` | The band behind the days between the two ends of a selected range. |

@@ -115,6 +115,7 @@ class MonochromeSkin extends KitSkin {
     KitPart.tabList ||
     KitPart.tab ||
     KitPart.navItem ||
+    KitPart.listItem ||
     KitPart.kbd => 4 * _px,
     KitPart.page ||
     KitPart.card ||
@@ -148,6 +149,7 @@ class MonochromeSkin extends KitSkin {
     KitPart.sidebar ||
     KitPart.table ||
     KitPart.tableHeader ||
+    KitPart.tableColumnHeader ||
     KitPart.tableRow ||
     KitPart.calendarDay ||
     KitPart.calendarToday ||
@@ -180,6 +182,7 @@ class MonochromeSkin extends KitSkin {
       KitPart.menuItem => hovered || pressed,
       KitPart.menubarItem => selected || pressed,
       KitPart.navItem ||
+      KitPart.listItem ||
       KitPart.tableRow ||
       KitPart.calendarDay ||
       KitPart.calendarToday => selected,
@@ -216,6 +219,7 @@ class MonochromeSkin extends KitSkin {
       KitPart.sidebar ||
       KitPart.table ||
       KitPart.tableHeader ||
+      KitPart.tableColumnHeader ||
       KitPart.calendarRange ||
       KitPart.carouselIndicator ||
       KitPart.resizeHandle ||
@@ -387,14 +391,14 @@ class MonochromeSkin extends KitSkin {
       KitPart.sheetHandle => _box(p, fill: _Fill.ink),
       KitPart.toast => _box(p, fill: face, frame: s, shadow: true),
       KitPart.sidebar => _box(p, frame: s),
-      KitPart.navItem || KitPart.calendarDay =>
+      KitPart.navItem || KitPart.listItem || KitPart.calendarDay =>
         face == _Fill.ink
             ? _box(p, fill: face)
             : hovered
             ? _box(p, fill: _Fill.none, frame: s)
             : const SizedBox.shrink(),
       KitPart.table => _box(p, fill: _Fill.none, frame: s),
-      KitPart.tableHeader => _box(
+      KitPart.tableHeader || KitPart.tableColumnHeader => _box(
         p,
         fill: _Fill.none,
         frame: 2 * s,
@@ -463,6 +467,7 @@ class MonochromeSkin extends KitSkin {
       KitPart.input => double.nan,
       KitPart.menuItem ||
       KitPart.navItem ||
+      KitPart.listItem ||
       KitPart.tableRow ||
       KitPart.calendarDay ||
       KitPart.calendarToday ||
@@ -508,6 +513,7 @@ class MonochromeSkin extends KitSkin {
       KitPart.sidebar ||
       KitPart.table ||
       KitPart.tableHeader ||
+      KitPart.tableColumnHeader ||
       KitPart.calendarRange ||
       KitPart.carouselIndicator ||
       KitPart.resizeHandle ||

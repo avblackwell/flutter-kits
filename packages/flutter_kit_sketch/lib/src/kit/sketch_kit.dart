@@ -152,8 +152,10 @@ class SketchSkin extends KitSkin {
     KitPart.accordionTrigger ||
     KitPart.sidebar ||
     KitPart.navItem ||
+    KitPart.listItem ||
     KitPart.table ||
     KitPart.tableHeader ||
+    KitPart.tableColumnHeader ||
     KitPart.tableRow ||
     KitPart.calendarDay ||
     KitPart.calendarToday ||
@@ -209,8 +211,10 @@ class SketchSkin extends KitSkin {
     KitPart.accordionTrigger ||
     KitPart.sidebar ||
     KitPart.navItem ||
+    KitPart.listItem ||
     KitPart.table ||
     KitPart.tableHeader ||
+    KitPart.tableColumnHeader ||
     KitPart.tableRow ||
     KitPart.calendarDay ||
     KitPart.calendarToday ||
@@ -233,6 +237,7 @@ class SketchSkin extends KitSkin {
     KitPart.sheet ||
     KitPart.sidebar ||
     KitPart.tableHeader ||
+    KitPart.tableColumnHeader ||
     KitPart.tableRow ||
     KitPart.calendarRange ||
     KitPart.kbd ||
@@ -271,6 +276,7 @@ class SketchSkin extends KitSkin {
     KitPart.toast ||
     KitPart.accordionTrigger ||
     KitPart.navItem ||
+    KitPart.listItem ||
     KitPart.table ||
     KitPart.calendarDay ||
     KitPart.calendarToday ||
@@ -623,7 +629,7 @@ class SketchSkin extends KitSkin {
         _paper(p, s.surfaceColor),
         _layer(p, ink: ink),
       ]),
-      KitPart.menubarItem || KitPart.navItem =>
+      KitPart.menubarItem || KitPart.navItem || KitPart.listItem =>
         selected
             ? _draw(<SketchDecoration>[_wash(p, 0.85)])
             : hovered || pressed
@@ -658,9 +664,9 @@ class SketchSkin extends KitSkin {
         _layer(p, ink: s.mutedInkColor).copyWith(doubleStroke: false),
       ]),
       KitPart.table => _draw(<SketchDecoration>[_layer(p, ink: ink)]),
-      KitPart.tableHeader => _draw(<SketchDecoration>[
-        _layer(p, shape: SketchShape.underline, ink: ink),
-      ]),
+      KitPart.tableHeader || KitPart.tableColumnHeader => _draw(
+        <SketchDecoration>[_layer(p, shape: SketchShape.underline, ink: ink)],
+      ),
       KitPart.tableRow => _draw(<SketchDecoration>[
         if (selected) _wash(p, 0.75) else if (hovered) _wash(p, 0.25),
         _layer(
@@ -754,6 +760,7 @@ class SketchSkin extends KitSkin {
       KitPart.toggle ||
       KitPart.menubarItem ||
       KitPart.navItem ||
+      KitPart.listItem ||
       KitPart.calendarDay ||
       KitPart.calendarToday ||
       KitPart.tableRow => selected ? s.onHighlightColor : s.inkColor,
@@ -769,6 +776,7 @@ class SketchSkin extends KitSkin {
       KitPart.radio || KitPart.link => s.accentColor,
       KitPart.avatar ||
       KitPart.tableHeader ||
+      KitPart.tableColumnHeader ||
       KitPart.kbd ||
       KitPart.badgeSecondary => s.mutedInkColor,
       KitPart.page ||

@@ -7,6 +7,7 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/glyphs.dart';
 import '../foundation/metrics.dart';
+import '../foundation/scrollbar.dart';
 import '../foundation/surface.dart';
 import '../theme/kit_part.dart';
 import '../theme/kit_theme.dart';
@@ -553,8 +554,6 @@ class KitScrollArea extends StatefulWidget {
 
 class _KitScrollAreaState extends State<KitScrollArea> {
   ScrollController? _owned;
-  bool _hovered = false;
-  bool _dragging = false;
 
   ScrollController get _controller =>
       widget.controller ?? (_owned ??= ScrollController());
@@ -567,9 +566,7 @@ class _KitScrollAreaState extends State<KitScrollArea> {
 
   @override
   Widget build(BuildContext context) {
-    final KitMetrics metrics = KitMetricsScope.of(context);
     final bool vertical = widget.axis == Axis.vertical;
-    final double thickness = metrics.scrollbarThickness;
     final Widget scroller = NotificationListener<ScrollMetricsNotification>(
       onNotification: (_) {
         setState(() {});
@@ -585,124 +582,13 @@ class _KitScrollAreaState extends State<KitScrollArea> {
         ),
       ),
     );
-    final Widget bar = SizedBox(
-      width: vertical ? thickness : null,
-      height: vertical ? null : thickness,
-      child: LayoutBuilder(
-        builder: (BuildContext context, BoxConstraints constraints) {
-          final double track = vertical
-              ? constraints.maxHeight
-              : constraints.maxWidth;
-          return ListenableBuilder(
-            listenable: _controller,
-            builder: (BuildContext context, _) {
-              final ScrollPosition? p = _controller.hasClients
-                  ? _controller.position
-                  : null;
-              final bool scrollable =
-                  p != null && p.hasContentDimensions && p.maxScrollExtent > 0;
-              double thumb = track;
-              double offset = 0;
-              if (scrollable) {
-                final double content = p.maxScrollExtent + p.viewportDimension;
-                thumb = math.max(
-                  metrics.scrollbarMinThumb,
-                  track * p.viewportDimension / content,
-                );
-                offset =
-                    (track - thumb) *
-                    (p.pixels / p.maxScrollExtent).clamp(0.0, 1.0);
-              }
-              return MouseRegion(
-                onEnter: (_) => setState(() => _hovered = true),
-                onExit: (_) => setState(() => _hovered = false),
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTapDown: scrollable
-                      ? (TapDownDetails d) {
-                          final double at = vertical
-                              ? d.localPosition.dy
-                              : d.localPosition.dx;
-                          final double page = p.viewportDimension * 0.9;
-                          _controller.jumpTo(
-                            (p.pixels + (at < offset ? -page : page)).clamp(
-                              0.0,
-                              p.maxScrollExtent,
-                            ),
-                          );
-                        }
-                      : null,
-                  child: Stack(
-                    children: <Widget>[
-                      const Positioned.fill(
-                        child: KitSurface(part: KitPart.scrollbarTrack),
-                      ),
-                      if (scrollable)
-                        Positioned(
-                          top: vertical ? offset : 0,
-                          left: vertical ? 0 : offset,
-                          width: vertical ? thickness : thumb,
-                          height: vertical ? thumb : thickness,
-                          child: GestureDetector(
-                            onVerticalDragStart: vertical
-                                ? (_) => setState(() => _dragging = true)
-                                : null,
-                            onVerticalDragUpdate: vertical
-                                ? (DragUpdateDetails d) =>
-                                      _drag(d.delta.dy, track, thumb)
-                                : null,
-                            onVerticalDragEnd: vertical
-                                ? (_) => setState(() => _dragging = false)
-                                : null,
-                            onHorizontalDragStart: vertical
-                                ? null
-                                : (_) => setState(() => _dragging = true),
-                            onHorizontalDragUpdate: vertical
-                                ? null
-                                : (DragUpdateDetails d) =>
-                                      _drag(d.delta.dx, track, thumb),
-                            onHorizontalDragEnd: vertical
-                                ? null
-                                : (_) => setState(() => _dragging = false),
-                            child: KitSurface(
-                              part: KitPart.scrollbarThumb,
-                              states: <WidgetState>{
-                                if (_hovered) WidgetState.hovered,
-                                if (_dragging) WidgetState.pressed,
-                              },
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-              );
-            },
-          );
-        },
-      ),
-    );
     return Flex(
       direction: vertical ? Axis.horizontal : Axis.vertical,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
         Expanded(child: scroller),
-        ExcludeSemantics(child: bar),
+        KitScrollbar(controller: _controller, axis: widget.axis),
       ],
-    );
-  }
-
-  void _drag(double delta, double track, double thumb) {
-    final ScrollPosition p = _controller.position;
-    final double travel = track - thumb;
-    if (travel <= 0) {
-      return;
-    }
-    _controller.jumpTo(
-      (p.pixels + delta * p.maxScrollExtent / travel).clamp(
-        0.0,
-        p.maxScrollExtent,
-      ),
     );
   }
 

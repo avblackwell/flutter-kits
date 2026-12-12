@@ -144,7 +144,7 @@ enum KitPart {
   /// states for the current page.
   navItem,
 
-  /// The frame around a table.
+  /// The frame around a table, list view, tree view or table view.
   table,
 
   /// The header row of a table.
@@ -153,6 +153,17 @@ enum KitPart {
   /// One body row of a table. `selected` is in the states for a selected
   /// row.
   tableRow,
+
+  /// A header cell of a desktop table view column. `hovered` and `pressed`
+  /// are in the states when the column can be sorted, `selected` while the
+  /// table is sorted by it.
+  tableColumnHeader,
+
+  /// One row in a list view, a tree view or a desktop table view.
+  /// `selected` is in the states for a selected row, `focused` for the row
+  /// the keyboard is on while the view has focus, `disabled` for a row that
+  /// cannot be selected.
+  listItem,
 
   /// One day in a calendar. `selected` is in the states for a chosen day,
   /// `disabled` for days outside the month or the allowed range.

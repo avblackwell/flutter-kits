@@ -31,6 +31,81 @@ const List<Payment> payments = <Payment>[
   Payment('z9x8c7v6', 'ines@example.com', 'Success', 560),
 ];
 
+/// A row of the demo table view.
+@immutable
+class FileRow {
+  /// Creates a file row.
+  const FileRow(
+    this.name,
+    this.kind,
+    this.sizeKb,
+    this.modified, {
+    this.locked = false,
+  });
+
+  /// The file name.
+  final String name;
+
+  /// The file type.
+  final String kind;
+
+  /// The size in kilobytes.
+  final int sizeKb;
+
+  /// When the file last changed.
+  final String modified;
+
+  /// Whether the file is locked, which disables its row.
+  final bool locked;
+
+  /// A copy with another [name].
+  FileRow renamed(String to) =>
+      FileRow(to, kind, sizeKb, modified, locked: locked);
+}
+
+/// Demo files for the table view.
+const List<FileRow> files = <FileRow>[
+  FileRow('budget.xlsx', 'Spreadsheet', 84, '2026-11-02'),
+  FileRow('notes.md', 'Markdown', 3, '2026-12-01'),
+  FileRow('logo.png', 'Image', 212, '2026-08-19'),
+  FileRow('archive.zip', 'Archive', 10240, '2025-12-30', locked: true),
+  FileRow('report.pdf', 'PDF', 1530, '2026-10-11'),
+  FileRow('main.dart', 'Dart source', 12, '2026-12-10'),
+  FileRow('README.md', 'Markdown', 6, '2026-09-04'),
+  FileRow('theme.json', 'JSON', 2, '2026-12-09'),
+  FileRow('demo.mov', 'Video', 48210, '2026-06-22'),
+  FileRow('invoice-0042.pdf', 'PDF', 96, '2026-11-28'),
+];
+
+/// Demo folders for the tree view, by path.
+const Map<String, List<String>> folders = <String, List<String>>{
+  'lib': <String>['lib/src', 'lib/kits.dart'],
+  'lib/src': <String>['lib/src/widgets', 'lib/src/theme', 'lib/src/app.dart'],
+  'lib/src/widgets': <String>[
+    'lib/src/widgets/table_view.dart',
+    'lib/src/widgets/collections.dart',
+  ],
+  'lib/src/theme': <String>['lib/src/theme/kit_part.dart'],
+  'test': <String>['test/widgets_test.dart', 'test/desktop_views_test.dart'],
+  'example': <String>['example/lib', 'example/test'],
+  'example/lib': <String>['example/lib/main.dart'],
+};
+
+/// Demo items for the list view.
+const List<String> fontNames = <String>[
+  'Atkinson Hyperlegible',
+  'Courier Prime',
+  'EB Garamond',
+  'IBM Plex Sans',
+  'Inter',
+  'JetBrains Mono',
+  'Lora',
+  'Noto Sans',
+  'Source Serif',
+  'Space Grotesk',
+  'Wingdings',
+];
+
 /// The rest of the catalog: overlays, navigation, data and layout widgets.
 ///
 /// Like the rest of the gallery, nothing here names a kit.
@@ -62,6 +137,8 @@ class _CatalogCardsState extends State<CatalogCards> {
   String _nav = 'inbox';
   final GlobalKey<FormState> _form = GlobalKey<FormState>();
   String _log = 'Nothing yet.';
+  List<FileRow> _files = List<FileRow>.of(files);
+  String _desktopLog = 'Double-click a row, or select one and press Enter.';
 
   void _say(String what) => setState(() => _log = what);
 
@@ -82,6 +159,7 @@ class _CatalogCardsState extends State<CatalogCards> {
         SizedBox(width: widget.cardWidth, child: _formCard(m)),
         SizedBox(width: wide, child: _table(m)),
         SizedBox(width: wide, child: _layout(m)),
+        SizedBox(width: wide, child: _desktop(m)),
       ],
     );
   }
@@ -776,6 +854,105 @@ class _CatalogCardsState extends State<CatalogCards> {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _desktop(KitMetrics m) {
+    return KitCard(
+      title: 'Desktop views',
+      description:
+          'Mouse and keyboard first. Click, Shift+click and Ctrl+click to '
+          'select; arrow keys, Home, End and typing to move. Drag a header '
+          'divider to resize, click a header to sort, F2 or double-click a '
+          'name to rename.',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: m.spaceLg,
+        children: <Widget>[
+          SizedBox(
+            height: 232,
+            child: KitTableView<FileRow>(
+              semanticLabel: 'Files',
+              rows: _files,
+              initialSort: const <KitColumnSort>[KitColumnSort('name')],
+              sortMode: KitSortMode.multi,
+              isDisabled: (FileRow f) => f.locked,
+              onActivate: (FileRow f) =>
+                  setState(() => _desktopLog = 'Opened ${f.name}'),
+              onCellEdited: (FileRow f, String column, String value) =>
+                  setState(() {
+                    _files = <FileRow>[
+                      for (final FileRow r in _files)
+                        r == f ? r.renamed(value) : r,
+                    ];
+                    _desktopLog = 'Renamed ${f.name} to $value';
+                  }),
+              columns: <KitTableViewColumn<FileRow>>[
+                KitTableViewColumn<FileRow>(
+                  id: 'name',
+                  label: 'Name',
+                  width: 240,
+                  text: (FileRow f) => f.name,
+                  sortBy: (FileRow f) => f.name.toLowerCase(),
+                  editable: true,
+                ),
+                KitTableViewColumn<FileRow>(
+                  id: 'kind',
+                  label: 'Kind',
+                  width: 140,
+                  text: (FileRow f) => f.kind,
+                  sortBy: (FileRow f) => f.kind,
+                ),
+                KitTableViewColumn<FileRow>(
+                  id: 'size',
+                  label: 'Size',
+                  width: 100,
+                  numeric: true,
+                  text: (FileRow f) => '${f.sizeKb} KB',
+                  sortBy: (FileRow f) => f.sizeKb,
+                ),
+                KitTableViewColumn<FileRow>(
+                  id: 'modified',
+                  label: 'Modified',
+                  width: 140,
+                  text: (FileRow f) => f.modified,
+                  sortBy: (FileRow f) => f.modified,
+                ),
+              ],
+            ),
+          ),
+          SizedBox(
+            height: 200,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: m.spaceLg,
+              children: <Widget>[
+                Expanded(
+                  child: KitTreeView<String>(
+                    semanticLabel: 'Folders',
+                    roots: const <String>['lib', 'test', 'example'],
+                    childrenOf: (String n) => folders[n] ?? const <String>[],
+                    initiallyExpanded: const <String>{'lib'},
+                    label: (String n) => n.split('/').last,
+                  ),
+                ),
+                Expanded(
+                  child: KitListView<String>(
+                    semanticLabel: 'Fonts',
+                    items: fontNames,
+                    label: (String s) => s,
+                    selectionMode: KitSelectionMode.multi,
+                    isDisabled: (String s) => s == 'Wingdings',
+                    onActivate: (String s) =>
+                        setState(() => _desktopLog = 'Picked $s'),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          KitText(_desktopLog, muted: true),
+        ],
       ),
     );
   }
