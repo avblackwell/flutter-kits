@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_kit_core/flutter_kit_core.dart';
 
@@ -106,6 +107,45 @@ const List<String> fontNames = <String>[
   'Wingdings',
 ];
 
+/// Months for the spinner demo.
+const List<String> months = <String>[
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
+
+/// The gallery's save command, shared by a toolbar button, a menu item and
+/// Ctrl+S.
+class SaveIntent extends Intent {
+  /// Creates the intent.
+  const SaveIntent();
+}
+
+class _SaveAction extends Action<SaveIntent> {
+  _SaveAction({required this.enabled, required this.onSave});
+
+  final bool enabled;
+  final VoidCallback onSave;
+
+  @override
+  bool isEnabled(SaveIntent intent) => enabled;
+
+  @override
+  Object? invoke(SaveIntent intent) {
+    onSave();
+    return null;
+  }
+}
+
 /// The rest of the catalog: overlays, navigation, data and layout widgets.
 ///
 /// Like the rest of the gallery, nothing here names a kit.
@@ -139,6 +179,14 @@ class _CatalogCardsState extends State<CatalogCards> {
   String _log = 'Nothing yet.';
   List<FileRow> _files = List<FileRow>.of(files);
   String _desktopLog = 'Double-click a row, or select one and press Enter.';
+  String _month = 'March';
+  double _zoom = 100;
+  double _port = 8080;
+  bool _boldTool = true;
+  bool _gridTool = false;
+  bool _dirty = true;
+  String _toolLog = 'Ctrl+S saves; the Save button and menu item follow it.';
+  final GlobalKey<FormState> _settings = GlobalKey<FormState>();
 
   void _say(String what) => setState(() => _log = what);
 
@@ -160,6 +208,7 @@ class _CatalogCardsState extends State<CatalogCards> {
         SizedBox(width: wide, child: _table(m)),
         SizedBox(width: wide, child: _layout(m)),
         SizedBox(width: wide, child: _desktop(m)),
+        SizedBox(width: wide, child: _desktopControls(m)),
       ],
     );
   }
@@ -953,6 +1002,223 @@ class _CatalogCardsState extends State<CatalogCards> {
           ),
           KitText(_desktopLog, muted: true),
         ],
+      ),
+    );
+  }
+
+  Widget _desktopControls(KitMetrics m) {
+    return Actions(
+      actions: <Type, Action<Intent>>{
+        SaveIntent: _SaveAction(
+          enabled: _dirty,
+          onSave: () => setState(() {
+            _dirty = false;
+            _toolLog = 'Saved. Edit something to enable Save again.';
+          }),
+        ),
+      },
+      child: Shortcuts(
+        shortcuts: const <ShortcutActivator, Intent>{
+          SingleActivator(LogicalKeyboardKey.keyS, control: true): SaveIntent(),
+        },
+        child: KitCard(
+          title: 'Desktop controls',
+          description:
+              'Toolbar, menu buttons, spinners, an aligned form, a status bar '
+              'and a scroll area with arrow buttons. Save is one command '
+              'shared by its button, menu item and Ctrl+S.',
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: m.spaceLg,
+            children: <Widget>[
+              KitToolbar(
+                semanticLabel: 'Editing tools',
+                children: <Widget>[
+                  const KitToolbarButton(
+                    icon: KitIcon(KitGlyph.check),
+                    label: 'Save',
+                    intent: SaveIntent(),
+                  ),
+                  KitToolbarButton(
+                    icon: const KitIcon(KitGlyph.plus),
+                    label: 'New',
+                    onPressed: () => setState(() {
+                      _dirty = true;
+                      _toolLog = 'New document. Save is enabled.';
+                    }),
+                  ),
+                  const KitToolbarSeparator(),
+                  KitToolbarButton(
+                    icon: const KitIcon(KitGlyph.dot),
+                    label: 'Bold',
+                    selected: _boldTool,
+                    onPressed: () => setState(() => _boldTool = !_boldTool),
+                  ),
+                  KitToolbarButton(
+                    icon: const KitIcon(KitGlyph.grip),
+                    label: 'Grid',
+                    selected: _gridTool,
+                    onPressed: () => setState(() => _gridTool = !_gridTool),
+                  ),
+                  const KitToolbarSeparator(),
+                  KitMenuButton(
+                    label: 'Export',
+                    children: <Widget>[
+                      KitMenuItem(
+                        label: 'PDF',
+                        onSelected: () => setState(() => _toolLog = 'PDF'),
+                      ),
+                      KitMenuItem(
+                        label: 'PNG',
+                        onSelected: () => setState(() => _toolLog = 'PNG'),
+                      ),
+                    ],
+                  ),
+                  const Spacer(),
+                  KitMenuButton(
+                    label: 'Save',
+                    onPressed: () =>
+                        Actions.maybeInvoke(context, const SaveIntent()),
+                    children: const <Widget>[
+                      KitMenuItem(
+                        label: 'Save',
+                        intent: SaveIntent(),
+                        shortcutActivator: SingleActivator(
+                          LogicalKeyboardKey.keyS,
+                          control: true,
+                        ),
+                      ),
+                      KitMenuItem(label: 'Save as…'),
+                    ],
+                  ),
+                ],
+              ),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: m.spaceXl,
+                children: <Widget>[
+                  Expanded(
+                    child: Form(
+                      key: _settings,
+                      child: KitFormLayout(
+                        children: <Widget>[
+                          KitFormRow(
+                            label: 'Month',
+                            child: KitSpinner<String>(
+                              semanticLabel: 'Month',
+                              items: months,
+                              value: _month,
+                              wrap: true,
+                              onChanged: (String v) =>
+                                  setState(() => _month = v),
+                            ),
+                          ),
+                          KitFormRow(
+                            label: 'Zoom',
+                            message: 'Percent, from 25 to 400.',
+                            child: KitNumberField(
+                              semanticLabel: 'Zoom',
+                              value: _zoom,
+                              min: 25,
+                              max: 400,
+                              step: 25,
+                              onChanged: (double v) =>
+                                  setState(() => _zoom = v),
+                            ),
+                          ),
+                          KitFormRow(
+                            label: 'Port',
+                            required: true,
+                            message: _port < 1024
+                                ? 'Ports below 1024 need admin rights.'
+                                : null,
+                            messageKind: KitFieldMessageKind.warning,
+                            child: KitNumberField(
+                              semanticLabel: 'Port',
+                              value: _port,
+                              min: 1,
+                              max: 65535,
+                              onChanged: (double v) =>
+                                  setState(() => _port = v),
+                            ),
+                          ),
+                          KitFormTextRow(
+                            label: 'Host',
+                            required: true,
+                            placeholder: 'example.com',
+                            help: 'Press Check to validate.',
+                            validator: (String? v) =>
+                                v == null || v.trim().isEmpty
+                                ? 'Enter a host name.'
+                                : null,
+                          ),
+                          KitFormRow(
+                            label: '',
+                            child: Align(
+                              alignment: AlignmentDirectional.centerStart,
+                              child: KitButton(
+                                label: 'Check',
+                                variant: KitButtonVariant.secondary,
+                                onPressed: () =>
+                                    _settings.currentState?.validate(),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  SizedBox(
+                    width: 240,
+                    height: 248,
+                    child: KitSurface(
+                      part: KitPart.table,
+                      child: KitScrollArea(
+                        showArrows: true,
+                        padding: EdgeInsets.all(m.spaceSm),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: <Widget>[
+                            for (int i = 1; i <= 40; i++)
+                              KitText('Log line $i', muted: i.isEven),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              KitStatusBar(
+                children: <Widget>[
+                  Expanded(child: KitStatusField(text: _toolLog)),
+                  KitStatusField(
+                    width: 120,
+                    text: _dirty ? 'Unsaved' : 'Saved',
+                  ),
+                  const KitStatusField(
+                    width: 96,
+                    child: Row(
+                      spacing: 6,
+                      children: <Widget>[
+                        KitBusyIndicator(
+                          size: KitControlSize.sm,
+                          semanticLabel: 'Syncing',
+                        ),
+                        Flexible(
+                          child: Text(
+                            'Syncing',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

@@ -98,9 +98,7 @@ void main() {
   testWidgets('KitButton: null onPressed disables', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(
-      host(const Align(child: KitButton(onPressed: null, label: 'No'))),
-    );
+    await tester.pumpWidget(host(const Align(child: KitButton(label: 'No'))));
     expect(
       tester.getSemantics(find.byType(KitButton)),
       isSemantics(isButton: true, isEnabled: false),

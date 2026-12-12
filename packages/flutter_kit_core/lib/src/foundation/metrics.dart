@@ -240,6 +240,31 @@ class KitMetrics with Diagnosticable {
   /// The narrowest a table view column can be dragged to by default.
   double get columnMinWidth => 48;
 
+  /// Width of the up and down buttons of a spinner or number field.
+  double get spinnerButtonWidth => 20;
+
+  /// Height of a toolbar button showing an icon, or an icon beside a label.
+  double get toolbarButtonHeight => controlHeight(KitControlSize.sm);
+
+  /// Height of a toolbar button showing its label below its icon.
+  double get toolbarTallButtonHeight => controlHeight(KitControlSize.lg) + 8;
+
+  /// Padding around the buttons of a toolbar.
+  double get toolbarPadding => spaceXs;
+
+  /// Height of a status bar.
+  double get statusBarHeight => controlHeight(KitControlSize.sm) - 4;
+
+  /// Width of the label column of a form layout when the caller gives none.
+  double get formLabelWidth => 128;
+
+  /// Side of a busy indicator of [size].
+  double busyIndicatorSize(KitControlSize size) => switch (size) {
+    KitControlSize.sm => 16,
+    KitControlSize.md => 24,
+    KitControlSize.lg => 32,
+  };
+
   /// Side of one day cell in a calendar.
   double get calendarDaySize => controlHeight(KitControlSize.sm) + 4;
 
@@ -257,6 +282,10 @@ class KitMetrics with Diagnosticable {
 
   /// Thickness of a scrollbar.
   double get scrollbarThickness => 10;
+
+  /// Thickness of a classic scrollbar, the kind with arrow buttons at its
+  /// ends, so the arrows are large enough to hit.
+  double get classicScrollbarThickness => 16;
 
   /// Minimum length of a scrollbar thumb.
   double get scrollbarMinThumb => 24;

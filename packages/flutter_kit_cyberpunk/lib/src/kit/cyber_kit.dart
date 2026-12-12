@@ -88,16 +88,21 @@ class CyberSkin extends KitSkin {
     KitPart.table ||
     KitPart.toast ||
     KitPart.alert ||
+    KitPart.statusField ||
     KitPart.alertDestructive => cyber.cutSize,
     KitPart.buttonPrimary ||
     KitPart.buttonSecondary ||
     KitPart.buttonOutline ||
     KitPart.buttonGhost ||
+    KitPart.spinnerButton ||
     KitPart.buttonDestructive ||
     KitPart.toggle ||
+    KitPart.toolbarButton ||
     KitPart.input ||
     KitPart.tabList ||
-    KitPart.menubar => cyber.cutSize * 0.75,
+    KitPart.menubar ||
+    KitPart.statusBar ||
+    KitPart.toolbar => cyber.cutSize * 0.75,
     KitPart.tab ||
     KitPart.tooltip ||
     KitPart.menuItem ||
@@ -134,7 +139,8 @@ class CyberSkin extends KitSkin {
     KitPart.calendarRange ||
     KitPart.resizeHandle ||
     KitPart.scrollbarTrack ||
-    KitPart.scrollbarThumb => 0,
+    KitPart.scrollbarThumb ||
+    KitPart.scrollbarButton => 0,
   };
 
   ChamferCorners _corners(KitPart part) => switch (part) {
@@ -287,7 +293,7 @@ class CyberSkin extends KitSkin {
         fill: cyber.primary.withValues(alpha: 0.08),
         line: cyber.primary.withValues(alpha: 0.5),
       ),
-      KitPart.alert => _frame(
+      KitPart.alert || KitPart.statusField => _frame(
         p,
         fill: cyber.surface.withValues(alpha: 0.92),
         border: cyber.primary.withValues(alpha: 0.6),
@@ -315,9 +321,9 @@ class CyberSkin extends KitSkin {
         glow: hot ? 0.6 : 0,
       ),
       KitPart.buttonOutline => _outline(p, s, cyber.primary),
-      KitPart.buttonGhost =>
+      KitPart.buttonGhost || KitPart.spinnerButton =>
         hot ? _outline(p, s, cyber.primary) : const SizedBox.shrink(),
-      KitPart.toggle =>
+      KitPart.toggle || KitPart.toolbarButton =>
         selected
             ? _frame(
                 p,
@@ -433,7 +439,7 @@ class CyberSkin extends KitSkin {
         fill: cyber.primary.withValues(alpha: 0.05 + 0.1 * spec.animation),
       ),
       KitPart.link || KitPart.scrollbarTrack => const SizedBox.shrink(),
-      KitPart.menubar => _frame(
+      KitPart.menubar || KitPart.statusBar || KitPart.toolbar => _frame(
         p,
         fill: cyber.surface.withValues(alpha: 0.92),
         border: muted.withValues(alpha: 0.4),
@@ -515,7 +521,7 @@ class CyberSkin extends KitSkin {
           thickness: hot ? 2 : 1,
         ),
       ),
-      KitPart.scrollbarThumb => Padding(
+      KitPart.scrollbarThumb || KitPart.scrollbarButton => Padding(
         padding: const EdgeInsets.all(2),
         child: ColoredBox(
           color: cyber.primary.withValues(alpha: hot ? 0.6 : 0.35),
@@ -552,6 +558,7 @@ class CyberSkin extends KitSkin {
       KitPart.calendarToday => selected ? cyber.onPrimary : cyber.onSurface,
       KitPart.buttonOutline ||
       KitPart.buttonGhost ||
+      KitPart.spinnerButton ||
       KitPart.badgeOutline ||
       KitPart.radio ||
       KitPart.switchTrack ||
@@ -559,7 +566,7 @@ class CyberSkin extends KitSkin {
       KitPart.buttonSecondary => cyber.secondary,
       KitPart.alertDestructive => cyber.danger,
       KitPart.menuItem when spec.has(WidgetState.error) => cyber.danger,
-      KitPart.tab || KitPart.toggle =>
+      KitPart.tab || KitPart.toggle || KitPart.toolbarButton =>
         selected
             ? cyber.primary
             : (hot ? cyber.onSurface : cyber.onSurfaceMuted),
@@ -574,6 +581,7 @@ class CyberSkin extends KitSkin {
       KitPart.page ||
       KitPart.card ||
       KitPart.alert ||
+      KitPart.statusField ||
       KitPart.input ||
       KitPart.switchThumb ||
       KitPart.sliderTrack ||
@@ -588,6 +596,8 @@ class CyberSkin extends KitSkin {
       KitPart.dialogHeader ||
       KitPart.skeleton ||
       KitPart.menubar ||
+      KitPart.statusBar ||
+      KitPart.toolbar ||
       KitPart.sheet ||
       KitPart.sheetHandle ||
       KitPart.toast ||
@@ -599,7 +609,8 @@ class CyberSkin extends KitSkin {
       KitPart.carouselIndicator ||
       KitPart.resizeHandle ||
       KitPart.scrollbarTrack ||
-      KitPart.scrollbarThumb => cyber.onSurface,
+      KitPart.scrollbarThumb ||
+      KitPart.scrollbarButton => cyber.onSurface,
     };
   }
 

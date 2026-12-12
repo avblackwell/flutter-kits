@@ -122,6 +122,8 @@ class IndustrialSkin extends KitSkin {
     KitPart.tableRow ||
     KitPart.calendarRange ||
     KitPart.menubar ||
+    KitPart.statusBar ||
+    KitPart.toolbar ||
     KitPart.sheet ||
     KitPart.scrollbarTrack => 0,
     KitPart.card ||
@@ -132,13 +134,16 @@ class IndustrialSkin extends KitSkin {
     KitPart.buttonSecondary ||
     KitPart.buttonOutline ||
     KitPart.buttonGhost ||
+    KitPart.spinnerButton ||
     KitPart.buttonDestructive ||
     KitPart.toggle ||
+    KitPart.toolbarButton ||
     KitPart.badgePrimary ||
     KitPart.badgeSecondary ||
     KitPart.badgeOutline ||
     KitPart.badgeDestructive ||
     KitPart.alert ||
+    KitPart.statusField ||
     KitPart.alertDestructive ||
     KitPart.input ||
     KitPart.checkbox ||
@@ -169,6 +174,7 @@ class IndustrialSkin extends KitSkin {
     KitPart.carouselIndicator ||
     KitPart.resizeHandle ||
     KitPart.scrollbarThumb ||
+    KitPart.scrollbarButton ||
     KitPart.kbd => palette.radius,
   };
 
@@ -259,14 +265,14 @@ class IndustrialSkin extends KitSkin {
           border: Border.all(color: t.edgeDark, width: 1.5),
         ),
       ),
-      KitPart.buttonGhost =>
+      KitPart.buttonGhost || KitPart.spinnerButton =>
         pressed
             ? _plate(p, raised: false, fill: t.panelSunken)
             : hovered
             ? _plate(p, raised: true, fill: t.panelRaised)
             : const SizedBox.shrink(),
       // A latching button: it stays pushed in with its lamp lit.
-      KitPart.toggle =>
+      KitPart.toggle || KitPart.toolbarButton =>
         selected || pressed
             ? _indicatorUnder(
                 _plate(p, raised: false, fill: t.panelSunken),
@@ -285,7 +291,7 @@ class IndustrialSkin extends KitSkin {
       ),
       KitPart.badgeOutline => _flat(p, border: t.ink),
       KitPart.badgeDestructive => _flat(p, fill: t.alarm, border: t.edgeDark),
-      KitPart.alert => _withStripe(
+      KitPart.alert || KitPart.statusField => _withStripe(
         _plate(p, raised: false, fill: t.panelSunken),
         t.advisory,
       ),
@@ -343,7 +349,9 @@ class IndustrialSkin extends KitSkin {
       KitPart.switchThumb => _plate(p, raised: true, fill: lit(t.panelRaised)),
       KitPart.sliderTrack || KitPart.scrollbarTrack => _Slot(t),
       KitPart.sliderRange => _flat(p, fill: t.accent),
-      KitPart.sliderThumb || KitPart.scrollbarThumb => CustomPaint(
+      KitPart.sliderThumb ||
+      KitPart.scrollbarThumb ||
+      KitPart.scrollbarButton => CustomPaint(
         painter: _FaderCapPainter(
           t,
           hovered: hot,
@@ -404,7 +412,9 @@ class IndustrialSkin extends KitSkin {
         child: _flat(p, fill: t.panelSunken),
       ),
       KitPart.link => const SizedBox.shrink(),
-      KitPart.menubar => _plate(p, raised: true, fill: t.panel),
+      KitPart.menubar ||
+      KitPart.statusBar ||
+      KitPart.toolbar => _plate(p, raised: true, fill: t.panel),
       KitPart.menubarItem =>
         selected || pressed
             ? _plate(p, raised: false, fill: t.panelSunken)
@@ -594,6 +604,7 @@ class IndustrialSkin extends KitSkin {
             : (spec.has(WidgetState.error) ? t.alarm : t.ink),
       KitPart.tab ||
       KitPart.toggle ||
+      KitPart.toolbarButton ||
       KitPart.navItem ||
       KitPart.listItem => selected || hot ? t.ink : t.inkMuted,
       KitPart.toast =>
@@ -609,9 +620,11 @@ class IndustrialSkin extends KitSkin {
       KitPart.buttonSecondary ||
       KitPart.buttonOutline ||
       KitPart.buttonGhost ||
+      KitPart.spinnerButton ||
       KitPart.badgeSecondary ||
       KitPart.badgeOutline ||
       KitPart.alert ||
+      KitPart.statusField ||
       KitPart.switchTrack ||
       KitPart.switchThumb ||
       KitPart.sliderTrack ||
@@ -623,6 +636,8 @@ class IndustrialSkin extends KitSkin {
       KitPart.dialogHeader ||
       KitPart.skeleton ||
       KitPart.menubar ||
+      KitPart.statusBar ||
+      KitPart.toolbar ||
       KitPart.menubarItem ||
       KitPart.sheet ||
       KitPart.sheetHandle ||
@@ -634,7 +649,8 @@ class IndustrialSkin extends KitSkin {
       KitPart.carouselIndicator ||
       KitPart.resizeHandle ||
       KitPart.scrollbarTrack ||
-      KitPart.scrollbarThumb => t.ink,
+      KitPart.scrollbarThumb ||
+      KitPart.scrollbarButton => t.ink,
     };
     // The part itself is already faded, so its text needs less dimming.
     return spec.has(WidgetState.disabled)

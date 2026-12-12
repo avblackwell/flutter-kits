@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../foundation/anchored.dart';
+import '../foundation/commands.dart';
 import '../foundation/glyphs.dart';
 import '../foundation/interaction.dart';
 import '../foundation/metrics.dart';
@@ -217,6 +218,8 @@ class KitMenuItem extends StatelessWidget {
     this.onSelected,
     this.leading,
     this.shortcut,
+    this.shortcutActivator,
+    this.intent,
     this.destructive = false,
     this.closeOnSelect = true,
   });
@@ -224,8 +227,18 @@ class KitMenuItem extends StatelessWidget {
   /// The item's text.
   final String label;
 
-  /// Called when the item is chosen. Null disables the item.
+  /// Called when the item is chosen. Null disables the item, unless
+  /// [intent] is given.
   final VoidCallback? onSelected;
+
+  /// An intent to invoke instead of [onSelected]. The item is enabled while
+  /// an enabled [Action] for it is in scope.
+  final Intent? intent;
+
+  /// The keyboard shortcut to show, written for the platform (`⌘S` or
+  /// `Ctrl+S`). Ignored when [shortcut] is given. Showing it does not bind
+  /// it: put the same activator in a [Shortcuts] widget.
+  final SingleActivator? shortcutActivator;
 
   /// An optional icon before the label.
   final Widget? leading;
@@ -241,23 +254,32 @@ class KitMenuItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Semantics(
-      role: SemanticsRole.menuItem,
-      child: _MenuRow(
-        label: label,
-        leading: leading,
-        trailing: shortcut == null
+    final String? hint =
+        shortcut ??
+        (shortcutActivator == null
             ? null
-            : KitText(shortcut!, size: KitTextSize.xs, muted: !destructive),
-        destructive: destructive,
-        onPressed: onSelected == null
-            ? null
-            : () {
-                if (closeOnSelect) {
-                  _KitMenuScope.rootOf(context)?.close();
-                }
-                onSelected!();
-              },
+            : kitShortcutLabel(shortcutActivator!));
+    return kitBindPress(
+      onPressed: onSelected,
+      intent: intent,
+      builder: (BuildContext context, VoidCallback? onSelected) => Semantics(
+        role: SemanticsRole.menuItem,
+        child: _MenuRow(
+          label: label,
+          leading: leading,
+          trailing: hint == null
+              ? null
+              : KitText(hint, size: KitTextSize.xs, muted: !destructive),
+          destructive: destructive,
+          onPressed: onSelected == null
+              ? null
+              : () {
+                  if (closeOnSelect) {
+                    _KitMenuScope.rootOf(context)?.close();
+                  }
+                  onSelected();
+                },
+        ),
       ),
     );
   }

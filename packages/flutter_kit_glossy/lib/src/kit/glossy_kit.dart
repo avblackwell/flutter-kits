@@ -95,10 +95,13 @@ class GlossySkin extends KitSkin {
     KitPart.dialog ||
     KitPart.popover ||
     KitPart.alert ||
+    KitPart.statusField ||
     KitPart.alertDestructive ||
     KitPart.table ||
     KitPart.toast ||
-    KitPart.menubar => glossy.radius,
+    KitPart.menubar ||
+    KitPart.statusBar ||
+    KitPart.toolbar => glossy.radius,
     KitPart.input ||
     KitPart.checkbox ||
     KitPart.tooltip ||
@@ -130,8 +133,10 @@ class GlossySkin extends KitSkin {
     KitPart.buttonSecondary ||
     KitPart.buttonOutline ||
     KitPart.buttonGhost ||
+    KitPart.spinnerButton ||
     KitPart.buttonDestructive ||
     KitPart.toggle ||
+    KitPart.toolbarButton ||
     KitPart.badgePrimary ||
     KitPart.badgeSecondary ||
     KitPart.badgeOutline ||
@@ -145,7 +150,8 @@ class GlossySkin extends KitSkin {
     KitPart.tab ||
     KitPart.sheetHandle ||
     KitPart.scrollbarTrack ||
-    KitPart.scrollbarThumb => true,
+    KitPart.scrollbarThumb ||
+    KitPart.scrollbarButton => true,
     _ => false,
   };
 
@@ -332,7 +338,7 @@ class GlossySkin extends KitSkin {
         ),
       ),
       KitPart.card => _panel(p),
-      KitPart.alert => _panel(p, shadow: false),
+      KitPart.alert || KitPart.statusField => _panel(p, shadow: false),
       KitPart.alertDestructive => _panel(
         p,
         shadow: false,
@@ -364,11 +370,11 @@ class GlossySkin extends KitSkin {
                 gloss: glossy.glossStrength * 0.5,
                 outline: glossy.border,
               ),
-      KitPart.buttonGhost =>
+      KitPart.buttonGhost || KitPart.spinnerButton =>
         hovered || pressed
             ? _gel(p, glossy.neutral, states, gloss: glossy.glossStrength * 0.6)
             : nothing,
-      KitPart.toggle =>
+      KitPart.toggle || KitPart.toolbarButton =>
         selected
             ? _gel(p, glossy.accent, states)
             : hovered || pressed
@@ -435,7 +441,9 @@ class GlossySkin extends KitSkin {
         child: _tint(p, glossy.neutral),
       ),
       KitPart.link || KitPart.scrollbarTrack => nothing,
-      KitPart.menubar => _metal(BorderRadius.circular(glossy.radius)),
+      KitPart.menubar ||
+      KitPart.statusBar ||
+      KitPart.toolbar => _metal(BorderRadius.circular(glossy.radius)),
       KitPart.menubarItem =>
         selected || hovered || pressed
             ? _gel(p, glossy.accent, const <WidgetState>{})
@@ -506,7 +514,7 @@ class GlossySkin extends KitSkin {
           thickness: hovered || pressed ? 2 : 1,
         ),
       ),
-      KitPart.scrollbarThumb => Padding(
+      KitPart.scrollbarThumb || KitPart.scrollbarButton => Padding(
         padding: const EdgeInsets.all(1),
         child: _gel(p, glossy.accent, states),
       ),
@@ -538,11 +546,13 @@ class GlossySkin extends KitSkin {
       KitPart.sliderRange ||
       KitPart.progressIndicator ||
       KitPart.switchTrack ||
-      KitPart.scrollbarThumb => onGel,
+      KitPart.scrollbarThumb ||
+      KitPart.scrollbarButton => onGel,
       KitPart.tooltip => glossy.surface,
       KitPart.checkbox ||
       KitPart.radio ||
       KitPart.toggle ||
+      KitPart.toolbarButton ||
       KitPart.tab ||
       KitPart.navItem ||
       KitPart.listItem ||
@@ -565,9 +575,11 @@ class GlossySkin extends KitSkin {
       KitPart.buttonSecondary ||
       KitPart.buttonOutline ||
       KitPart.buttonGhost ||
+      KitPart.spinnerButton ||
       KitPart.badgeSecondary ||
       KitPart.badgeOutline ||
       KitPart.alert ||
+      KitPart.statusField ||
       KitPart.input ||
       KitPart.switchThumb ||
       KitPart.sliderTrack ||
@@ -580,6 +592,8 @@ class GlossySkin extends KitSkin {
       KitPart.dialogHeader ||
       KitPart.skeleton ||
       KitPart.menubar ||
+      KitPart.statusBar ||
+      KitPart.toolbar ||
       KitPart.sheet ||
       KitPart.sheetHandle ||
       KitPart.accordionTrigger ||

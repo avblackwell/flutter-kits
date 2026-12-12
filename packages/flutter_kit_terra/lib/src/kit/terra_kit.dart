@@ -310,8 +310,10 @@ class TerraSkin extends KitSkin {
     KitPart.buttonSecondary ||
     KitPart.buttonOutline ||
     KitPart.buttonGhost ||
+    KitPart.spinnerButton ||
     KitPart.buttonDestructive ||
     KitPart.toggle ||
+    KitPart.toolbarButton ||
     KitPart.sliderThumb ||
     KitPart.kbd ||
     KitPart.tooltip => RoundedRectangleBorder(
@@ -422,8 +424,21 @@ class TerraSkin extends KitSkin {
       KitPart.buttonOutline => face(_p.face, _p.border),
       KitPart.buttonGhost =>
         hovered || pressed ? face(_p.face, _p.border) : const SizedBox.shrink(),
+      // Spinner arrows: small gradient buttons set into the field's edge.
+      KitPart.spinnerButton => _lines(
+        fill: disabled
+            ? _p.disabledFill
+            : (pressed
+                  ? _p.faceDark
+                  : (hovered ? _shift(_p.face, 0.04) : _p.face)),
+        top: disabled
+            ? null
+            : _shift(pressed ? _p.faceDark : _p.face, pressed ? -0.06 : 0.1),
+        left: _p.border,
+        bottom: _p.divider,
+      ),
       KitPart.buttonDestructive => face(_p.danger, _shift(_p.danger, -0.2)),
-      KitPart.toggle =>
+      KitPart.toggle || KitPart.toolbarButton =>
         selected || pressed
             ? _box(
                 theme,
@@ -442,6 +457,8 @@ class TerraSkin extends KitSkin {
       ),
       KitPart.badgeOutline => _box(theme, part, border: _p.border),
       KitPart.badgeDestructive => _box(theme, part, fill: _p.danger),
+      // Status panes are divided by hairlines, as in Pivot.
+      KitPart.statusField => _lines(right: _p.divider),
       KitPart.alert => _box(theme, part, fill: _p.content, border: _p.border),
       KitPart.alertDestructive => _box(
         theme,
@@ -544,10 +561,15 @@ class TerraSkin extends KitSkin {
         child: ColoredBox(color: _p.face),
       ),
       KitPart.link => const SizedBox.shrink(),
-      KitPart.menubar => _lines(
+      KitPart.menubar || KitPart.toolbar => _lines(
         fill: _p.headerBottom,
         top: _p.headerTop,
         bottom: _p.border,
+      ),
+      KitPart.statusBar => _lines(
+        fill: _p.headerBottom,
+        top: _p.headerTop,
+        topLine: _p.border,
       ),
       KitPart.menubarItem =>
         hovered || pressed || selected
@@ -614,7 +636,7 @@ class TerraSkin extends KitSkin {
         ),
       ),
       KitPart.scrollbarTrack => _lines(fill: _p.page, left: _p.divider),
-      KitPart.scrollbarThumb => _box(
+      KitPart.scrollbarThumb || KitPart.scrollbarButton => _box(
         theme,
         part,
         fill: pressed ? _p.faceDark : (hovered ? _p.faceLight : _p.face),
@@ -660,15 +682,18 @@ class TerraSkin extends KitSkin {
       KitPart.toast => spec.has(WidgetState.error) ? _p.dangerText : _p.text,
       KitPart.tab => selected ? _p.text : _p.mutedText,
       KitPart.toggle => selected ? _p.text : _p.mutedText,
+      KitPart.toolbarButton => _p.text,
       KitPart.avatar || KitPart.kbd => _p.mutedText,
       KitPart.page ||
       KitPart.card ||
       KitPart.buttonSecondary ||
       KitPart.buttonOutline ||
       KitPart.buttonGhost ||
+      KitPart.spinnerButton ||
       KitPart.badgeSecondary ||
       KitPart.badgeOutline ||
       KitPart.alert ||
+      KitPart.statusField ||
       KitPart.input ||
       KitPart.switchTrack ||
       KitPart.switchThumb ||
@@ -683,6 +708,8 @@ class TerraSkin extends KitSkin {
       KitPart.dialogHeader ||
       KitPart.skeleton ||
       KitPart.menubar ||
+      KitPart.statusBar ||
+      KitPart.toolbar ||
       KitPart.sheet ||
       KitPart.sheetHandle ||
       KitPart.accordionTrigger ||
@@ -694,7 +721,8 @@ class TerraSkin extends KitSkin {
       KitPart.carouselIndicator ||
       KitPart.resizeHandle ||
       KitPart.scrollbarTrack ||
-      KitPart.scrollbarThumb => _p.text,
+      KitPart.scrollbarThumb ||
+      KitPart.scrollbarButton => _p.text,
     };
   }
 

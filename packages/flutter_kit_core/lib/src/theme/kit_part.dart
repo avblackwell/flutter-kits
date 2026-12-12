@@ -169,6 +169,26 @@ enum KitPart {
   /// cannot be selected.
   listItem,
 
+  /// One of the up and down buttons of a spinner or number field.
+  /// `hovered` and `pressed` as usual, `disabled` at the end of the range.
+  spinnerButton,
+
+  /// An arrow button at either end of a classic scrollbar.
+  scrollbarButton,
+
+  /// The bar behind a row of toolbar buttons.
+  toolbar,
+
+  /// A toolbar button. `selected` is in the states while a toggle button is
+  /// on.
+  toolbarButton,
+
+  /// The bar along the bottom of a window that holds status fields.
+  statusBar,
+
+  /// One field of a status bar.
+  statusField,
+
   /// One day in a calendar. `selected` is in the states for a chosen day,
   /// `disabled` for days outside the month or the allowed range.
   calendarDay,

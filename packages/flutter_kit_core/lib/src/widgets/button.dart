@@ -4,6 +4,7 @@ library;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
+import '../foundation/commands.dart';
 import '../foundation/interaction.dart';
 import '../foundation/metrics.dart';
 import '../foundation/surface.dart';
@@ -45,7 +46,8 @@ class KitButton extends StatelessWidget {
   /// Creates a button.
   const KitButton({
     super.key,
-    required this.onPressed,
+    this.onPressed,
+    this.intent,
     required this.label,
     this.variant = KitButtonVariant.primary,
     this.size = KitControlSize.md,
@@ -55,8 +57,14 @@ class KitButton extends StatelessWidget {
     this.autofocus = false,
   });
 
-  /// Called when the button is activated. Null disables it.
+  /// Called when the button is activated. Null disables it, unless
+  /// [intent] is given.
   final VoidCallback? onPressed;
+
+  /// An intent to invoke instead of [onPressed]. The button is enabled
+  /// while an enabled [Action] for it is in scope, so it stays in step with
+  /// the same command's menu item and keyboard shortcut.
+  final Intent? intent;
 
   /// The button's text.
   final String label;
@@ -82,42 +90,47 @@ class KitButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final KitMetrics metrics = KitMetricsScope.of(context);
-    return Semantics(
-      button: true,
-      enabled: onPressed != null,
-      child: KitPressable(
-        onPressed: onPressed,
-        focusNode: focusNode,
-        autofocus: autofocus,
-        builder: (BuildContext context, Set<WidgetState> states) => KitSurface(
-          part: variant.part,
-          states: states,
-          weight: KitFontWeight.medium,
-          iconSize: metrics.iconSize(size),
-          child: SizedBox(
-            height: metrics.controlHeight(size),
-            child: Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: metrics.controlPaddingX(size),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.center,
-                spacing: metrics.spaceSm,
-                children: <Widget>[
-                  ?leading,
-                  Flexible(
-                    child: Text(
-                      label,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+    return kitBindPress(
+      onPressed: onPressed,
+      intent: intent,
+      builder: (BuildContext context, VoidCallback? onPressed) => Semantics(
+        button: true,
+        enabled: onPressed != null,
+        child: KitPressable(
+          onPressed: onPressed,
+          focusNode: focusNode,
+          autofocus: autofocus,
+          builder: (BuildContext context, Set<WidgetState> states) =>
+              KitSurface(
+                part: variant.part,
+                states: states,
+                weight: KitFontWeight.medium,
+                iconSize: metrics.iconSize(size),
+                child: SizedBox(
+                  height: metrics.controlHeight(size),
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: metrics.controlPaddingX(size),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      spacing: metrics.spaceSm,
+                      children: <Widget>[
+                        ?leading,
+                        Flexible(
+                          child: Text(
+                            label,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        ?trailing,
+                      ],
                     ),
                   ),
-                  ?trailing,
-                ],
+                ),
               ),
-            ),
-          ),
         ),
       ),
     );
@@ -144,7 +157,8 @@ class KitIconButton extends StatelessWidget {
   /// Creates an icon button.
   const KitIconButton({
     super.key,
-    required this.onPressed,
+    this.onPressed,
+    this.intent,
     required this.icon,
     required this.semanticLabel,
     this.variant = KitButtonVariant.ghost,
@@ -152,8 +166,14 @@ class KitIconButton extends StatelessWidget {
     this.focusNode,
   });
 
-  /// Called when the button is activated. Null disables it.
+  /// Called when the button is activated. Null disables it, unless
+  /// [intent] is given.
   final VoidCallback? onPressed;
+
+  /// An intent to invoke instead of [onPressed]. The button is enabled
+  /// while an enabled [Action] for it is in scope, so it stays in step with
+  /// the same command's menu item and keyboard shortcut.
+  final Intent? intent;
 
   /// The icon, usually a [KitIcon].
   final Widget icon;
@@ -173,22 +193,27 @@ class KitIconButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final KitMetrics metrics = KitMetricsScope.of(context);
-    return Semantics(
-      button: true,
-      enabled: onPressed != null,
-      label: semanticLabel,
-      excludeSemantics: true,
-      child: KitPressable(
-        onPressed: onPressed,
-        focusNode: focusNode,
-        builder: (BuildContext context, Set<WidgetState> states) => KitSurface(
-          part: variant.part,
-          states: states,
-          iconSize: metrics.iconSize(size),
-          child: SizedBox.square(
-            dimension: metrics.controlHeight(size),
-            child: Center(child: icon),
-          ),
+    return kitBindPress(
+      onPressed: onPressed,
+      intent: intent,
+      builder: (BuildContext context, VoidCallback? onPressed) => Semantics(
+        button: true,
+        enabled: onPressed != null,
+        label: semanticLabel,
+        excludeSemantics: true,
+        child: KitPressable(
+          onPressed: onPressed,
+          focusNode: focusNode,
+          builder: (BuildContext context, Set<WidgetState> states) =>
+              KitSurface(
+                part: variant.part,
+                states: states,
+                iconSize: metrics.iconSize(size),
+                child: SizedBox.square(
+                  dimension: metrics.controlHeight(size),
+                  child: Center(child: icon),
+                ),
+              ),
         ),
       ),
     );

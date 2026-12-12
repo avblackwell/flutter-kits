@@ -150,6 +150,7 @@ class KitTableView<T> extends StatefulWidget {
     this.emptyText = 'No rows.',
     this.focusNode,
     this.autofocus = false,
+    this.scrollbarArrows = false,
   });
 
   /// The columns.
@@ -205,6 +206,10 @@ class KitTableView<T> extends StatefulWidget {
 
   /// Whether to take focus when first built.
   final bool autofocus;
+
+  /// Whether the scrollbar has arrow buttons at its ends, as classic
+  /// desktop scrollbars do (see [KitScrollbar.showArrows]).
+  final bool scrollbarArrows;
 
   @override
   State<KitTableView<T>> createState() => _KitTableViewState<T>();
@@ -646,7 +651,9 @@ class _KitTableViewState<T> extends State<KitTableView<T>> {
         ),
         child: LayoutBuilder(
           builder: (BuildContext context, BoxConstraints constraints) {
-            final double bar = metrics.scrollbarThickness;
+            final double bar = widget.scrollbarArrows
+                ? metrics.classicScrollbarThickness
+                : metrics.scrollbarThickness;
             final double viewport = math.max(0, constraints.maxWidth - bar);
             final List<double> widths = <double>[
               for (final KitTableViewColumn<T> c in widget.columns)
@@ -719,7 +726,12 @@ class _KitTableViewState<T> extends State<KitTableView<T>> {
                               part: KitPart.tableColumnHeader,
                             ),
                           ),
-                          Expanded(child: KitScrollbar(controller: _vertical)),
+                          Expanded(
+                            child: KitScrollbar(
+                              controller: _vertical,
+                              showArrows: widget.scrollbarArrows,
+                            ),
+                          ),
                         ],
                       ),
                     ],
@@ -732,6 +744,7 @@ class _KitTableViewState<T> extends State<KitTableView<T>> {
                         child: KitScrollbar(
                           controller: _horizontal,
                           axis: Axis.horizontal,
+                          showArrows: widget.scrollbarArrows,
                         ),
                       ),
                       SizedBox.square(dimension: bar),

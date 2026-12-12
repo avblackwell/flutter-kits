@@ -31,6 +31,7 @@ class KitInput extends StatefulWidget {
     this.leading,
     this.trailing,
     this.size = KitControlSize.md,
+    this.attachment,
   }) : lines = 1;
 
   /// Creates a multi-line text area showing [lines] lines.
@@ -51,6 +52,7 @@ class KitInput extends StatefulWidget {
        leading = null,
        trailing = null,
        size = KitControlSize.md,
+       attachment = null,
        keyboardType = TextInputType.multiline,
        textInputAction = TextInputAction.newline;
 
@@ -102,6 +104,10 @@ class KitInput extends StatefulWidget {
   /// The height of a single-line field. Small fields fit dense rows, such as
   /// a cell being edited in a table view.
   final KitControlSize size;
+
+  /// A widget attached flush to the field's trailing edge, outside its
+  /// padding and as tall as the field, such as a number field's stepper.
+  final Widget? attachment;
 
   @override
   State<KitInput> createState() => _KitInputState();
@@ -223,41 +229,43 @@ class _KitInputState extends State<KitInput>
           states: states,
           child: SizedBox(
             height: height,
-            child: Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: metrics.spaceMd,
-                vertical: padY,
-              ),
-              child: _withAffixes(
-                metrics,
-                theme,
-                _gestures.buildGestureDetector(
-                  behavior: HitTestBehavior.translucent,
-                  child: Stack(
-                    children: <Widget>[
-                      if (widget.placeholder != null)
-                        ValueListenableBuilder<TextEditingValue>(
-                          valueListenable: _controller,
-                          builder:
-                              (
-                                BuildContext context,
-                                TextEditingValue value,
-                                _,
-                              ) => value.text.isEmpty
-                              ? ExcludeSemantics(
-                                  child: Text(
-                                    widget.placeholder!,
-                                    style: style.copyWith(
-                                      color: theme.colors.mutedForeground,
+            child: _withAttachment(
+              Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: metrics.spaceMd,
+                  vertical: padY,
+                ),
+                child: _withAffixes(
+                  metrics,
+                  theme,
+                  _gestures.buildGestureDetector(
+                    behavior: HitTestBehavior.translucent,
+                    child: Stack(
+                      children: <Widget>[
+                        if (widget.placeholder != null)
+                          ValueListenableBuilder<TextEditingValue>(
+                            valueListenable: _controller,
+                            builder:
+                                (
+                                  BuildContext context,
+                                  TextEditingValue value,
+                                  _,
+                                ) => value.text.isEmpty
+                                ? ExcludeSemantics(
+                                    child: Text(
+                                      widget.placeholder!,
+                                      style: style.copyWith(
+                                        color: theme.colors.mutedForeground,
+                                      ),
+                                      maxLines: widget.lines,
+                                      overflow: TextOverflow.ellipsis,
                                     ),
-                                    maxLines: widget.lines,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                )
-                              : const SizedBox.shrink(),
-                        ),
-                      editable,
-                    ],
+                                  )
+                                : const SizedBox.shrink(),
+                          ),
+                        editable,
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -267,6 +275,16 @@ class _KitInputState extends State<KitInput>
       ),
     );
   }
+
+  Widget _withAttachment(Widget field) => widget.attachment == null
+      ? field
+      : Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            Expanded(child: field),
+            widget.attachment!,
+          ],
+        );
 
   Widget _withAffixes(KitMetrics metrics, KitThemeData theme, Widget field) {
     if (widget.leading == null && widget.trailing == null) {

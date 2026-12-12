@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import '../foundation/glyphs.dart';
 import '../foundation/metrics.dart';
 import '../foundation/row_list.dart';
+import '../foundation/scrollbar.dart';
 import '../foundation/selection.dart';
 import '../foundation/surface.dart';
 import '../theme/kit_part.dart';
@@ -47,6 +48,7 @@ class KitListView<T> extends StatelessWidget {
     this.emptyText = 'No items.',
     this.focusNode,
     this.autofocus = false,
+    this.scrollbarArrows = false,
   });
 
   /// The items, in display order.
@@ -87,6 +89,10 @@ class KitListView<T> extends StatelessWidget {
   /// Whether to take focus when first built.
   final bool autofocus;
 
+  /// Whether the scrollbar has arrow buttons at its ends, as classic
+  /// desktop scrollbars do (see [KitScrollbar.showArrows]).
+  final bool scrollbarArrows;
+
   @override
   Widget build(BuildContext context) {
     final KitMetrics metrics = KitMetricsScope.of(context);
@@ -104,6 +110,7 @@ class KitListView<T> extends StatelessWidget {
         emptyText: emptyText,
         focusNode: focusNode,
         autofocus: autofocus,
+        scrollbarArrows: scrollbarArrows,
         padding: EdgeInsets.all(metrics.menuPadding),
         rowBuilder: (BuildContext context, T item, int index, _) => Padding(
           padding: EdgeInsets.symmetric(horizontal: metrics.spaceSm),
@@ -152,6 +159,7 @@ class KitTreeView<T> extends StatefulWidget {
     this.emptyText = 'No items.',
     this.focusNode,
     this.autofocus = false,
+    this.scrollbarArrows = false,
   });
 
   /// The top-level nodes.
@@ -204,6 +212,10 @@ class KitTreeView<T> extends StatefulWidget {
 
   /// Whether to take focus when first built.
   final bool autofocus;
+
+  /// Whether the scrollbar has arrow buttons at its ends, as classic
+  /// desktop scrollbars do (see [KitScrollbar.showArrows]).
+  final bool scrollbarArrows;
 
   @override
   State<KitTreeView<T>> createState() => _KitTreeViewState<T>();
@@ -313,6 +325,7 @@ class _KitTreeViewState<T> extends State<KitTreeView<T>> {
         emptyText: widget.emptyText,
         focusNode: widget.focusNode,
         autofocus: widget.autofocus,
+        scrollbarArrows: widget.scrollbarArrows,
         padding: EdgeInsets.all(metrics.menuPadding),
         rowBuilder: (BuildContext context, T node, int index, _) {
           final bool expandable = _expandable(node);

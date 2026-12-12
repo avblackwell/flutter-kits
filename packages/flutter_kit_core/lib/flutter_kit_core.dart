@@ -11,6 +11,7 @@
 library;
 
 export 'src/foundation/anchored.dart';
+export 'src/foundation/commands.dart';
 export 'src/foundation/glyphs.dart';
 export 'src/foundation/interaction.dart';
 export 'src/foundation/metrics.dart';
@@ -27,7 +28,9 @@ export 'src/widgets/button.dart';
 export 'src/widgets/collections.dart';
 export 'src/widgets/command.dart';
 export 'src/widgets/data.dart';
+export 'src/widgets/desktop_controls.dart';
 export 'src/widgets/display.dart';
+export 'src/widgets/form_layout.dart';
 export 'src/widgets/input.dart';
 export 'src/widgets/inputs.dart';
 export 'src/widgets/menu.dart';

@@ -121,13 +121,16 @@ class SketchSkin extends KitSkin {
     KitPart.buttonSecondary ||
     KitPart.buttonOutline ||
     KitPart.buttonGhost ||
+    KitPart.spinnerButton ||
     KitPart.buttonDestructive ||
     KitPart.toggle ||
+    KitPart.toolbarButton ||
     KitPart.badgePrimary ||
     KitPart.badgeSecondary ||
     KitPart.badgeOutline ||
     KitPart.badgeDestructive ||
     KitPart.alert ||
+    KitPart.statusField ||
     KitPart.alertDestructive ||
     KitPart.input ||
     KitPart.checkbox ||
@@ -147,6 +150,8 @@ class SketchSkin extends KitSkin {
     KitPart.skeleton ||
     KitPart.link ||
     KitPart.menubar ||
+    KitPart.statusBar ||
+    KitPart.toolbar ||
     KitPart.menubarItem ||
     KitPart.sheet ||
     KitPart.sheetHandle ||
@@ -165,6 +170,7 @@ class SketchSkin extends KitSkin {
     KitPart.resizeHandle ||
     KitPart.scrollbarTrack ||
     KitPart.scrollbarThumb ||
+    KitPart.scrollbarButton ||
     KitPart.kbd => false,
   };
 
@@ -177,16 +183,20 @@ class SketchSkin extends KitSkin {
     KitPart.sliderTrack ||
     KitPart.sliderRange ||
     KitPart.sheetHandle ||
-    KitPart.scrollbarThumb => true,
+    KitPart.scrollbarThumb ||
+    KitPart.scrollbarButton => true,
     KitPart.page ||
     KitPart.card ||
     KitPart.buttonPrimary ||
     KitPart.buttonSecondary ||
     KitPart.buttonOutline ||
     KitPart.buttonGhost ||
+    KitPart.spinnerButton ||
     KitPart.buttonDestructive ||
     KitPart.toggle ||
+    KitPart.toolbarButton ||
     KitPart.alert ||
+    KitPart.statusField ||
     KitPart.alertDestructive ||
     KitPart.input ||
     KitPart.checkbox ||
@@ -207,6 +217,8 @@ class SketchSkin extends KitSkin {
     KitPart.skeleton ||
     KitPart.link ||
     KitPart.menubar ||
+    KitPart.statusBar ||
+    KitPart.toolbar ||
     KitPart.menubarItem ||
     KitPart.sheet ||
     KitPart.toast ||
@@ -244,19 +256,24 @@ class SketchSkin extends KitSkin {
     KitPart.calendarRange ||
     KitPart.kbd ||
     KitPart.menubar ||
+    KitPart.statusBar ||
+    KitPart.toolbar ||
     KitPart.input => true,
     KitPart.card ||
     KitPart.buttonPrimary ||
     KitPart.buttonSecondary ||
     KitPart.buttonOutline ||
     KitPart.buttonGhost ||
+    KitPart.spinnerButton ||
     KitPart.buttonDestructive ||
     KitPart.toggle ||
+    KitPart.toolbarButton ||
     KitPart.badgePrimary ||
     KitPart.badgeSecondary ||
     KitPart.badgeOutline ||
     KitPart.badgeDestructive ||
     KitPart.alert ||
+    KitPart.statusField ||
     KitPart.alertDestructive ||
     KitPart.radio ||
     KitPart.switchTrack ||
@@ -285,7 +302,8 @@ class SketchSkin extends KitSkin {
     KitPart.carouselIndicator ||
     KitPart.resizeHandle ||
     KitPart.scrollbarTrack ||
-    KitPart.scrollbarThumb => false,
+    KitPart.scrollbarThumb ||
+    KitPart.scrollbarButton => false,
   };
 
   @override
@@ -429,6 +447,12 @@ class SketchSkin extends KitSkin {
         hovered || pressed
             ? _draw(<SketchDecoration>[_wash(p, pressed ? 0.7 : 0.45)])
             : const SizedBox.shrink(),
+      // Spinner arrows are small and held down: a lighter wash keeps the
+      // glyph readable while pressed.
+      KitPart.spinnerButton =>
+        hovered || pressed
+            ? _draw(<SketchDecoration>[_wash(p, 0.45)])
+            : const SizedBox.shrink(),
       KitPart.buttonDestructive => _draw(<SketchDecoration>[
         _layer(
           p,
@@ -439,7 +463,7 @@ class SketchSkin extends KitSkin {
           shadow: raised,
         ),
       ]),
-      KitPart.toggle =>
+      KitPart.toggle || KitPart.toolbarButton =>
         selected
             ? _draw(<SketchDecoration>[
                 _layer(
@@ -486,7 +510,7 @@ class SketchSkin extends KitSkin {
           fillColor: danger.withValues(alpha: 0.2),
         ).copyWith(doubleStroke: false),
       ]),
-      KitPart.alert => _draw(<SketchDecoration>[
+      KitPart.alert || KitPart.statusField => _draw(<SketchDecoration>[
         _paper(p, s.surfaceColor),
         _layer(p, ink: ink),
       ]),
@@ -627,10 +651,9 @@ class SketchSkin extends KitSkin {
         ]),
       ),
       KitPart.link || KitPart.scrollbarTrack => const SizedBox.shrink(),
-      KitPart.menubar => _draw(<SketchDecoration>[
-        _paper(p, s.surfaceColor),
-        _layer(p, ink: ink),
-      ]),
+      KitPart.menubar || KitPart.statusBar || KitPart.toolbar => _draw(
+        <SketchDecoration>[_paper(p, s.surfaceColor), _layer(p, ink: ink)],
+      ),
       KitPart.menubarItem || KitPart.navItem || KitPart.listItem =>
         selected
             ? _draw(<SketchDecoration>[_wash(p, 0.85)])
@@ -725,7 +748,7 @@ class SketchSkin extends KitSkin {
             : s.mutedInkColor,
         widthFactor: hovered || pressed ? 1.4 : 1,
       ),
-      KitPart.scrollbarThumb => Padding(
+      KitPart.scrollbarThumb || KitPart.scrollbarButton => Padding(
         padding: const EdgeInsets.all(2),
         child: _draw(<SketchDecoration>[
           _layer(
@@ -764,6 +787,7 @@ class SketchSkin extends KitSkin {
       // Text on a full highlighter wash.
       KitPart.buttonPrimary || KitPart.badgePrimary => s.onHighlightColor,
       KitPart.toggle ||
+      KitPart.toolbarButton ||
       KitPart.menubarItem ||
       KitPart.navItem ||
       KitPart.listItem ||
@@ -790,8 +814,10 @@ class SketchSkin extends KitSkin {
       KitPart.buttonSecondary ||
       KitPart.buttonOutline ||
       KitPart.buttonGhost ||
+      KitPart.spinnerButton ||
       KitPart.badgeOutline ||
       KitPart.alert ||
+      KitPart.statusField ||
       KitPart.input ||
       KitPart.checkbox ||
       KitPart.switchTrack ||
@@ -809,6 +835,8 @@ class SketchSkin extends KitSkin {
       KitPart.dialogHeader ||
       KitPart.skeleton ||
       KitPart.menubar ||
+      KitPart.statusBar ||
+      KitPart.toolbar ||
       KitPart.sheet ||
       KitPart.sheetHandle ||
       KitPart.accordionTrigger ||
@@ -818,7 +846,8 @@ class SketchSkin extends KitSkin {
       KitPart.carouselIndicator ||
       KitPart.resizeHandle ||
       KitPart.scrollbarTrack ||
-      KitPart.scrollbarThumb => s.inkColor,
+      KitPart.scrollbarThumb ||
+      KitPart.scrollbarButton => s.inkColor,
     };
   }
 
