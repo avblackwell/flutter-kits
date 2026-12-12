@@ -427,9 +427,12 @@ class BrutalistSkin extends KitSkin {
       KitPart.scrollbarTrack ||
       KitPart.scrollbarThumb => _c.ink,
     };
-    return spec.has(WidgetState.disabled)
-        ? color.withValues(alpha: color.a * 0.55)
-        : color;
+    if (!spec.has(WidgetState.disabled)) return color;
+    // Disabled parts lose their tone fill for the muted one, so on-tone ink
+    // (always dark) would vanish on the dark theme's muted fill. Use the
+    // page ink instead; it reads on muted in both themes.
+    final Color base = color == _c.onTone ? _c.ink : color;
+    return base.withValues(alpha: base.a * 0.55);
   }
 
   @override

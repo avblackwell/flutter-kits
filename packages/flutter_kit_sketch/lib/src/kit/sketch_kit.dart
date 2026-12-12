@@ -748,7 +748,11 @@ class SketchSkin extends KitSkin {
     final bool hovered = spec.has(WidgetState.hovered);
     final bool pressed = spec.has(WidgetState.pressed);
     if (spec.has(WidgetState.disabled)) {
-      return s.mutedInkColor;
+      // A selected toggle keeps its highlighter wash when disabled; muted
+      // chalk on yellow vanishes, so it gets faded dark ink instead.
+      return selected && spec.part == KitPart.toggle
+          ? s.onHighlightColor.withValues(alpha: 0.6)
+          : s.mutedInkColor;
     }
     return switch (spec.part) {
       // Text on a full highlighter wash.

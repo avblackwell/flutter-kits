@@ -193,7 +193,9 @@ class GlassThemeData with Diagnosticable {
       foregroundColor: const Color(0xFFF5F7FF),
       secondaryForegroundColor: const Color(0xB3F5F7FF),
       surfaceColor: const Color(0x26FFFFFF),
-      elevatedSurfaceColor: const Color(0x4DFFFFFF),
+      // Kept low so white text on a raised layer (a selected tab, a
+      // toast) stays readable.
+      elevatedSurfaceColor: const Color(0x38FFFFFF),
       highlightColor: const Color(0x52FFFFFF),
       borderColor: const Color(0x40FFFFFF),
       shadowColor: const Color(0x4D000000),

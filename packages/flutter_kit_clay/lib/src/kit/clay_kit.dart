@@ -202,6 +202,33 @@ class ClaySkin extends KitSkin {
     );
   }
 
+  /// Draws a thin [color] rim over [child], following [part]'s shape.
+  ///
+  /// Soft clay shading alone leaves an empty well (an unchecked box, an off
+  /// switch) nearly invisible, especially on the dark theme; the rim keeps
+  /// its outline readable without breaking the soft look.
+  Widget _rimmed(Widget child, KitPart part, Color color, {double width = 1}) {
+    final BorderSide side = BorderSide(color: color, width: width);
+    final ShapeBorder rim = _circle(part)
+        ? CircleBorder(side: side)
+        : _radius(part) >= 999
+        ? StadiumBorder(side: side)
+        : RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(_radius(part)),
+            side: side,
+          );
+    return DecoratedBox(
+      position: DecorationPosition.foreground,
+      decoration: ShapeDecoration(shape: rim),
+      child: child,
+    );
+  }
+
+  /// The rim colour of empty wells: the text colour, faint.
+  Color get _wellRim => clay.onSurface.withValues(
+    alpha: clay.brightness == Brightness.dark ? 0.32 : 0.22,
+  );
+
   Color _tint(Color color, double amount) =>
       Color.lerp(clay.surface, color, amount)!;
 
@@ -227,16 +254,23 @@ class ClaySkin extends KitSkin {
 
     // A pressable lump of clay: puffs up on hover, sinks in when pressed and
     // flattens out and loses its color when disabled, like ClayButton.
-    Widget pressable(Color color, {double rest = 1}) => _clay(
-      theme,
-      p,
-      depth: clayDepthFor(states, rest: rest),
-      color: disabled ? clay.surface : color,
-    );
+    Widget pressable(Color color, {double rest = 1}) => disabled
+        // Flat and matte: no puff, no gloss, so it reads as unavailable
+        // rather than as one more pale button.
+        ? _clay(theme, p, depth: 0.12, color: clay.surface, gloss: false)
+        : _clay(
+            theme,
+            p,
+            depth: clayDepthFor(states, rest: rest),
+            color: color,
+          );
 
     // A well pressed into the clay, like a text field or a slider track.
-    Widget well({Color? color, double depth = -0.8}) =>
-        _clay(theme, p, depth: disabled ? depth * 0.5 : depth, color: color);
+    Widget well({Color? color, double depth = -0.8}) => _rimmed(
+      _clay(theme, p, depth: disabled ? depth * 0.5 : depth, color: color),
+      p,
+      error ? clay.danger.withValues(alpha: 0.8) : _wellRim,
+    );
 
     // Chrome that only appears under the pointer, like a ghost button.
     Widget ghost({double rest = 0.5}) => pressed
@@ -285,15 +319,21 @@ class ClaySkin extends KitSkin {
         depth: 0.6,
         color: _tint(clay.danger, 0.3),
       ),
-      KitPart.input => _clay(
-        theme,
+      KitPart.input => _rimmed(
+        _clay(
+          theme,
+          p,
+          depth: disabled
+              ? -0.35
+              : spec.has(WidgetState.focused)
+              ? -1
+              : (hovered ? -0.85 : -0.7),
+          color: error ? _tint(clay.danger, 0.25) : null,
+        ),
         p,
-        depth: disabled
-            ? -0.35
-            : spec.has(WidgetState.focused)
-            ? -1
-            : (hovered ? -0.85 : -0.7),
-        color: error ? _tint(clay.danger, 0.25) : null,
+        // An invalid field gets a red rim, not only a pink tint.
+        error ? clay.danger.withValues(alpha: 0.85) : const Color(0x00000000),
+        width: 1.5,
       ),
       KitPart.checkbox =>
         selected
@@ -477,10 +517,19 @@ class ClaySkin extends KitSkin {
       KitPart.carouselIndicator => selected ? clay.onPrimary : clay.onSurface,
       KitPart.radio => _linkText,
       KitPart.link => _linkText,
-      KitPart.alertDestructive => _dangerText,
+      // Pulled further towards the text colour: it sits on a red tint.
+      KitPart.alertDestructive => Color.lerp(
+        clay.danger,
+        clay.onSurface,
+        0.65,
+      )!,
       KitPart.menuItem when spec.has(WidgetState.error) => _dangerText,
       KitPart.toast when spec.has(WidgetState.error) => clay.foregroundFor(
         _tint(clay.danger, 0.85),
+      ),
+      // A selected toggle sits on a primary-tinted well.
+      KitPart.toggle when selected => clay.foregroundFor(
+        _tint(clay.primary, 0.7),
       ),
       KitPart.tab || KitPart.toggle || KitPart.navItem || KitPart.menubarItem =>
         selected || hovered ? clay.onSurface : clay.onSurfaceMuted,
