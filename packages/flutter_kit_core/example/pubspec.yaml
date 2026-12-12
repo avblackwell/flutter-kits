@@ -13,6 +13,8 @@ dependencies:
     sdk: flutter
   flutter_kit_core:
     path: ../
+  flutter_kit_brutalist:
+    path: ../../flutter_kit_brutalist
   flutter_kit_glass:
     path: ../../flutter_kit_glass
   flutter_kit_retro95:

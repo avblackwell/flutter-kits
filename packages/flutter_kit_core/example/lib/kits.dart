@@ -1,3 +1,4 @@
+import 'package:flutter_kit_brutalist/flutter_kit_brutalist.dart';
 import 'package:flutter_kit_core/flutter_kit_core.dart';
 import 'package:flutter_kit_glass/flutter_kit_glass.dart';
 import 'package:flutter_kit_retro95/flutter_kit_retro95.dart';
@@ -20,7 +21,13 @@ enum GalleryKit {
   glass('Glass'),
 
   /// Frosted glass, dark.
-  glassDark('Glass dark');
+  glassDark('Glass dark'),
+
+  /// Neo-brutalist ink outlines and hard shadows.
+  brutalist('Brutalist'),
+
+  /// Neo-brutalist, dark.
+  brutalistDark('Brutalist dark');
 
   const GalleryKit(this.label);
 
@@ -35,5 +42,7 @@ enum GalleryKit {
     GalleryKit.retro95HighContrast => Retro95Kit.highContrast(),
     GalleryKit.glass => GlassKit.light(),
     GalleryKit.glassDark => GlassKit.dark(),
+    GalleryKit.brutalist => BrutalistKit.light(),
+    GalleryKit.brutalistDark => BrutalistKit.dark(),
   };
 }
