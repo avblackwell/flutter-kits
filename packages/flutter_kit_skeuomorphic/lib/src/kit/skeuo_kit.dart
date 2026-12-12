@@ -139,6 +139,7 @@ class SkeuoSkin extends KitSkin {
       KitPart.sheet ||
       KitPart.toast ||
       KitPart.alert ||
+      KitPart.statusField ||
       KitPart.alertDestructive ||
       KitPart.table ||
       KitPart.sidebar => r,
@@ -146,12 +147,16 @@ class SkeuoSkin extends KitSkin {
       KitPart.buttonSecondary ||
       KitPart.buttonOutline ||
       KitPart.buttonGhost ||
+      KitPart.spinnerButton ||
       KitPart.buttonDestructive ||
       KitPart.toggle ||
+      KitPart.toolbarButton ||
       KitPart.input ||
       KitPart.tabList ||
       KitPart.tab ||
       KitPart.menubar ||
+      KitPart.statusBar ||
+      KitPart.toolbar ||
       KitPart.skeleton => r * 0.8,
       KitPart.dialogHeader ||
       KitPart.tooltip ||
@@ -181,6 +186,7 @@ class SkeuoSkin extends KitSkin {
       KitPart.sheetHandle ||
       KitPart.scrollbarTrack ||
       KitPart.scrollbarThumb ||
+      KitPart.scrollbarButton ||
       KitPart.resizeHandle => 999,
       KitPart.page ||
       KitPart.separator ||
@@ -209,6 +215,7 @@ class SkeuoSkin extends KitSkin {
     KitPart.sheetHandle ||
     KitPart.scrollbarTrack ||
     KitPart.scrollbarThumb ||
+    KitPart.scrollbarButton ||
     KitPart.resizeHandle => const StadiumBorder(),
     KitPart.page ||
     KitPart.card ||
@@ -216,13 +223,16 @@ class SkeuoSkin extends KitSkin {
     KitPart.buttonSecondary ||
     KitPart.buttonOutline ||
     KitPart.buttonGhost ||
+    KitPart.spinnerButton ||
     KitPart.buttonDestructive ||
     KitPart.toggle ||
+    KitPart.toolbarButton ||
     KitPart.badgePrimary ||
     KitPart.badgeSecondary ||
     KitPart.badgeOutline ||
     KitPart.badgeDestructive ||
     KitPart.alert ||
+    KitPart.statusField ||
     KitPart.alertDestructive ||
     KitPart.input ||
     KitPart.checkbox ||
@@ -237,6 +247,8 @@ class SkeuoSkin extends KitSkin {
     KitPart.skeleton ||
     KitPart.link ||
     KitPart.menubar ||
+    KitPart.statusBar ||
+    KitPart.toolbar ||
     KitPart.menubarItem ||
     KitPart.sheet ||
     KitPart.toast ||
@@ -392,12 +404,12 @@ class SkeuoSkin extends KitSkin {
           fill: _hoverSheen(hovered, pressed),
         ),
       ),
-      KitPart.buttonGhost =>
+      KitPart.buttonGhost || KitPart.spinnerButton =>
         pressed
             ? _well(p, palette.shadow.withValues(alpha: 0.12), depth: 0.6)
             : _fill(p, hovered ? palette.sheen.withValues(alpha: 0.08) : null),
       // A latching button: pushed into the leather while on.
-      KitPart.toggle =>
+      KitPart.toggle || KitPart.toolbarButton =>
         selected || pressed
             ? _well(p, c.groove.withValues(alpha: 0.7), depth: 0.8)
             : _fill(p, hovered ? palette.sheen.withValues(alpha: 0.08) : null),
@@ -412,7 +424,7 @@ class SkeuoSkin extends KitSkin {
         stitched: false,
         elevation: 0.3,
       ),
-      KitPart.alert => _leather(
+      KitPart.alert || KitPart.statusField => _leather(
         p,
         color: Color.lerp(palette.leather, palette.leatherShade, 0.35),
       ),
@@ -481,7 +493,9 @@ class SkeuoSkin extends KitSkin {
         child: _well(p, c.groove.withValues(alpha: 0.75), depth: 0.6),
       ),
       KitPart.link => const SizedBox.shrink(),
-      KitPart.menubar => _leather(p, stitched: false, elevation: 0.6),
+      KitPart.menubar ||
+      KitPart.statusBar ||
+      KitPart.toolbar => _leather(p, stitched: false, elevation: 0.6),
       KitPart.menubarItem =>
         selected || pressed
             ? _well(p, c.groove.withValues(alpha: 0.6), depth: 0.7)
@@ -554,7 +568,7 @@ class SkeuoSkin extends KitSkin {
         ),
       ),
       KitPart.scrollbarTrack => _well(p, c.groove, depth: 0.8),
-      KitPart.scrollbarThumb => CustomPaint(
+      KitPart.scrollbarThumb || KitPart.scrollbarButton => CustomPaint(
         painter: _ScrollThumbPainter(palette, active: hovered || pressed),
       ),
       KitPart.kbd => _metal(p, elevation: 0.5),
@@ -583,7 +597,8 @@ class SkeuoSkin extends KitSkin {
       KitPart.switchThumb ||
       KitPart.sliderThumb ||
       KitPart.progressIndicator ||
-      KitPart.scrollbarThumb => c.etched,
+      KitPart.scrollbarThumb ||
+      KitPart.scrollbarButton => c.etched,
       KitPart.calendarDay || KitPart.calendarToday => c.etched,
       KitPart.menuItem =>
         hovered || pressed
@@ -594,7 +609,7 @@ class SkeuoSkin extends KitSkin {
       KitPart.radio || KitPart.carouselIndicator => palette.lampOn,
       KitPart.alertDestructive => c.dangerText,
       KitPart.link => palette.brassLight,
-      KitPart.toggle =>
+      KitPart.toggle || KitPart.toolbarButton =>
         selected || hovered || pressed ? palette.engraving : c.muted,
       KitPart.tab => selected || hovered ? palette.engraving : c.muted,
       KitPart.tableHeader || KitPart.tableColumnHeader => c.muted,
@@ -613,10 +628,12 @@ class SkeuoSkin extends KitSkin {
       KitPart.card ||
       KitPart.buttonOutline ||
       KitPart.buttonGhost ||
+      KitPart.spinnerButton ||
       KitPart.buttonDestructive ||
       KitPart.badgeOutline ||
       KitPart.badgeDestructive ||
       KitPart.alert ||
+      KitPart.statusField ||
       KitPart.input ||
       KitPart.switchTrack ||
       KitPart.sliderTrack ||
@@ -628,6 +645,8 @@ class SkeuoSkin extends KitSkin {
       KitPart.avatar ||
       KitPart.skeleton ||
       KitPart.menubar ||
+      KitPart.statusBar ||
+      KitPart.toolbar ||
       KitPart.menubarItem ||
       KitPart.sheet ||
       KitPart.sheetHandle ||

@@ -51,7 +51,7 @@ Start by copying `lib/src/plain/plain_skin.dart`; `retro95_kit.dart` and
 * A screenshot of the gallery under the kit looks right (build with
   `flutter build web --no-web-resources-cdn` in the example).
 
-## The parts (56)
+## The parts (62)
 
 | Part | What it is |
 | --- | --- |
@@ -102,6 +102,12 @@ Start by copying `lib/src/plain/plain_skin.dart`; `retro95_kit.dart` and
 | `tableHeader` | The header row of a table. |
 | `tableRow` | One body row of a table. `selected` is in the states for a selected row. |
 | `tableColumnHeader` | A header cell of a desktop table view column. `hovered` and `pressed` when it can sort, `selected` while the table is sorted by it. |
+| `spinnerButton` | One of the up and down buttons of a spinner or number field. `disabled` at the end of the range. |
+| `scrollbarButton` | An arrow button at either end of a classic scrollbar. |
+| `toolbar` | The bar behind a row of toolbar buttons. |
+| `toolbarButton` | A toolbar button. `selected` while a toggle button is on. |
+| `statusBar` | The bar along the bottom of a window that holds status fields. |
+| `statusField` | One field of a status bar. |
 | `listItem` | One row of a list view, tree view or table view. `selected` for selected rows, `focused` for the row the keyboard is on, `disabled` for rows that cannot be selected. Rows sit edge to edge, so draw the focus ring inside the box. |
 | `calendarDay` | One day in a calendar. `selected` is in the states for a chosen day, `disabled` for days outside the month or the allowed range. |
 | `calendarToday` | Today's date in a calendar. Takes the same states as [calendarDay]. |

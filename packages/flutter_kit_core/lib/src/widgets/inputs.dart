@@ -534,6 +534,8 @@ class KitScrollArea extends StatefulWidget {
     this.axis = Axis.vertical,
     this.controller,
     this.padding,
+    this.showArrows = false,
+    this.scrollbar = true,
   });
 
   /// The content.
@@ -547,6 +549,14 @@ class KitScrollArea extends StatefulWidget {
 
   /// Padding around [child], inside the scrolling region.
   final EdgeInsetsGeometry? padding;
+
+  /// Whether the scrollbar has arrow buttons at its ends (see
+  /// [KitScrollbar.showArrows]).
+  final bool showArrows;
+
+  /// Whether to show a scrollbar at all. Without one the content can still
+  /// be scrolled with the wheel, touch or keyboard.
+  final bool scrollbar;
 
   @override
   State<KitScrollArea> createState() => _KitScrollAreaState();
@@ -587,7 +597,12 @@ class _KitScrollAreaState extends State<KitScrollArea> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
         Expanded(child: scroller),
-        KitScrollbar(controller: _controller, axis: widget.axis),
+        if (widget.scrollbar)
+          KitScrollbar(
+            controller: _controller,
+            axis: widget.axis,
+            showArrows: widget.showArrows,
+          ),
       ],
     );
   }

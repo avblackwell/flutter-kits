@@ -88,6 +88,7 @@ class ClaySkin extends KitSkin {
     KitPart.sidebar => clay.radiusLarge * 0.75,
     KitPart.popover ||
     KitPart.alert ||
+    KitPart.statusField ||
     KitPart.alertDestructive ||
     KitPart.toast ||
     KitPart.table ||
@@ -102,6 +103,7 @@ class ClaySkin extends KitSkin {
     KitPart.calendarToday ||
     KitPart.tab ||
     KitPart.toggle ||
+    KitPart.toolbarButton ||
     KitPart.accordionTrigger ||
     KitPart.skeleton => clay.radiusSmall * 0.85,
     KitPart.page ||
@@ -114,9 +116,12 @@ class ClaySkin extends KitSkin {
     KitPart.buttonSecondary ||
     KitPart.buttonOutline ||
     KitPart.buttonGhost ||
+    KitPart.spinnerButton ||
     KitPart.buttonDestructive ||
     KitPart.input ||
     KitPart.menubar ||
+    KitPart.statusBar ||
+    KitPart.toolbar ||
     KitPart.resizeHandle ||
     KitPart.separator ||
     KitPart.link ||
@@ -136,7 +141,8 @@ class ClaySkin extends KitSkin {
     KitPart.avatar ||
     KitPart.sheetHandle ||
     KitPart.carouselIndicator ||
-    KitPart.scrollbarThumb => 999,
+    KitPart.scrollbarThumb ||
+    KitPart.scrollbarButton => 999,
   };
 
   bool _circle(KitPart part) => switch (part) {
@@ -158,14 +164,18 @@ class ClaySkin extends KitSkin {
     KitPart.toast ||
     KitPart.sidebar ||
     KitPart.table ||
-    KitPart.menubar => 1,
+    KitPart.menubar ||
+    KitPart.statusBar ||
+    KitPart.toolbar => 1,
     KitPart.buttonPrimary ||
     KitPart.buttonSecondary ||
     KitPart.buttonOutline ||
     KitPart.buttonGhost ||
+    KitPart.spinnerButton ||
     KitPart.buttonDestructive ||
     KitPart.input ||
     KitPart.alert ||
+    KitPart.statusField ||
     KitPart.alertDestructive ||
     KitPart.tabList => 0.7,
     _ => 0.45,
@@ -288,8 +298,8 @@ class ClaySkin extends KitSkin {
       KitPart.buttonSecondary => pressable(clay.secondary),
       KitPart.buttonDestructive => pressable(clay.danger),
       KitPart.buttonOutline => pressable(clay.surface),
-      KitPart.buttonGhost => disabled ? none : ghost(),
-      KitPart.toggle =>
+      KitPart.buttonGhost || KitPart.spinnerButton => disabled ? none : ghost(),
+      KitPart.toggle || KitPart.toolbarButton =>
         selected
             ? _clay(
                 theme,
@@ -314,7 +324,7 @@ class ClaySkin extends KitSkin {
         color: clay.danger,
       ),
       KitPart.badgeOutline => _clay(theme, p, depth: -0.5),
-      KitPart.alert => _clay(theme, p, depth: 0.6),
+      KitPart.alert || KitPart.statusField => _clay(theme, p, depth: 0.6),
       KitPart.alertDestructive => _clay(
         theme,
         p,
@@ -414,7 +424,9 @@ class ClaySkin extends KitSkin {
         child: _clay(theme, p, depth: -0.5),
       ),
       KitPart.link || KitPart.scrollbarTrack => none,
-      KitPart.menubar => _clay(theme, p, depth: 0.7),
+      KitPart.menubar ||
+      KitPart.statusBar ||
+      KitPart.toolbar => _clay(theme, p, depth: 0.7),
       KitPart.menubarItem =>
         selected
             ? _clay(theme, p, depth: -0.55)
@@ -482,7 +494,7 @@ class ClaySkin extends KitSkin {
           thickness: hovered || pressed ? 2 : 1,
         ),
       ),
-      KitPart.scrollbarThumb => Padding(
+      KitPart.scrollbarThumb || KitPart.scrollbarButton => Padding(
         padding: const EdgeInsets.all(2),
         child: _clay(
           theme,
@@ -530,11 +542,11 @@ class ClaySkin extends KitSkin {
         _tint(clay.danger, 0.85),
       ),
       // A selected toggle sits on a primary-tinted well.
-      KitPart.toggle when selected => clay.foregroundFor(
-        _tint(clay.primary, 0.7),
-      ),
+      KitPart.toggle || KitPart.toolbarButton when selected =>
+        clay.foregroundFor(_tint(clay.primary, 0.7)),
       KitPart.tab ||
       KitPart.toggle ||
+      KitPart.toolbarButton ||
       KitPart.navItem ||
       KitPart.listItem ||
       KitPart.menubarItem =>
@@ -546,8 +558,10 @@ class ClaySkin extends KitSkin {
       KitPart.card ||
       KitPart.buttonOutline ||
       KitPart.buttonGhost ||
+      KitPart.spinnerButton ||
       KitPart.badgeOutline ||
       KitPart.alert ||
+      KitPart.statusField ||
       KitPart.input ||
       KitPart.sliderTrack ||
       KitPart.sliderThumb ||
@@ -560,6 +574,8 @@ class ClaySkin extends KitSkin {
       KitPart.dialogHeader ||
       KitPart.skeleton ||
       KitPart.menubar ||
+      KitPart.statusBar ||
+      KitPart.toolbar ||
       KitPart.sheet ||
       KitPart.sheetHandle ||
       KitPart.toast ||
@@ -570,7 +586,8 @@ class ClaySkin extends KitSkin {
       KitPart.calendarRange ||
       KitPart.resizeHandle ||
       KitPart.scrollbarTrack ||
-      KitPart.scrollbarThumb => clay.onSurface,
+      KitPart.scrollbarThumb ||
+      KitPart.scrollbarButton => clay.onSurface,
     };
   }
 

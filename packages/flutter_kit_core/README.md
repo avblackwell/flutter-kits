@@ -70,7 +70,22 @@ resizable panels, scroll area.
 columns, in-place editing), list view and tree view. All three share
 `KitSelectionController`: click, Shift+click and Ctrl/Cmd+click to select;
 arrow keys, Home, End, Page Up and Page Down to move; typing to jump; Enter
-or double-click to open.
+or double-click to open. Pass `scrollbarArrows: true` for classic
+scrollbars with line arrows.
+
+**Desktop controls:** spinner (steps through a list), number field (type,
+or step with the arrows; clamps and rounds), toolbar with toggle buttons,
+separators and labels beside or below the icons, menu button (plain or
+split), status bar with fields, and a busy indicator. `KitScrollArea`
+takes `showArrows` for a classic scrollbar.
+
+**Commands and forms:** give a button, icon button, toolbar button or menu
+item an `intent` instead of `onPressed`, and it runs the `Action` in scope
+and enables and disables with it. Give a menu item a `shortcutActivator`
+and its hint reads "Ctrl+S" (or "⌘S" on Apple platforms).
+`KitFormLayout` and `KitFormRow` line labels up in one right-aligned
+column with the fields beside them and errors, warnings or help under the
+field; `KitFormTextRow` plugs a text row into Flutter's `Form`.
 
 | Retro95 | Glass dark | Plain |
 | --- | --- | --- |

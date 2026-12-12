@@ -149,7 +149,9 @@ class EinkSkin extends KitSkin {
         fill: inverted ? _ink : (hover ?? _paper),
         border: line,
       ),
-      KitPart.buttonGhost => _box(fill: inverted ? _ink : hover),
+      KitPart.buttonGhost ||
+      KitPart.spinnerButton ||
+      KitPart.scrollbarButton => _box(fill: inverted ? _ink : hover),
       // A double-weight rule marks the dangerous action.
       // A heavy rule plus an inner hairline: a double frame that stays
       // distinct from the outline button without colour.
@@ -167,7 +169,7 @@ class EinkSkin extends KitSkin {
           ),
         ],
       ),
-      KitPart.toggle => _box(
+      KitPart.toggle || KitPart.toolbarButton => _box(
         fill: inverted ? _ink : hover,
         border: selected ? line : null,
       ),
@@ -179,7 +181,7 @@ class EinkSkin extends KitSkin {
         border: line,
         width: _rule,
       ),
-      KitPart.alert => _box(fill: _paper, border: _ink),
+      KitPart.alert || KitPart.statusField => _box(fill: _paper, border: _ink),
       // Errors are an inverted block, as the kit's notices are.
       KitPart.alertDestructive => _box(fill: _ink, border: _ink, width: _rule),
       // Text fields are a ruled line to write on, not a box.
@@ -259,7 +261,9 @@ class EinkSkin extends KitSkin {
       KitPart.skeleton => CustomPaint(painter: _HatchPainter(_wash, _faint)),
       KitPart.link => const SizedBox.shrink(),
       // The menubar is a masthead: paper over a heavy rule.
-      KitPart.menubar => _lines(fill: _paper, bottom: _side(_ink, _rule)),
+      KitPart.menubar ||
+      KitPart.statusBar ||
+      KitPart.toolbar => _lines(fill: _paper, bottom: _side(_ink, _rule)),
       KitPart.menubarItem => _box(fill: inverted ? _ink : hover),
       KitPart.sheet => _box(fill: _paper, border: _ink, width: _rule),
       KitPart.sheetHandle => ColoredBox(color: _ink),
@@ -338,12 +342,15 @@ class EinkSkin extends KitSkin {
       KitPart.buttonSecondary ||
       KitPart.buttonOutline ||
       KitPart.buttonGhost ||
+      KitPart.spinnerButton ||
+      KitPart.scrollbarButton ||
       KitPart.buttonDestructive ||
       KitPart.tab ||
       KitPart.accordionTrigger ||
       KitPart.navItem ||
       KitPart.listItem => pressed,
       KitPart.toggle ||
+      KitPart.toolbarButton ||
       KitPart.calendarDay ||
       KitPart.calendarToday => selected != pressed,
       KitPart.menubarItem => selected || pressed,
@@ -362,6 +369,7 @@ class EinkSkin extends KitSkin {
       KitPart.badgeOutline ||
       KitPart.badgeDestructive ||
       KitPart.alert ||
+      KitPart.statusField ||
       KitPart.input ||
       KitPart.radio ||
       KitPart.switchThumb ||
@@ -379,6 +387,8 @@ class EinkSkin extends KitSkin {
       KitPart.skeleton ||
       KitPart.link ||
       KitPart.menubar ||
+      KitPart.statusBar ||
+      KitPart.toolbar ||
       KitPart.sheet ||
       KitPart.sidebar ||
       KitPart.table ||
@@ -413,13 +423,17 @@ class EinkSkin extends KitSkin {
       KitPart.buttonSecondary ||
       KitPart.buttonOutline ||
       KitPart.buttonGhost ||
+      KitPart.spinnerButton ||
+      KitPart.scrollbarButton ||
       KitPart.buttonDestructive ||
       KitPart.toggle ||
+      KitPart.toolbarButton ||
       KitPart.badgePrimary ||
       KitPart.badgeSecondary ||
       KitPart.badgeOutline ||
       KitPart.badgeDestructive ||
       KitPart.alert ||
+      KitPart.statusField ||
       KitPart.alertDestructive ||
       KitPart.input ||
       KitPart.checkbox ||
@@ -442,6 +456,8 @@ class EinkSkin extends KitSkin {
       KitPart.skeleton ||
       KitPart.link ||
       KitPart.menubar ||
+      KitPart.statusBar ||
+      KitPart.toolbar ||
       KitPart.menubarItem ||
       KitPart.sheet ||
       KitPart.sheetHandle ||

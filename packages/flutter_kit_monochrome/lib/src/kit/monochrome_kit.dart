@@ -106,8 +106,10 @@ class MonochromeSkin extends KitSkin {
     KitPart.buttonSecondary ||
     KitPart.buttonOutline ||
     KitPart.buttonGhost ||
+    KitPart.spinnerButton ||
     KitPart.buttonDestructive ||
-    KitPart.toggle => palette.buttonRadius,
+    KitPart.toggle ||
+    KitPart.toolbarButton => palette.buttonRadius,
     KitPart.badgePrimary ||
     KitPart.badgeSecondary ||
     KitPart.badgeOutline ||
@@ -120,6 +122,7 @@ class MonochromeSkin extends KitSkin {
     KitPart.page ||
     KitPart.card ||
     KitPart.alert ||
+    KitPart.statusField ||
     KitPart.alertDestructive ||
     KitPart.input ||
     KitPart.checkbox ||
@@ -141,6 +144,8 @@ class MonochromeSkin extends KitSkin {
     KitPart.skeleton ||
     KitPart.link ||
     KitPart.menubar ||
+    KitPart.statusBar ||
+    KitPart.toolbar ||
     KitPart.menubarItem ||
     KitPart.sheet ||
     KitPart.sheetHandle ||
@@ -157,7 +162,8 @@ class MonochromeSkin extends KitSkin {
     KitPart.carouselIndicator ||
     KitPart.resizeHandle ||
     KitPart.scrollbarTrack ||
-    KitPart.scrollbarThumb => 0,
+    KitPart.scrollbarThumb ||
+    KitPart.scrollbarButton => 0,
   };
 
   /// Whether [spec] is drawn inverted: an ink fill with paper text on it.
@@ -176,8 +182,11 @@ class MonochromeSkin extends KitSkin {
       KitPart.buttonSecondary ||
       KitPart.buttonOutline ||
       KitPart.buttonGhost ||
+      KitPart.spinnerButton ||
       KitPart.buttonDestructive => pressed,
-      KitPart.toggle || KitPart.tab => selected || pressed,
+      KitPart.toggle ||
+      KitPart.toolbarButton ||
+      KitPart.tab => selected || pressed,
       KitPart.badgePrimary || KitPart.badgeDestructive => true,
       KitPart.menuItem => hovered || pressed,
       KitPart.menubarItem => selected || pressed,
@@ -192,6 +201,7 @@ class MonochromeSkin extends KitSkin {
       KitPart.badgeSecondary ||
       KitPart.badgeOutline ||
       KitPart.alert ||
+      KitPart.statusField ||
       KitPart.alertDestructive ||
       KitPart.input ||
       KitPart.checkbox ||
@@ -213,6 +223,8 @@ class MonochromeSkin extends KitSkin {
       KitPart.skeleton ||
       KitPart.link ||
       KitPart.menubar ||
+      KitPart.statusBar ||
+      KitPart.toolbar ||
       KitPart.sheet ||
       KitPart.sheetHandle ||
       KitPart.accordionTrigger ||
@@ -225,6 +237,7 @@ class MonochromeSkin extends KitSkin {
       KitPart.resizeHandle ||
       KitPart.scrollbarTrack ||
       KitPart.scrollbarThumb ||
+      KitPart.scrollbarButton ||
       KitPart.kbd => false,
     };
   }
@@ -302,11 +315,11 @@ class MonochromeSkin extends KitSkin {
         frame: hovered && !pressed ? 2 * s : s,
         inner: s,
       ),
-      KitPart.buttonGhost =>
+      KitPart.buttonGhost || KitPart.spinnerButton =>
         pressed || hovered
             ? _box(p, fill: face, frame: s)
             : const SizedBox.shrink(),
-      KitPart.toggle =>
+      KitPart.toggle || KitPart.toolbarButton =>
         face == _Fill.ink || hovered
             ? _box(p, fill: face, frame: s)
             : const SizedBox.shrink(),
@@ -335,7 +348,7 @@ class MonochromeSkin extends KitSkin {
             ),
         ],
       ),
-      KitPart.alert => _box(p, frame: s),
+      KitPart.alert || KitPart.statusField => _box(p, frame: s),
       KitPart.alertDestructive => _box(p, frame: s, inner: s),
       // An invalid field gets a heavy frame plus a keyline, so it differs
       // clearly from a focused one (heavy frame alone).
@@ -391,7 +404,9 @@ class MonochromeSkin extends KitSkin {
         ),
       ),
       KitPart.link || KitPart.accordionTrigger => const SizedBox.shrink(),
-      KitPart.menubar => _box(p, frame: s, edges: _Edges.bottom),
+      KitPart.menubar ||
+      KitPart.statusBar ||
+      KitPart.toolbar => _box(p, frame: s, edges: _Edges.bottom),
       KitPart.menubarItem =>
         face == _Fill.ink
             ? _box(p, fill: face)
@@ -446,7 +461,7 @@ class MonochromeSkin extends KitSkin {
         ),
       ),
       KitPart.scrollbarTrack => _box(p, fill: _Fill.pattern, frame: s),
-      KitPart.scrollbarThumb => _box(p, frame: s),
+      KitPart.scrollbarThumb || KitPart.scrollbarButton => _box(p, frame: s),
       // A keycap: framed, with a one-pixel shadow under it.
       KitPart.kbd => _box(p, frame: s, shadow: true),
     };
@@ -490,13 +505,16 @@ class MonochromeSkin extends KitSkin {
       KitPart.buttonSecondary ||
       KitPart.buttonOutline ||
       KitPart.buttonGhost ||
+      KitPart.spinnerButton ||
       KitPart.buttonDestructive ||
       KitPart.toggle ||
+      KitPart.toolbarButton ||
       KitPart.badgePrimary ||
       KitPart.badgeSecondary ||
       KitPart.badgeOutline ||
       KitPart.badgeDestructive ||
       KitPart.alert ||
+      KitPart.statusField ||
       KitPart.alertDestructive ||
       KitPart.checkbox ||
       KitPart.radio ||
@@ -517,6 +535,8 @@ class MonochromeSkin extends KitSkin {
       KitPart.skeleton ||
       KitPart.link ||
       KitPart.menubar ||
+      KitPart.statusBar ||
+      KitPart.toolbar ||
       KitPart.sheet ||
       KitPart.sheetHandle ||
       KitPart.toast ||
@@ -529,6 +549,7 @@ class MonochromeSkin extends KitSkin {
       KitPart.resizeHandle ||
       KitPart.scrollbarTrack ||
       KitPart.scrollbarThumb ||
+      KitPart.scrollbarButton ||
       KitPart.kbd => -2 * _px,
     };
     if (inset.isNaN) {

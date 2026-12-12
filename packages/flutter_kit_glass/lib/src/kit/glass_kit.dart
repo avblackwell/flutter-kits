@@ -86,6 +86,7 @@ class GlassSkin extends KitSkin {
     KitPart.card ||
     KitPart.dialog ||
     KitPart.alert ||
+    KitPart.statusField ||
     KitPart.alertDestructive => glass.radiusLarge,
     KitPart.checkbox ||
     KitPart.menuItem ||
@@ -123,7 +124,8 @@ class GlassSkin extends KitSkin {
     KitPart.badgeDestructive ||
     KitPart.sheetHandle ||
     KitPart.carouselIndicator ||
-    KitPart.scrollbarThumb => true,
+    KitPart.scrollbarThumb ||
+    KitPart.scrollbarButton => true,
     _ => false,
   };
 
@@ -201,7 +203,7 @@ class GlassSkin extends KitSkin {
         animate: theme.motion.resolve(context).pulse != Duration.zero,
       ),
       KitPart.card => _surface(p, elevation: GlassElevation.raised, blur: true),
-      KitPart.alert => _surface(p, blur: true),
+      KitPart.alert || KitPart.statusField => _surface(p, blur: true),
       KitPart.alertDestructive => _surface(
         p,
         blur: true,
@@ -227,7 +229,7 @@ class GlassSkin extends KitSkin {
         tint: glassStateTint(glass, clear, states),
         sheen: 0.3,
       ),
-      KitPart.buttonGhost || KitPart.menuItem =>
+      KitPart.buttonGhost || KitPart.spinnerButton || KitPart.menuItem =>
         hovered || pressed
             ? _surface(
                 p,
@@ -235,7 +237,7 @@ class GlassSkin extends KitSkin {
                 border: clear,
               )
             : const SizedBox.shrink(),
-      KitPart.toggle =>
+      KitPart.toggle || KitPart.toolbarButton =>
         selected
             ? _surface(p, tint: glass.elevatedSurfaceColor)
             : hovered
@@ -302,6 +304,8 @@ class GlassSkin extends KitSkin {
       ),
       KitPart.link || KitPart.scrollbarTrack => const SizedBox.shrink(),
       KitPart.menubar ||
+      KitPart.statusBar ||
+      KitPart.toolbar ||
       KitPart.sidebar ||
       KitPart.table => _surface(p, blur: true),
       KitPart.menubarItem ||
@@ -361,7 +365,7 @@ class GlassSkin extends KitSkin {
           thickness: hovered || pressed ? 2 : 1,
         ),
       ),
-      KitPart.scrollbarThumb => Padding(
+      KitPart.scrollbarThumb || KitPart.scrollbarButton => Padding(
         padding: const EdgeInsets.all(2),
         child: _surface(
           p,
@@ -404,15 +408,19 @@ class GlassSkin extends KitSkin {
       KitPart.kbd => glass.foregroundColor,
       KitPart.tab || KitPart.toggle =>
         selected ? glass.foregroundColor : glass.secondaryForegroundColor,
+      // Toolbar buttons are commands, not choices: always full strength.
+      KitPart.toolbarButton => glass.foregroundColor,
       KitPart.avatar => glass.foregroundColor,
       KitPart.page ||
       KitPart.card ||
       KitPart.buttonSecondary ||
       KitPart.buttonOutline ||
       KitPart.buttonGhost ||
+      KitPart.spinnerButton ||
       KitPart.badgeSecondary ||
       KitPart.badgeOutline ||
       KitPart.alert ||
+      KitPart.statusField ||
       // Red text over a colorful, blurred backdrop is hard to read, so the
       // error alert keeps normal text and shows its state in the red rim.
       KitPart.alertDestructive ||
@@ -430,6 +438,8 @@ class GlassSkin extends KitSkin {
       KitPart.dialogHeader ||
       KitPart.skeleton ||
       KitPart.menubar ||
+      KitPart.statusBar ||
+      KitPart.toolbar ||
       KitPart.sheet ||
       KitPart.sheetHandle ||
       KitPart.toast ||
@@ -441,7 +451,8 @@ class GlassSkin extends KitSkin {
       KitPart.carouselIndicator ||
       KitPart.resizeHandle ||
       KitPart.scrollbarTrack ||
-      KitPart.scrollbarThumb => glass.foregroundColor,
+      KitPart.scrollbarThumb ||
+      KitPart.scrollbarButton => glass.foregroundColor,
     };
     if (!spec.has(WidgetState.disabled)) return color;
     // A disabled accent fill fades towards the backdrop, so white text on it

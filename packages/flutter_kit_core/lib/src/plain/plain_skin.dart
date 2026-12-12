@@ -80,12 +80,18 @@ class PlainSkin extends KitSkin {
     KitPart.tabList => 8,
     KitPart.checkbox ||
     KitPart.menuItem ||
+    KitPart.spinnerButton ||
+    KitPart.scrollbarButton ||
+    KitPart.toolbarButton ||
     KitPart.listItem ||
     KitPart.menubarItem ||
     KitPart.kbd => 4,
     KitPart.table || KitPart.toast => 8,
     KitPart.sheet ||
     KitPart.sidebar ||
+    KitPart.toolbar ||
+    KitPart.statusBar ||
+    KitPart.statusField ||
     KitPart.calendarRange ||
     KitPart.tableHeader ||
     KitPart.tableColumnHeader ||
@@ -315,6 +321,25 @@ class PlainSkin extends KitSkin {
             ? c.muted
             : (hovered ? c.muted.withValues(alpha: 0.5) : null),
       ),
+      KitPart.spinnerButton || KitPart.scrollbarButton => _box(
+        theme,
+        p,
+        fill: pressed ? c.muted : (hovered ? c.accent : null),
+      ),
+      KitPart.toolbar => _bottomLine(c.border, fill: c.background),
+      KitPart.toolbarButton => _box(
+        theme,
+        p,
+        fill: selected || pressed ? c.accent : (hovered ? c.muted : null),
+        border: selected ? c.input : null,
+      ),
+      KitPart.statusBar => DecoratedBox(
+        decoration: BoxDecoration(
+          color: Color.alphaBlend(c.muted.withValues(alpha: 0.5), c.background),
+          border: Border(top: BorderSide(color: c.border)),
+        ),
+      ),
+      KitPart.statusField => const SizedBox.shrink(),
       KitPart.tableColumnHeader => DecoratedBox(
         decoration: BoxDecoration(
           color: hovered || pressed
@@ -419,6 +444,10 @@ class PlainSkin extends KitSkin {
       KitPart.table ||
       KitPart.tableRow ||
       KitPart.listItem ||
+      KitPart.spinnerButton ||
+      KitPart.scrollbarButton ||
+      KitPart.toolbar ||
+      KitPart.toolbarButton ||
       KitPart.calendarRange ||
       KitPart.carouselIndicator ||
       KitPart.resizeHandle ||
@@ -431,7 +460,10 @@ class PlainSkin extends KitSkin {
         spec.has(WidgetState.error)
             ? c.destructiveForeground
             : c.popoverForeground,
-      KitPart.tableHeader || KitPart.kbd => c.mutedForeground,
+      KitPart.tableHeader ||
+      KitPart.kbd ||
+      KitPart.statusBar ||
+      KitPart.statusField => c.mutedForeground,
       KitPart.tableColumnHeader =>
         selected || hovered ? c.foreground : c.mutedForeground,
       KitPart.calendarDay ||

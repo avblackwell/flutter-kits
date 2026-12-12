@@ -214,12 +214,12 @@ class BrutalistSkin extends KitSkin {
       KitPart.buttonDestructive => button(_c.danger),
       KitPart.buttonOutline => button(_c.surface),
       // No chrome until hovered, then a flat outlined block.
-      KitPart.buttonGhost =>
+      KitPart.buttonGhost || KitPart.spinnerButton || KitPart.scrollbarButton =>
         hot && !disabled
             ? slab(fill: _c.muted, depth: _Depth.flat)
             : const SizedBox.shrink(),
       // On is a flat accent block pushed into the page.
-      KitPart.toggle =>
+      KitPart.toggle || KitPart.toolbarButton =>
         selected
             ? slab(fill: disabled ? _c.muted : _c.accent, depth: _Depth.flat)
             : hot && !disabled
@@ -229,7 +229,7 @@ class BrutalistSkin extends KitSkin {
       KitPart.badgeSecondary => slab(fill: _c.secondary, scale: 0.5),
       KitPart.badgeOutline => slab(fill: _c.surface, scale: 0.5),
       KitPart.badgeDestructive => slab(fill: _c.danger, scale: 0.5),
-      KitPart.alert => slab(fill: _c.surface),
+      KitPart.alert || KitPart.statusField => slab(fill: _c.surface),
       KitPart.alertDestructive => slab(fill: _c.danger),
       // Fields lift toward the viewer while focused, as the kit's own text
       // field does.
@@ -298,7 +298,9 @@ class BrutalistSkin extends KitSkin {
         child: ColoredBox(color: _c.muted),
       ),
       KitPart.link => const SizedBox.shrink(),
-      KitPart.menubar => slab(fill: _c.surface, depth: _Depth.flat),
+      KitPart.menubar ||
+      KitPart.statusBar ||
+      KitPart.toolbar => slab(fill: _c.surface, depth: _Depth.flat),
       KitPart.menubarItem =>
         selected || hot
             ? slab(
@@ -380,6 +382,7 @@ class BrutalistSkin extends KitSkin {
       KitPart.checkbox ||
       KitPart.radio ||
       KitPart.toggle ||
+      KitPart.toolbarButton ||
       KitPart.tab ||
       KitPart.navItem ||
       KitPart.listItem ||
@@ -403,8 +406,11 @@ class BrutalistSkin extends KitSkin {
       KitPart.card ||
       KitPart.buttonOutline ||
       KitPart.buttonGhost ||
+      KitPart.spinnerButton ||
+      KitPart.scrollbarButton ||
       KitPart.badgeOutline ||
       KitPart.alert ||
+      KitPart.statusField ||
       KitPart.input ||
       KitPart.switchTrack ||
       KitPart.switchThumb ||
@@ -417,6 +423,8 @@ class BrutalistSkin extends KitSkin {
       KitPart.dialog ||
       KitPart.skeleton ||
       KitPart.menubar ||
+      KitPart.statusBar ||
+      KitPart.toolbar ||
       KitPart.sheet ||
       KitPart.sheetHandle ||
       KitPart.sidebar ||

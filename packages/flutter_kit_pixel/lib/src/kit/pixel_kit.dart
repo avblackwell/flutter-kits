@@ -160,7 +160,7 @@ class PixelSkin extends KitSkin {
       KitPart.buttonSecondary => _button(c.secondary, spec),
       KitPart.buttonDestructive => _button(c.danger, spec),
       KitPart.buttonOutline => _button(c.surface, spec),
-      KitPart.buttonGhost =>
+      KitPart.buttonGhost || KitPart.spinnerButton =>
         disabled
             ? const SizedBox.shrink()
             : pressed
@@ -168,7 +168,7 @@ class PixelSkin extends KitSkin {
             : hovered
             ? _frame()
             : const SizedBox.shrink(),
-      KitPart.toggle =>
+      KitPart.toggle || KitPart.toolbarButton =>
         selected || pressed
             ? _frame(bevel: PixelBevel.sunken, color: c.secondary)
             : hovered
@@ -178,7 +178,8 @@ class PixelSkin extends KitSkin {
       KitPart.badgeSecondary => _frame(color: c.secondary),
       KitPart.badgeOutline => _frame(bevel: PixelBevel.flat, color: c.surface),
       KitPart.badgeDestructive => _frame(color: c.danger),
-      KitPart.alert => _frame(bevel: PixelBevel.flat, color: c.surface),
+      KitPart.alert ||
+      KitPart.statusField => _frame(bevel: PixelBevel.flat, color: c.surface),
       KitPart.alertDestructive => _frame(
         bevel: PixelBevel.flat,
         color: c.surface,
@@ -249,7 +250,9 @@ class PixelSkin extends KitSkin {
         ),
       ),
       KitPart.link => const SizedBox.shrink(),
-      KitPart.menubar => _frame(notched: false),
+      KitPart.menubar ||
+      KitPart.statusBar ||
+      KitPart.toolbar => _frame(notched: false),
       KitPart.menubarItem =>
         selected || pressed
             ? ColoredBox(color: c.primary)
@@ -304,7 +307,8 @@ class PixelSkin extends KitSkin {
       ),
       KitPart.resizeHandle => _frame(bevel: PixelBevel.flat, color: c.shade),
       KitPart.scrollbarTrack => ColoredBox(color: c.surfaceSunken),
-      KitPart.scrollbarThumb => _frame(notched: false),
+      KitPart.scrollbarThumb ||
+      KitPart.scrollbarButton => _frame(notched: false),
       KitPart.kbd => _frame(shadow: true),
     };
     // Buttons paint their own disabled face; everything else fades.
@@ -313,7 +317,8 @@ class PixelSkin extends KitSkin {
       KitPart.buttonSecondary ||
       KitPart.buttonDestructive ||
       KitPart.buttonOutline ||
-      KitPart.buttonGhost => true,
+      KitPart.buttonGhost ||
+      KitPart.spinnerButton => true,
       _ => false,
     };
     return disabled && !ownDisabled
@@ -336,7 +341,8 @@ class PixelSkin extends KitSkin {
       KitPart.dialogHeader => c.onPrimary,
       KitPart.buttonSecondary || KitPart.badgeSecondary => c.onSecondary,
       KitPart.buttonDestructive || KitPart.badgeDestructive => c.onDanger,
-      KitPart.toggle => selected ? c.onSecondary : c.text,
+      KitPart.toggle ||
+      KitPart.toolbarButton => selected ? c.onSecondary : c.text,
       KitPart.checkbox => selected ? c.onPrimary : c.text,
       KitPart.radio => selected ? c.primary : c.text,
       KitPart.menuItem =>
@@ -358,8 +364,10 @@ class PixelSkin extends KitSkin {
       KitPart.card ||
       KitPart.buttonOutline ||
       KitPart.buttonGhost ||
+      KitPart.spinnerButton ||
       KitPart.badgeOutline ||
       KitPart.alert ||
+      KitPart.statusField ||
       KitPart.input ||
       KitPart.switchTrack ||
       KitPart.switchThumb ||
@@ -376,6 +384,8 @@ class PixelSkin extends KitSkin {
       KitPart.dialog ||
       KitPart.skeleton ||
       KitPart.menubar ||
+      KitPart.statusBar ||
+      KitPart.toolbar ||
       KitPart.sheet ||
       KitPart.sheetHandle ||
       KitPart.accordionTrigger ||
@@ -388,6 +398,7 @@ class PixelSkin extends KitSkin {
       KitPart.resizeHandle ||
       KitPart.scrollbarTrack ||
       KitPart.scrollbarThumb ||
+      KitPart.scrollbarButton ||
       KitPart.kbd => c.text,
     };
   }

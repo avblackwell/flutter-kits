@@ -55,6 +55,7 @@ class KitRowList<T> extends StatefulWidget {
     this.onKey,
     this.scrollController,
     this.showScrollbar = true,
+    this.scrollbarArrows = false,
     this.focusNode,
     this.autofocus = false,
     this.semanticLabel,
@@ -94,6 +95,9 @@ class KitRowList<T> extends StatefulWidget {
 
   /// Whether to show a vertical [KitScrollbar] beside the rows.
   final bool showScrollbar;
+
+  /// Whether the scrollbar has arrow buttons (see [KitScrollbar.showArrows]).
+  final bool scrollbarArrows;
 
   /// The focus node. One is created if null.
   final FocusNode? focusNode;
@@ -506,7 +510,10 @@ class _KitRowListState<T> extends State<KitRowList<T>> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
                   Expanded(child: rows),
-                  KitScrollbar(controller: _scroll),
+                  KitScrollbar(
+                    controller: _scroll,
+                    showArrows: widget.scrollbarArrows,
+                  ),
                 ],
               )
             : rows,

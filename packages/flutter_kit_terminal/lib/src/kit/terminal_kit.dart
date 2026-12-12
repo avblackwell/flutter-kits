@@ -196,18 +196,20 @@ class TerminalSkin extends KitSkin {
             ? TerminalBorderStyle.double
             : null,
       ),
-      KitPart.alert => _frame(fg),
+      KitPart.alert || KitPart.statusField => _frame(fg),
       KitPart.alertDestructive => _frame(_t.error),
       // The default action is drawn in inverse video; it brightens to the
       // accent phosphor while hovered or pressed.
       KitPart.buttonPrimary => _inverse(lit ? _t.accent : fg),
       KitPart.buttonSecondary => lit ? _inverse(fg) : _thin(fg, fill: muted),
       KitPart.buttonOutline => lit ? _inverse(fg) : _thin(fg),
-      KitPart.buttonGhost => lit ? _inverse(fg) : _none,
+      KitPart.buttonGhost ||
+      KitPart.spinnerButton ||
+      KitPart.scrollbarButton => lit ? _inverse(fg) : _none,
       KitPart.buttonDestructive => _inverse(
         lit ? Color.lerp(_t.error, _t.accent, 0.35)! : _t.error,
       ),
-      KitPart.toggle =>
+      KitPart.toggle || KitPart.toolbarButton =>
         selected || pressed
             ? _inverse(fg)
             : hovered
@@ -274,7 +276,9 @@ class TerminalSkin extends KitSkin {
         child: CustomPaint(painter: _ShadePainter(dim, fill: muted)),
       ),
       KitPart.link => _none,
-      KitPart.menubar => _rule(fg, fill: muted),
+      KitPart.menubar ||
+      KitPart.statusBar ||
+      KitPart.toolbar => _rule(fg, fill: muted),
       KitPart.menubarItem => selected || lit ? _inverse(fg) : _none,
       KitPart.sheetHandle => _fill(dim),
       KitPart.toast => _frame(error ? _t.error : fg),
@@ -349,8 +353,11 @@ class TerminalSkin extends KitSkin {
       KitPart.buttonSecondary ||
       KitPart.buttonOutline ||
       KitPart.buttonGhost ||
+      KitPart.spinnerButton ||
+      KitPart.scrollbarButton ||
       KitPart.menubarItem => lit || selected ? paper : fg,
       KitPart.toggle ||
+      KitPart.toolbarButton ||
       KitPart.tab => selected || spec.has(WidgetState.pressed) ? paper : _t.dim,
       KitPart.navItem || KitPart.listItem =>
         selected || spec.has(WidgetState.pressed) ? paper : fg,
@@ -379,6 +386,7 @@ class TerminalSkin extends KitSkin {
       KitPart.card ||
       KitPart.badgeOutline ||
       KitPart.alert ||
+      KitPart.statusField ||
       KitPart.switchThumb ||
       KitPart.sliderTrack ||
       KitPart.sliderRange ||
@@ -391,6 +399,8 @@ class TerminalSkin extends KitSkin {
       KitPart.dialog ||
       KitPart.skeleton ||
       KitPart.menubar ||
+      KitPart.statusBar ||
+      KitPart.toolbar ||
       KitPart.sheet ||
       KitPart.sheetHandle ||
       KitPart.accordionTrigger ||

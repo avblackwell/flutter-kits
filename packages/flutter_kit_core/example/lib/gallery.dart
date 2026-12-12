@@ -170,7 +170,7 @@ class _GalleryPageState extends State<GalleryPage> {
                 label: 'Delete',
                 variant: KitButtonVariant.destructive,
               ),
-              const KitButton(onPressed: null, label: 'Disabled'),
+              const KitButton(label: 'Disabled'),
             ],
           ),
           Wrap(

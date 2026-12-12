@@ -132,13 +132,17 @@ class Retro95Skin extends KitSkin {
         pressed ? Retro95BevelStyle.sunkenThin : Retro95BevelStyle.raisedThin,
       ),
       // Toolbar-style: flat until hovered.
+      // Spinner arrows are small raised buttons that press in.
+      KitPart.spinnerButton => _bevel(
+        pressed ? Retro95BevelStyle.pressed : Retro95BevelStyle.raised,
+      ),
       KitPart.buttonGhost =>
         pressed
             ? _bevel(Retro95BevelStyle.sunkenThin)
             : hovered
             ? _bevel(Retro95BevelStyle.raisedThin)
             : const SizedBox.shrink(),
-      KitPart.toggle =>
+      KitPart.toggle || KitPart.toolbarButton =>
         selected || pressed
             ? _bevel(Retro95BevelStyle.sunkenThin, fill: _latchedFill)
             : hovered
@@ -150,6 +154,8 @@ class Retro95Skin extends KitSkin {
       KitPart.badgeDestructive => _flat(theme.colors.destructive),
       KitPart.alert ||
       KitPart.alertDestructive => _bevel(Retro95BevelStyle.etched),
+      // Status bar panes are shallow wells, as on the classic desktop.
+      KitPart.statusField => _bevel(Retro95BevelStyle.sunkenThin),
       KitPart.input || KitPart.checkbox || KitPart.avatar => _bevel(
         Retro95BevelStyle.field,
         fill: disabled ? palette.face : palette.fieldBackground,
@@ -211,7 +217,10 @@ class Retro95Skin extends KitSkin {
       KitPart.skeleton || KitPart.scrollbarTrack => CustomPaint(
         painter: _DitherPainter(palette.face, palette.highlight),
       ),
-      KitPart.link || KitPart.menubar => const SizedBox.shrink(),
+      KitPart.link ||
+      KitPart.menubar ||
+      KitPart.statusBar ||
+      KitPart.toolbar => const SizedBox.shrink(),
       // Menubar titles pop up when hovered and sink while their menu is open.
       KitPart.menubarItem =>
         selected || pressed
@@ -223,6 +232,9 @@ class Retro95Skin extends KitSkin {
       KitPart.sheetHandle ||
       KitPart.resizeHandle ||
       KitPart.scrollbarThumb => _bevel(Retro95BevelStyle.raised),
+      KitPart.scrollbarButton => _bevel(
+        pressed ? Retro95BevelStyle.pressed : Retro95BevelStyle.raised,
+      ),
       // Toasts look like the old notification balloons.
       KitPart.toast => _flat(palette.tooltip, border: palette.darkShadow),
       KitPart.accordionTrigger => _bevel(
@@ -295,10 +307,13 @@ class Retro95Skin extends KitSkin {
       KitPart.buttonSecondary ||
       KitPart.buttonOutline ||
       KitPart.buttonGhost ||
+      KitPart.spinnerButton ||
       KitPart.toggle ||
+      KitPart.toolbarButton ||
       KitPart.badgeSecondary ||
       KitPart.badgeOutline ||
       KitPart.alert ||
+      KitPart.statusField ||
       KitPart.input ||
       KitPart.checkbox ||
       KitPart.radio ||
@@ -318,6 +333,8 @@ class Retro95Skin extends KitSkin {
       KitPart.avatar ||
       KitPart.skeleton ||
       KitPart.menubar ||
+      KitPart.statusBar ||
+      KitPart.toolbar ||
       KitPart.menubarItem ||
       KitPart.sheet ||
       KitPart.sheetHandle ||
@@ -331,6 +348,7 @@ class Retro95Skin extends KitSkin {
       KitPart.resizeHandle ||
       KitPart.scrollbarTrack ||
       KitPart.scrollbarThumb ||
+      KitPart.scrollbarButton ||
       KitPart.kbd => palette.text,
     };
   }
