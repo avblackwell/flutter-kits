@@ -1,3 +1,8 @@
+## Unreleased
+
+- Add `BrutalistKit` and `BrutalistSkin`, a theme for the shared `Kit*`
+  widgets in `flutter_kit_core`.
+
 ## 0.1.0
 
 - First release: theme (light and dark), buttons, icon buttons, text field,
