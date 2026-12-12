@@ -10,6 +10,7 @@ import 'src/theme/terminal_theme.dart';
 
 export 'src/effects/crt_screen.dart';
 export 'src/foundation/terminal_control.dart';
+export 'src/kit/terminal_kit.dart';
 export 'src/painting/terminal_painters.dart';
 export 'src/theme/terminal_theme.dart';
 export 'src/widgets/terminal_box.dart';
