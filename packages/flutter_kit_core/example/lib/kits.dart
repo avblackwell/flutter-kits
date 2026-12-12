@@ -1,4 +1,5 @@
 import 'package:flutter_kit_core/flutter_kit_core.dart';
+import 'package:flutter_kit_cyberpunk/flutter_kit_cyberpunk.dart';
 import 'package:flutter_kit_glass/flutter_kit_glass.dart';
 import 'package:flutter_kit_retro95/flutter_kit_retro95.dart';
 
@@ -20,7 +21,13 @@ enum GalleryKit {
   glass('Glass'),
 
   /// Frosted glass, dark.
-  glassDark('Glass dark');
+  glassDark('Glass dark'),
+
+  /// Neon HUD.
+  cyberpunk('Cyberpunk'),
+
+  /// Neon HUD, acid palette.
+  cyberpunkAcid('Cyberpunk acid');
 
   const GalleryKit(this.label);
 
@@ -35,5 +42,7 @@ enum GalleryKit {
     GalleryKit.retro95HighContrast => Retro95Kit.highContrast(),
     GalleryKit.glass => GlassKit.light(),
     GalleryKit.glassDark => GlassKit.dark(),
+    GalleryKit.cyberpunk => CyberKit.neon(),
+    GalleryKit.cyberpunkAcid => CyberKit.acid(),
   };
 }
