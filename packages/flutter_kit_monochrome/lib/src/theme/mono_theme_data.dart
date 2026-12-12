@@ -17,6 +17,12 @@ import '../painting/mono_pattern.dart';
 /// whole kit, including phosphor-style green or amber screens.
 @immutable
 class MonoThemeData with Diagnosticable {
+  /// The bundled bitmap-era system face (ChicagoFLF, public domain), used
+  /// for all text by default. It is already heavy, so titles stay at its one
+  /// weight instead of a faked bold.
+  static const String bundledFontFamily =
+      'packages/flutter_kit_monochrome/ChicagoFLF';
+
   /// Creates a theme. All values have sensible one-bit defaults.
   const MonoThemeData({
     this.ink = const Color(0xFF000000),
@@ -27,11 +33,15 @@ class MonoThemeData with Diagnosticable {
     this.buttonRadius = 6,
     this.desktopPattern = MonoPattern.gray50,
     this.disabledPattern = MonoPattern.gray50,
-    this.textStyle = const TextStyle(fontSize: 13, height: 1.25),
-    this.titleTextStyle = const TextStyle(
+    this.textStyle = const TextStyle(
+      fontFamily: bundledFontFamily,
       fontSize: 13,
       height: 1.25,
-      fontWeight: FontWeight.w700,
+    ),
+    this.titleTextStyle = const TextStyle(
+      fontFamily: bundledFontFamily,
+      fontSize: 13,
+      height: 1.25,
     ),
     this.selectionColor = const Color(0x66000000),
     this.controlSize = 13,

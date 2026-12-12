@@ -1,4 +1,8 @@
 # Example apps follow the workspace lints, without the public API docs rule.
+analyzer:
+  exclude:
+    - build/**
+    - web/**
 include: ../../../analysis_options.yaml
 
 linter:

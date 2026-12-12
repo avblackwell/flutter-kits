@@ -47,16 +47,22 @@ class SketchThemeData with Diagnosticable {
     this.hatchGap = 6.0,
     this.hatchAngle = -0.7853981633974483,
     this.cornerRadius = 6.0,
-    this.fontFamily,
+    this.fontFamily = bundledFontFamily,
     this.fontFamilyFallback,
     this.fontSize = 16.0,
     this.headingFontSize = 22.0,
     this.animationDuration = const Duration(milliseconds: 160),
   });
 
+  /// The bundled handwriting family (Architects Daughter, SIL Open Font License),
+  /// used for all text by default. Pass another family, or null for the
+  /// platform default, to the constructors.
+  static const String bundledFontFamily =
+      'packages/flutter_kit_sketch/ArchitectsDaughter';
+
   /// Graphite on off-white paper. The default theme.
   const SketchThemeData.paper({
-    String? fontFamily,
+    String? fontFamily = bundledFontFamily,
     List<String>? fontFamilyFallback,
   }) : this(
          paperColor: const Color(0xFFFBF8EF),
@@ -74,7 +80,7 @@ class SketchThemeData with Diagnosticable {
 
   /// Chalk on a dark slate board.
   const SketchThemeData.chalkboard({
-    String? fontFamily,
+    String? fontFamily = bundledFontFamily,
     List<String>? fontFamilyFallback,
   }) : this(
          paperColor: const Color(0xFF26302B),

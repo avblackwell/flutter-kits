@@ -20,16 +20,20 @@ abstract final class BrutalistKit {
   /// Black ink on warm off-white paper.
   ///
   /// A [radius] such as 8 gives the softer "neo" variant.
-  static KitThemeData light({String? fontFamily, double radius = 0}) =>
-      fromBrutalist(
-        BrutalistThemeData.light(fontFamily: fontFamily, radius: radius),
-      );
+  static KitThemeData light({
+    String? fontFamily = BrutalistThemeData.bundledFontFamily,
+    double radius = 0,
+  }) => fromBrutalist(
+    BrutalistThemeData.light(fontFamily: fontFamily, radius: radius),
+  );
 
   /// Near-white ink on charcoal paper. Tones stay loud with black text.
-  static KitThemeData dark({String? fontFamily, double radius = 0}) =>
-      fromBrutalist(
-        BrutalistThemeData.dark(fontFamily: fontFamily, radius: radius),
-      );
+  static KitThemeData dark({
+    String? fontFamily = BrutalistThemeData.bundledFontFamily,
+    double radius = 0,
+  }) => fromBrutalist(
+    BrutalistThemeData.dark(fontFamily: fontFamily, radius: radius),
+  );
 
   /// Builds a kit theme from any [BrutalistThemeData].
   static KitThemeData fromBrutalist(BrutalistThemeData b) {

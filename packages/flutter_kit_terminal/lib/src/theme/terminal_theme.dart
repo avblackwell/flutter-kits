@@ -95,10 +95,15 @@ class TerminalThemeData with Diagnosticable {
   factory TerminalThemeData.fallback() =>
       TerminalThemeData.phosphor(TerminalPhosphor.green);
 
-  /// Default monospace text style. The generic `monospace` family resolves to
-  /// the platform's monospace font; the fallbacks cover common desktop fonts.
+  /// The bundled monospace family (IBM Plex Mono, SIL Open Font License).
+  static const String bundledFontFamily =
+      'packages/flutter_kit_terminal/IBMPlexMono';
+
+  /// Default monospace text style: the bundled IBM Plex Mono, so the kit looks
+  /// the same on every platform, including the web. The fallbacks only cover
+  /// glyphs it lacks.
   static const TextStyle defaultTextStyle = TextStyle(
-    fontFamily: 'monospace',
+    fontFamily: bundledFontFamily,
     fontFamilyFallback: <String>[
       'Cascadia Mono',
       'Consolas',

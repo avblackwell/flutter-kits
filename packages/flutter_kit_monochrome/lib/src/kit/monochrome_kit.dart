@@ -49,7 +49,9 @@ abstract final class MonochromeKit {
       typography: KitTypography(
         fontFamily: p.textStyle.fontFamily,
         fontFamilyFallback: p.textStyle.fontFamilyFallback,
-        strong: FontWeight.w700,
+        // The bundled face has a single, already heavy weight.
+        medium: FontWeight.w400,
+        strong: FontWeight.w400,
       ),
       colors: KitColors(
         background: p.paper,

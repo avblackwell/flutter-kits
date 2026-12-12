@@ -36,7 +36,7 @@ abstract final class CyberKit {
       typography: KitTypography(
         fontFamily: c.fontFamily,
         fontFamilyFallback: c.fontFamilyFallback,
-        monoFontFamily: c.fontFamily,
+        monoFontFamily: CyberThemeData.bundledMonoFontFamily,
         medium: FontWeight.w600,
         strong: FontWeight.w700,
       ),
