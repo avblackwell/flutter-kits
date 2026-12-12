@@ -151,10 +151,21 @@ class EinkSkin extends KitSkin {
       ),
       KitPart.buttonGhost => _box(fill: inverted ? _ink : hover),
       // A double-weight rule marks the dangerous action.
-      KitPart.buttonDestructive => _box(
-        fill: inverted ? _ink : (hover ?? _paper),
-        border: line,
-        width: _rule,
+      // A heavy rule plus an inner hairline: a double frame that stays
+      // distinct from the outline button without colour.
+      KitPart.buttonDestructive => Stack(
+        fit: StackFit.expand,
+        children: <Widget>[
+          _box(
+            fill: inverted ? _ink : (hover ?? _paper),
+            border: line,
+            width: _rule,
+          ),
+          Padding(
+            padding: EdgeInsets.all(_rule + 2),
+            child: _box(border: inverted ? _paper : line),
+          ),
+        ],
       ),
       KitPart.toggle => _box(
         fill: inverted ? _ink : hover,
@@ -172,9 +183,12 @@ class EinkSkin extends KitSkin {
       // Errors are an inverted block, as the kit's notices are.
       KitPart.alertDestructive => _box(fill: _ink, border: _ink, width: _rule),
       // Text fields are a ruled line to write on, not a box.
+      // An invalid field also gets a heavy margin rule at its start, so it
+      // differs from a focused one without colour.
       KitPart.input => _lines(
         fill: focused && !disabled ? _wash.withValues(alpha: 0.4) : null,
         bottom: _side(line, focused || error ? _rule : _hair),
+        start: error ? _side(line, _rule) : BorderSide.none,
       ),
       KitPart.checkbox => _box(
         fill: selected && !disabled ? _ink : (hover ?? _paper),

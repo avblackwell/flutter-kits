@@ -177,7 +177,14 @@ class TerminalSkin extends KitSkin {
           vignette: _t.vignetteStrength,
         ),
       ),
-      KitPart.card ||
+      // Panels use the double box-drawing frame of a text-mode UI; floating
+      // and list surfaces keep the single line.
+      KitPart.card => _frame(
+        fg,
+        style: _t.borderStyle == TerminalBorderStyle.single
+            ? TerminalBorderStyle.double
+            : null,
+      ),
       KitPart.popover ||
       KitPart.sheet ||
       KitPart.sidebar ||
@@ -217,8 +224,10 @@ class TerminalSkin extends KitSkin {
             ? _t.accent
             : fg,
       ),
+      // A disabled box is drawn as an outline with a dim mark, not in
+      // inverse video, so it does not read as an active, checked box.
       KitPart.checkbox =>
-        selected
+        selected && !spec.has(WidgetState.disabled)
             ? _inverse(error ? _t.error : fg)
             : _thin(error ? _t.error : fg),
       KitPart.radio => CustomPaint(
