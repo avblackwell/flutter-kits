@@ -1,0 +1,23 @@
+name: flutter_kit_terra
+description: >-
+  A calm desktop kit theme for the shared flutter_kit_core widgets: warm
+  off-white panels, hairline borders, top-lit gradients, deep blue selection
+  and a dotted focus rectangle.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.10.0
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_kit_core:
+    path: ../flutter_kit_core
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter

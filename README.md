@@ -32,6 +32,7 @@ Run the gallery with `cd packages/flutter_kit_core/example && flutter run`.
 | Sketch | Hand-drawn pencil outlines and hatching | [`flutter_kit_sketch`](packages/flutter_kit_sketch) |
 | Skeuomorphic | Leather, paper, metal plates, physical dials | [`flutter_kit_skeuomorphic`](packages/flutter_kit_skeuomorphic) |
 | Terminal | Keyboard-first CRT: phosphor text, box-drawing borders | [`flutter_kit_terminal`](packages/flutter_kit_terminal) |
+| Terra | Calm desktop: warm panels, hairlines, top-lit gradients, blue selection | [`flutter_kit_terra`](packages/flutter_kit_terra) |
 
 ## Getting started
 
@@ -50,7 +51,7 @@ cd example && flutter run -d windows   # or chrome, macos, linux
 pubspec.yaml               workspace root (lists every package)
 analysis_options.yaml      shared lints for all kits
 packages/
-  flutter_kit_retro95/     one folder per kit, same shape for all 13
+  flutter_kit_retro95/     one folder per kit, same shape for every kit
     lib/flutter_kit_retro95.dart   public API (barrel file)
     lib/src/theme/         theme data + InheritedTheme
     lib/src/foundation/    low-level painters (bevels, glyphs, icons)
