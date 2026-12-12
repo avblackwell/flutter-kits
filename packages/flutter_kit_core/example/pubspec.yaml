@@ -17,6 +17,8 @@ dependencies:
     path: ../../flutter_kit_glass
   flutter_kit_retro95:
     path: ../../flutter_kit_retro95
+  flutter_kit_skeuomorphic:
+    path: ../../flutter_kit_skeuomorphic
 
 dev_dependencies:
   flutter_lints: ^6.0.0

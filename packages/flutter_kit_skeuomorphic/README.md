@@ -76,6 +76,21 @@ void main() => runApp(
 | Lists | `SkeuoListTile` (ledger row with highlighter selection), `SkeuoScrollbar` (groove with brass thumb) |
 | Building blocks | `SkeuoPressable` (focus/hover/press/Enter/Space), `SkeuoFocusRing`, `LeatherPainter`, `PaperPainter`, `BrushedMetalPainter`, `paintInnerShadow`, `paintStitches`, `raisedShadows` |
 
+## Use it as a theme for the shared widgets
+
+The kit is also a theme for the shared widgets in `flutter_kit_core`. Give
+`KitApp` one of its themes and every `Kit*` widget paints as stitched leather,
+brass and steel, at exactly the size and position it has under any other kit:
+
+```dart
+KitApp(theme: SkeuoKit.saddle(), home: const MyHome()); // or SkeuoKit.ebony()
+```
+
+`SkeuoKit.fromPalette` builds a theme from any `SkeuoThemeData`, so a palette
+made with `copyWith` carries over. The `Skeuo*` widgets above stay available
+as optional extras (dials, gauges, lamps, the bat-handle switch); they are
+outside the swap guarantee.
+
 ## Theming
 
 All colors, radii, stitch metrics, grain density and text styles live in
