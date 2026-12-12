@@ -1,4 +1,5 @@
 import 'package:flutter_kit_core/flutter_kit_core.dart';
+import 'package:flutter_kit_eink/flutter_kit_eink.dart';
 import 'package:flutter_kit_glass/flutter_kit_glass.dart';
 import 'package:flutter_kit_retro95/flutter_kit_retro95.dart';
 
@@ -20,7 +21,13 @@ enum GalleryKit {
   glass('Glass'),
 
   /// Frosted glass, dark.
-  glassDark('Glass dark');
+  glassDark('Glass dark'),
+
+  /// Ink on paper.
+  eink('E-ink'),
+
+  /// Ink on paper, night.
+  einkNight('E-ink night');
 
   const GalleryKit(this.label);
 
@@ -35,5 +42,7 @@ enum GalleryKit {
     GalleryKit.retro95HighContrast => Retro95Kit.highContrast(),
     GalleryKit.glass => GlassKit.light(),
     GalleryKit.glassDark => GlassKit.dark(),
+    GalleryKit.eink => EinkKit.day(),
+    GalleryKit.einkNight => EinkKit.night(),
   };
 }
