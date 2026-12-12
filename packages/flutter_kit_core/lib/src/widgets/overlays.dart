@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter/widgets.dart';
 
 import '../foundation/glyphs.dart';
@@ -121,7 +122,11 @@ class KitDialog extends StatelessWidget {
     this.child,
     this.actions = const <Widget>[],
     this.showClose = true,
+    this.role = SemanticsRole.dialog,
   });
+
+  /// The semantics role: a dialog, or an alert dialog that needs an answer.
+  final SemanticsRole role;
 
   /// The title, shown in the dialog's title strip.
   final String title;
@@ -151,6 +156,7 @@ class KitDialog extends StatelessWidget {
             scopesRoute: true,
             namesRoute: true,
             explicitChildNodes: true,
+            role: role,
             label: title,
             child: KitSurface(
               part: KitPart.dialog,

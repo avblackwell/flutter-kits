@@ -78,7 +78,17 @@ class PlainSkin extends KitSkin {
     KitPart.card || KitPart.dialog => 12,
     KitPart.popover || KitPart.alert || KitPart.alertDestructive => 8,
     KitPart.tabList => 8,
-    KitPart.checkbox || KitPart.menuItem => 4,
+    KitPart.checkbox ||
+    KitPart.menuItem ||
+    KitPart.menubarItem ||
+    KitPart.kbd => 4,
+    KitPart.table || KitPart.toast => 8,
+    KitPart.sheet ||
+    KitPart.sidebar ||
+    KitPart.calendarRange ||
+    KitPart.tableHeader ||
+    KitPart.tableRow ||
+    KitPart.page => 0,
     _ => 6,
   };
 
@@ -96,7 +106,10 @@ class PlainSkin extends KitSkin {
     KitPart.sliderTrack ||
     KitPart.sliderRange ||
     KitPart.progressTrack ||
-    KitPart.progressIndicator => const StadiumBorder(),
+    KitPart.progressIndicator ||
+    KitPart.sheetHandle ||
+    KitPart.scrollbarThumb => const StadiumBorder(),
+    KitPart.carouselIndicator => const CircleBorder(),
     _ => RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(_radius(part)),
     ),
@@ -262,6 +275,76 @@ class PlainSkin extends KitSkin {
         opacity: 1 - 0.5 * spec.animation,
         child: _box(theme, p, fill: c.muted),
       ),
+      KitPart.link ||
+      KitPart.scrollbarTrack ||
+      KitPart.accordionTrigger => const SizedBox.shrink(),
+      KitPart.menubar => _box(theme, p, fill: c.background, border: c.border),
+      KitPart.menubarItem || KitPart.navItem => _box(
+        theme,
+        p,
+        fill: hovered || pressed || selected ? c.accent : null,
+      ),
+      KitPart.sheet => _box(
+        theme,
+        p,
+        fill: c.background,
+        border: c.border,
+        shadows: floating,
+      ),
+      KitPart.sheetHandle => _box(theme, p, fill: c.muted),
+      KitPart.toast => _box(
+        theme,
+        p,
+        fill: error ? c.destructive : c.popover,
+        border: error ? c.destructive : c.border,
+        shadows: floating,
+      ),
+      KitPart.sidebar => _box(
+        theme,
+        p,
+        fill: Color.alphaBlend(c.muted.withValues(alpha: 0.5), c.background),
+        border: c.border,
+      ),
+      KitPart.table => _box(theme, p, border: c.border),
+      KitPart.tableHeader => _bottomLine(c.border),
+      KitPart.tableRow => _bottomLine(
+        c.border,
+        fill: selected
+            ? c.muted
+            : (hovered ? c.muted.withValues(alpha: 0.5) : null),
+      ),
+      KitPart.calendarDay => _box(
+        theme,
+        p,
+        fill: selected ? c.primary : (hovered ? c.accent : null),
+      ),
+      KitPart.calendarToday => _box(
+        theme,
+        p,
+        fill: selected ? c.primary : c.accent,
+      ),
+      KitPart.calendarRange => ColoredBox(color: c.accent),
+      KitPart.carouselIndicator => _box(
+        theme,
+        p,
+        fill: selected ? c.primary : c.input,
+      ),
+      KitPart.resizeHandle => CustomPaint(
+        painter: KitCenterLinePainter(
+          hovered || pressed || spec.has(WidgetState.focused)
+              ? c.ring
+              : c.border,
+        ),
+      ),
+      KitPart.scrollbarThumb => Padding(
+        padding: const EdgeInsets.all(2),
+        child: _box(
+          theme,
+          p,
+          fill: hovered || pressed ? c.mutedForeground : c.input,
+        ),
+      ),
+      KitPart.kbd => _box(theme, p, fill: c.muted, border: c.border),
     };
     return spec.has(WidgetState.disabled)
         ? Opacity(opacity: 0.5, child: painted)
@@ -289,7 +372,10 @@ class PlainSkin extends KitSkin {
       KitPart.buttonOutline ||
       KitPart.buttonGhost => hovered ? c.accentForeground : c.foreground,
       KitPart.toggle => selected ? c.accentForeground : c.mutedForeground,
-      KitPart.menuItem => hovered ? c.accentForeground : c.popoverForeground,
+      KitPart.menuItem =>
+        spec.has(WidgetState.error)
+            ? c.destructive
+            : (hovered ? c.accentForeground : c.popoverForeground),
       KitPart.tab => selected ? c.foreground : c.mutedForeground,
       KitPart.alertDestructive => c.destructive,
       KitPart.radio || KitPart.sliderThumb || KitPart.sliderRange => c.primary,
@@ -304,7 +390,29 @@ class PlainSkin extends KitSkin {
       KitPart.separator ||
       KitPart.tabList ||
       KitPart.dialogHeader ||
-      KitPart.skeleton => c.foreground,
+      KitPart.skeleton ||
+      KitPart.menubar ||
+      KitPart.sheet ||
+      KitPart.sheetHandle ||
+      KitPart.accordionTrigger ||
+      KitPart.sidebar ||
+      KitPart.table ||
+      KitPart.tableRow ||
+      KitPart.calendarRange ||
+      KitPart.carouselIndicator ||
+      KitPart.resizeHandle ||
+      KitPart.scrollbarTrack ||
+      KitPart.scrollbarThumb => c.foreground,
+      KitPart.link => c.primary,
+      KitPart.menubarItem || KitPart.navItem =>
+        hovered || selected ? c.accentForeground : c.foreground,
+      KitPart.toast =>
+        spec.has(WidgetState.error)
+            ? c.destructiveForeground
+            : c.popoverForeground,
+      KitPart.tableHeader || KitPart.kbd => c.mutedForeground,
+      KitPart.calendarDay ||
+      KitPart.calendarToday => selected ? c.primaryForeground : c.foreground,
     };
     return spec.has(WidgetState.disabled)
         ? color.withValues(alpha: color.a * 0.5)
@@ -340,6 +448,13 @@ class PlainSkin extends KitSkin {
     );
   }
 
+  Widget _bottomLine(Color line, {Color? fill}) => DecoratedBox(
+    decoration: BoxDecoration(
+      color: fill,
+      border: Border(bottom: BorderSide(color: line)),
+    ),
+  );
+
   @override
   Color barrier(KitThemeData theme) => const Color(0x80000000);
 
@@ -351,4 +466,37 @@ class PlainSkin extends KitSkin {
 
   @override
   int get hashCode => (PlainSkin).hashCode;
+}
+
+/// Paints a one-pixel line through the middle of the box, along its longer
+/// side. Skins use it for resize handles.
+class KitCenterLinePainter extends CustomPainter {
+  /// Creates a center line in [color], [thickness] pixels wide.
+  const KitCenterLinePainter(this.color, {this.thickness = 1});
+
+  /// The line color.
+  final Color color;
+
+  /// The line thickness.
+  final double thickness;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final Paint paint = Paint()..color = color;
+    if (size.height >= size.width) {
+      canvas.drawRect(
+        Rect.fromLTWH((size.width - thickness) / 2, 0, thickness, size.height),
+        paint,
+      );
+    } else {
+      canvas.drawRect(
+        Rect.fromLTWH(0, (size.height - thickness) / 2, size.width, thickness),
+        paint,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(KitCenterLinePainter old) =>
+      old.color != color || old.thickness != thickness;
 }

@@ -189,9 +189,53 @@ class Retro95Skin extends KitSkin {
           ),
         ),
       ),
-      KitPart.skeleton => CustomPaint(
+      KitPart.skeleton || KitPart.scrollbarTrack => CustomPaint(
         painter: _DitherPainter(palette.face, palette.highlight),
       ),
+      KitPart.link || KitPart.menubar => const SizedBox.shrink(),
+      // Menubar titles pop up when hovered and sink while their menu is open.
+      KitPart.menubarItem =>
+        selected || pressed
+            ? _bevel(Retro95BevelStyle.sunkenThin)
+            : hovered
+            ? _bevel(Retro95BevelStyle.raisedThin)
+            : const SizedBox.shrink(),
+      KitPart.sheet => _bevel(Retro95BevelStyle.window),
+      KitPart.sheetHandle ||
+      KitPart.resizeHandle ||
+      KitPart.scrollbarThumb => _bevel(Retro95BevelStyle.raised),
+      // Toasts look like the old notification balloons.
+      KitPart.toast => _flat(palette.tooltip, border: palette.darkShadow),
+      KitPart.accordionTrigger => _bevel(
+        selected || pressed
+            ? Retro95BevelStyle.sunkenThin
+            : Retro95BevelStyle.raisedThin,
+      ),
+      // Sidebars and tables are white list panes, as in a file manager.
+      KitPart.sidebar || KitPart.table => _bevel(
+        Retro95BevelStyle.field,
+        fill: palette.fieldBackground,
+      ),
+      KitPart.tableHeader => _bevel(Retro95BevelStyle.raised),
+      KitPart.navItem || KitPart.tableRow || KitPart.calendarDay =>
+        selected
+            ? ColoredBox(color: palette.selection)
+            : const SizedBox.shrink(),
+      // Today is circled in red, as the old date applet did.
+      KitPart.calendarToday => DecoratedBox(
+        decoration: BoxDecoration(
+          color: selected ? palette.selection : null,
+          border: Border.all(color: const Color(0xFFFF0000)),
+        ),
+      ),
+      KitPart.calendarRange => ColoredBox(
+        color: palette.selection.withValues(alpha: 0.25),
+      ),
+      KitPart.carouselIndicator => _bevel(
+        Retro95BevelStyle.sunkenThin,
+        fill: selected ? palette.text : palette.fieldBackground,
+      ),
+      KitPart.kbd => _bevel(Retro95BevelStyle.raisedThin),
     };
   }
 
@@ -204,7 +248,20 @@ class Retro95Skin extends KitSkin {
         spec.has(WidgetState.hovered) || spec.has(WidgetState.pressed);
     return switch (spec.part) {
       KitPart.badgePrimary || KitPart.badgeDestructive => palette.selectionText,
-      KitPart.menuItem => highlighted ? palette.selectionText : palette.text,
+      KitPart.menuItem =>
+        highlighted
+            ? palette.selectionText
+            : (spec.has(WidgetState.error)
+                  ? theme.colors.destructive
+                  : palette.text),
+      KitPart.navItem ||
+      KitPart.tableRow ||
+      KitPart.calendarDay ||
+      KitPart.calendarToday =>
+        spec.has(WidgetState.selected) ? palette.selectionText : palette.text,
+      KitPart.link => palette.selection,
+      KitPart.toast =>
+        spec.has(WidgetState.error) ? theme.colors.destructive : palette.text,
       KitPart.dialogHeader => palette.titleText,
       KitPart.buttonDestructive ||
       KitPart.alertDestructive => theme.colors.destructive,
@@ -235,7 +292,21 @@ class Retro95Skin extends KitSkin {
       KitPart.popover ||
       KitPart.dialog ||
       KitPart.avatar ||
-      KitPart.skeleton => palette.text,
+      KitPart.skeleton ||
+      KitPart.menubar ||
+      KitPart.menubarItem ||
+      KitPart.sheet ||
+      KitPart.sheetHandle ||
+      KitPart.accordionTrigger ||
+      KitPart.sidebar ||
+      KitPart.table ||
+      KitPart.tableHeader ||
+      KitPart.calendarRange ||
+      KitPart.carouselIndicator ||
+      KitPart.resizeHandle ||
+      KitPart.scrollbarTrack ||
+      KitPart.scrollbarThumb ||
+      KitPart.kbd => palette.text,
     };
   }
 
@@ -251,6 +322,10 @@ class Retro95Skin extends KitSkin {
       KitPart.switchTrack ||
       KitPart.sliderThumb ||
       KitPart.avatar => -3,
+      KitPart.link => -1,
+      KitPart.resizeHandle => 1,
+      KitPart.navItem || KitPart.tableRow => 2,
+      KitPart.calendarDay || KitPart.calendarToday || KitPart.menubarItem => 3,
       _ => 4,
     };
     if (inset.isNaN) {

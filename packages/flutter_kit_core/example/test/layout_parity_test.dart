@@ -68,6 +68,54 @@ void main() {
     });
   }
 
+  // Overlays are laid out by the shared library too, so opening one must
+  // give the same rects under every kit.
+  final Map<String, Finder Function()> overlays = <String, Finder Function()>{
+    'dropdown menu': () => find.byKey(const ValueKey<String>('dropdown')),
+    'popover': () => find.byKey(const ValueKey<String>('popover')),
+    'menubar menu': () => find.text('File'),
+    'sheet': () => find.text('Sheet'),
+    'drawer': () => find.text('Drawer'),
+    'alert dialog': () => find.text('Alert dialog'),
+    'command palette': () => find.text('Command palette'),
+  };
+  for (final MapEntry<String, Finder Function()> overlay in overlays.entries) {
+    testWidgets('every kit lays out the open ${overlay.key} identically', (
+      WidgetTester tester,
+    ) async {
+      Future<List<Rect>> openUnder(GalleryKit kit) async {
+        await layoutOf(tester, kit);
+        final Finder trigger = overlay.value();
+        // The gallery has looping animations (spinner, skeleton), so pump a
+        // fixed time instead of settling.
+        await tester.ensureVisible(trigger);
+        await tester.pump(const Duration(seconds: 1));
+        await tester.tap(trigger);
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 1));
+        final Finder shared = find.byWidgetPredicate(
+          (Widget w) => w.runtimeType.toString().startsWith('Kit'),
+        );
+        final int count = shared.evaluate().length;
+        final List<Rect> rects = <Rect>[
+          for (int i = 0; i < count; i++) tester.getRect(shared.at(i)),
+        ];
+        // Close it again so the next kit starts from a clean page.
+        await tester.pumpWidget(const SizedBox());
+        return rects;
+      }
+
+      final List<Rect> reference = await openUnder(GalleryKit.plain);
+      for (final GalleryKit kit in GalleryKit.values.skip(1)) {
+        final List<Rect> rects = await openUnder(kit);
+        expect(rects.length, reference.length, reason: '${kit.label} count');
+        for (int i = 0; i < rects.length; i++) {
+          expect(rects[i], reference[i], reason: '${kit.label}, widget #$i');
+        }
+      }
+    });
+  }
+
   testWidgets('density changes layout, kits do not', (
     WidgetTester tester,
   ) async {

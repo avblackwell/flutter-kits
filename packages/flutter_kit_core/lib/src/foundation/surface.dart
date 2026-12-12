@@ -141,6 +141,10 @@ class KitText extends StatelessWidget {
   /// See [Text.textAlign].
   final TextAlign? textAlign;
 
+  /// The muted text color of the theme in [context].
+  static Color mutedColor(BuildContext context) =>
+      KitTheme.of(context).colors.mutedForeground;
+
   @override
   Widget build(BuildContext context) {
     final KitThemeData theme = KitTheme.of(context);

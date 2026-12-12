@@ -89,8 +89,17 @@ class GlassSkin extends KitSkin {
     KitPart.alertDestructive => glass.radiusLarge,
     KitPart.checkbox ||
     KitPart.menuItem ||
-    KitPart.tooltip => glass.radiusSmall,
-    KitPart.popover => glass.radiusMedium,
+    KitPart.tooltip ||
+    KitPart.menubarItem ||
+    KitPart.navItem ||
+    KitPart.calendarDay ||
+    KitPart.calendarToday => glass.radiusSmall,
+    KitPart.kbd => 6,
+    KitPart.sheet ||
+    KitPart.sidebar ||
+    KitPart.table ||
+    KitPart.toast => glass.radiusLarge,
+    KitPart.tableHeader || KitPart.tableRow || KitPart.calendarRange => 0,
     _ => glass.radiusMedium,
   };
 
@@ -107,7 +116,10 @@ class GlassSkin extends KitSkin {
     KitPart.badgePrimary ||
     KitPart.badgeSecondary ||
     KitPart.badgeOutline ||
-    KitPart.badgeDestructive => true,
+    KitPart.badgeDestructive ||
+    KitPart.sheetHandle ||
+    KitPart.carouselIndicator ||
+    KitPart.scrollbarThumb => true,
     _ => false,
   };
 
@@ -116,7 +128,8 @@ class GlassSkin extends KitSkin {
     KitPart.radio ||
     KitPart.avatar ||
     KitPart.switchThumb ||
-    KitPart.sliderThumb => const CircleBorder(),
+    KitPart.sliderThumb ||
+    KitPart.carouselIndicator => const CircleBorder(),
     _ when _round(part) => const StadiumBorder(),
     _ => RoundedSuperellipseBorder(
       borderRadius: BorderRadius.circular(_radius(part)),
@@ -266,6 +279,74 @@ class GlassSkin extends KitSkin {
         opacity: 0.55 + 0.45 * spec.animation,
         child: _surface(p),
       ),
+      KitPart.link || KitPart.scrollbarTrack => const SizedBox.shrink(),
+      KitPart.menubar ||
+      KitPart.sidebar ||
+      KitPart.table => _surface(p, blur: true),
+      KitPart.menubarItem || KitPart.navItem || KitPart.accordionTrigger =>
+        selected
+            ? _surface(p, tint: glass.elevatedSurfaceColor)
+            : hovered || pressed
+            ? _surface(p, tint: glass.surfaceColor, border: clear)
+            : const SizedBox.shrink(),
+      KitPart.sheet => _surface(
+        p,
+        elevation: GlassElevation.floating,
+        blur: true,
+      ),
+      KitPart.sheetHandle => _surface(p, tint: glass.elevatedSurfaceColor),
+      KitPart.toast =>
+        spec.has(WidgetState.error)
+            ? _surface(
+                p,
+                elevation: GlassElevation.floating,
+                blur: true,
+                tint: Color.alphaBlend(
+                  glass.dangerColor.withValues(alpha: 0.18),
+                  glass.elevatedSurfaceColor,
+                ),
+                border: glass.dangerColor.withValues(alpha: 0.7),
+              )
+            : _surface(p, elevation: GlassElevation.floating, blur: true),
+      KitPart.tableHeader => _line(),
+      KitPart.tableRow => _line(
+        fill: selected
+            ? glass.accentColor.withValues(alpha: 0.16)
+            : (hovered ? glass.surfaceColor : null),
+      ),
+      KitPart.calendarDay =>
+        selected
+            ? _accent(p, states, glass.accentColor)
+            : hovered
+            ? _surface(p, tint: glass.surfaceColor, border: clear)
+            : const SizedBox.shrink(),
+      KitPart.calendarToday =>
+        selected
+            ? _accent(p, states, glass.accentColor)
+            : _surface(p, tint: glass.elevatedSurfaceColor),
+      KitPart.calendarRange => ColoredBox(
+        color: glass.accentColor.withValues(alpha: 0.18),
+      ),
+      KitPart.carouselIndicator =>
+        selected
+            ? _accent(p, const <WidgetState>{}, glass.accentColor)
+            : _surface(p, tint: glass.elevatedSurfaceColor),
+      KitPart.resizeHandle => CustomPaint(
+        painter: KitCenterLinePainter(
+          hovered || pressed ? glass.accentColor : glass.borderColor,
+          thickness: hovered || pressed ? 2 : 1,
+        ),
+      ),
+      KitPart.scrollbarThumb => Padding(
+        padding: const EdgeInsets.all(2),
+        child: _surface(
+          p,
+          tint: hovered || pressed
+              ? glass.elevatedSurfaceColor
+              : glass.surfaceColor,
+        ),
+      ),
+      KitPart.kbd => _surface(p, tint: glass.surfaceColor, sheen: 0.4),
     };
     return Opacity(opacity: glassOpacityFor(states), child: painted);
   }
@@ -283,7 +364,15 @@ class GlassSkin extends KitSkin {
       KitPart.switchTrack => glass.onAccentColor,
       KitPart.buttonDestructive ||
       KitPart.badgeDestructive => const Color(0xFFFFFFFF),
-      KitPart.radio => glass.accentColor,
+      KitPart.radio || KitPart.link => glass.accentColor,
+      KitPart.menuItem when spec.has(WidgetState.error) => glass.dangerColor,
+      KitPart.calendarDay || KitPart.calendarToday =>
+        selected ? glass.onAccentColor : glass.foregroundColor,
+      KitPart.navItem || KitPart.menubarItem =>
+        selected || spec.has(WidgetState.hovered)
+            ? glass.foregroundColor
+            : glass.secondaryForegroundColor,
+      KitPart.tableHeader || KitPart.kbd => glass.secondaryForegroundColor,
       KitPart.tab || KitPart.toggle =>
         selected ? glass.foregroundColor : glass.secondaryForegroundColor,
       KitPart.avatar => glass.secondaryForegroundColor,
@@ -310,7 +399,20 @@ class GlassSkin extends KitSkin {
       KitPart.menuItem ||
       KitPart.dialog ||
       KitPart.dialogHeader ||
-      KitPart.skeleton => glass.foregroundColor,
+      KitPart.skeleton ||
+      KitPart.menubar ||
+      KitPart.sheet ||
+      KitPart.sheetHandle ||
+      KitPart.toast ||
+      KitPart.accordionTrigger ||
+      KitPart.sidebar ||
+      KitPart.table ||
+      KitPart.tableRow ||
+      KitPart.calendarRange ||
+      KitPart.carouselIndicator ||
+      KitPart.resizeHandle ||
+      KitPart.scrollbarTrack ||
+      KitPart.scrollbarThumb => glass.foregroundColor,
     };
     return spec.has(WidgetState.disabled)
         ? color.withValues(alpha: color.a * 0.6)
@@ -351,6 +453,13 @@ class GlassSkin extends KitSkin {
       ],
     );
   }
+
+  Widget _line({Color? fill}) => DecoratedBox(
+    decoration: BoxDecoration(
+      color: fill,
+      border: Border(bottom: BorderSide(color: glass.borderColor)),
+    ),
+  );
 
   @override
   Color barrier(KitThemeData theme) => glass.barrierColor;

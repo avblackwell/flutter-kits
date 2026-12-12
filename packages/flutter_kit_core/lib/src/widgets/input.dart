@@ -28,6 +28,8 @@ class KitInput extends StatefulWidget {
     this.keyboardType,
     this.textInputAction,
     this.semanticLabel,
+    this.leading,
+    this.trailing,
   }) : lines = 1;
 
   /// Creates a multi-line text area showing [lines] lines.
@@ -45,6 +47,8 @@ class KitInput extends StatefulWidget {
   }) : assert(lines > 1),
        onSubmitted = null,
        obscureText = false,
+       leading = null,
+       trailing = null,
        keyboardType = TextInputType.multiline,
        textInputAction = TextInputAction.newline;
 
@@ -86,6 +90,12 @@ class KitInput extends StatefulWidget {
 
   /// How many lines tall the field is.
   final int lines;
+
+  /// An optional icon before the text, such as a search glyph.
+  final Widget? leading;
+
+  /// An optional widget after the text, such as a clear button.
+  final Widget? trailing;
 
   @override
   State<KitInput> createState() => _KitInputState();
@@ -212,35 +222,62 @@ class _KitInputState extends State<KitInput>
                 horizontal: metrics.spaceMd,
                 vertical: padY,
               ),
-              child: _gestures.buildGestureDetector(
-                behavior: HitTestBehavior.translucent,
-                child: Stack(
-                  children: <Widget>[
-                    if (widget.placeholder != null)
-                      ValueListenableBuilder<TextEditingValue>(
-                        valueListenable: _controller,
-                        builder:
-                            (BuildContext context, TextEditingValue value, _) =>
-                                value.text.isEmpty
-                                ? ExcludeSemantics(
-                                    child: Text(
-                                      widget.placeholder!,
-                                      style: style.copyWith(
-                                        color: theme.colors.mutedForeground,
-                                      ),
-                                      maxLines: widget.lines,
-                                      overflow: TextOverflow.ellipsis,
+              child: _withAffixes(
+                metrics,
+                theme,
+                _gestures.buildGestureDetector(
+                  behavior: HitTestBehavior.translucent,
+                  child: Stack(
+                    children: <Widget>[
+                      if (widget.placeholder != null)
+                        ValueListenableBuilder<TextEditingValue>(
+                          valueListenable: _controller,
+                          builder:
+                              (
+                                BuildContext context,
+                                TextEditingValue value,
+                                _,
+                              ) => value.text.isEmpty
+                              ? ExcludeSemantics(
+                                  child: Text(
+                                    widget.placeholder!,
+                                    style: style.copyWith(
+                                      color: theme.colors.mutedForeground,
                                     ),
-                                  )
-                                : const SizedBox.shrink(),
-                      ),
-                    editable,
-                  ],
+                                    maxLines: widget.lines,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                )
+                              : const SizedBox.shrink(),
+                        ),
+                      editable,
+                    ],
+                  ),
                 ),
               ),
             ),
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _withAffixes(KitMetrics metrics, KitThemeData theme, Widget field) {
+    if (widget.leading == null && widget.trailing == null) {
+      return field;
+    }
+    return IconTheme.merge(
+      data: IconThemeData(
+        color: theme.colors.mutedForeground,
+        size: metrics.iconSize(KitControlSize.md),
+      ),
+      child: Row(
+        spacing: metrics.spaceSm,
+        children: <Widget>[
+          ?widget.leading,
+          Expanded(child: field),
+          ?widget.trailing,
+        ],
       ),
     );
   }
