@@ -318,14 +318,14 @@ class BrutalistSkin extends KitSkin {
         selected ? _c.primary : (hot && !disabled ? _c.muted : null),
       ),
       KitPart.sidebar => slab(fill: _c.surface, depth: _Depth.flat),
-      KitPart.navItem =>
+      KitPart.navItem || KitPart.listItem =>
         selected
             ? slab(fill: disabled ? _c.muted : _c.primary, depth: _Depth.flat)
             : hot && !disabled
             ? slab(fill: _c.muted, depth: _Depth.flat)
             : const SizedBox.shrink(),
       KitPart.table => slab(fill: _c.surface),
-      KitPart.tableHeader => _edge(_c.muted),
+      KitPart.tableHeader || KitPart.tableColumnHeader => _edge(_c.muted),
       KitPart.tableRow => _edge(
         selected
             ? _c.accent.withValues(alpha: 0.35)
@@ -382,6 +382,7 @@ class BrutalistSkin extends KitSkin {
       KitPart.toggle ||
       KitPart.tab ||
       KitPart.navItem ||
+      KitPart.listItem ||
       KitPart.calendarDay ||
       KitPart.calendarToday => selected ? _c.onTone : _c.ink,
       KitPart.menubarItem => selected || hot ? _c.onTone : _c.ink,
@@ -397,7 +398,7 @@ class BrutalistSkin extends KitSkin {
       // Darkened toward the ink so the link stays readable on paper.
       KitPart.link => Color.lerp(_c.accent, _c.ink, 0.5)!,
       KitPart.sliderRange || KitPart.progressIndicator => _c.primary,
-      KitPart.tableHeader || KitPart.kbd => _c.ink,
+      KitPart.tableHeader || KitPart.tableColumnHeader || KitPart.kbd => _c.ink,
       KitPart.page ||
       KitPart.card ||
       KitPart.buttonOutline ||
@@ -444,6 +445,7 @@ class BrutalistSkin extends KitSkin {
       KitPart.menuItem ||
       KitPart.tableRow ||
       KitPart.navItem ||
+      KitPart.listItem ||
       KitPart.accordionTrigger ||
       KitPart.calendarDay ||
       KitPart.calendarToday ||

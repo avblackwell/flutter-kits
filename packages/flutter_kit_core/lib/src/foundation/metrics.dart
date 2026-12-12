@@ -221,6 +221,25 @@ class KitMetrics with Diagnosticable {
   /// Horizontal padding inside a table cell.
   double get tableCellPaddingX => spaceMd;
 
+  /// Height of one row in a list view, tree view or desktop table view.
+  ///
+  /// Denser than [tableRowHeight]: these views are made for mouse and
+  /// keyboard, where many rows on screen matter more than large targets.
+  double get listItemHeight => controlHeight(KitControlSize.sm);
+
+  /// Height of the column header row of a desktop table view.
+  double get columnHeaderHeight => controlHeight(KitControlSize.sm);
+
+  /// Indent added for each level of a tree view.
+  double get treeIndent => 16 + spaceXs;
+
+  /// Width of the hit area for resizing a table view column, centred on the
+  /// boundary between two headers.
+  double get columnResizeHandleWidth => 8;
+
+  /// The narrowest a table view column can be dragged to by default.
+  double get columnMinWidth => 48;
+
   /// Side of one day cell in a calendar.
   double get calendarDaySize => controlHeight(KitControlSize.sm) + 4;
 

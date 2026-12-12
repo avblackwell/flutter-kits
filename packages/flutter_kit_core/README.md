@@ -66,6 +66,12 @@ menu with checkbox items and submenus, context menu, menubar, command
 calendar (single day or range), carousel, accordion, collapsible,
 resizable panels, scroll area.
 
+**Desktop views:** table view (virtualised rows, resizable and sortable
+columns, in-place editing), list view and tree view. All three share
+`KitSelectionController`: click, Shift+click and Ctrl/Cmd+click to select;
+arrow keys, Home, End, Page Up and Page Down to move; typing to jump; Enter
+or double-click to open.
+
 | Retro95 | Glass dark | Plain |
 | --- | --- | --- |
 | ![](doc/screenshots/catalog_retro95.jpg) | ![](doc/screenshots/catalog_glass_dark.jpg) | ![](doc/screenshots/catalog_plain.jpg) |

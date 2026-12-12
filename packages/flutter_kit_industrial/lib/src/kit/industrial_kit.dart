@@ -118,6 +118,7 @@ class IndustrialSkin extends KitSkin {
     KitPart.separator ||
     KitPart.sidebar ||
     KitPart.tableHeader ||
+    KitPart.tableColumnHeader ||
     KitPart.tableRow ||
     KitPart.calendarRange ||
     KitPart.menubar ||
@@ -162,6 +163,7 @@ class IndustrialSkin extends KitSkin {
     KitPart.toast ||
     KitPart.accordionTrigger ||
     KitPart.navItem ||
+    KitPart.listItem ||
     KitPart.calendarDay ||
     KitPart.calendarToday ||
     KitPart.carouselIndicator ||
@@ -445,7 +447,7 @@ class IndustrialSkin extends KitSkin {
       ),
       // Navigation and table rows mark the current one with an accent bar,
       // like the kit's list tiles.
-      KitPart.navItem =>
+      KitPart.navItem || KitPart.listItem =>
         selected
             ? _withStripe(
                 _flat(p, fill: _tint(t.panelSunken, 0.16)),
@@ -456,7 +458,7 @@ class IndustrialSkin extends KitSkin {
             ? _flat(p, fill: _tint(t.panelSunken, 0.08))
             : const SizedBox.shrink(),
       KitPart.table => _plate(p, raised: false, fill: t.panelSunken),
-      KitPart.tableHeader => DecoratedBox(
+      KitPart.tableHeader || KitPart.tableColumnHeader => DecoratedBox(
         decoration: BoxDecoration(
           color: t.panelRaised,
           border: Border(bottom: BorderSide(color: t.edgeDark)),
@@ -592,12 +594,16 @@ class IndustrialSkin extends KitSkin {
             : (spec.has(WidgetState.error) ? t.alarm : t.ink),
       KitPart.tab ||
       KitPart.toggle ||
-      KitPart.navItem => selected || hot ? t.ink : t.inkMuted,
+      KitPart.navItem ||
+      KitPart.listItem => selected || hot ? t.ink : t.inkMuted,
       KitPart.toast =>
         spec.has(WidgetState.error) ? _onColor(t, t.alarm) : t.ink,
       KitPart.calendarDay ||
       KitPart.calendarToday => selected ? _onColor(t, t.accent) : t.ink,
-      KitPart.tableHeader || KitPart.avatar || KitPart.kbd => t.inkMuted,
+      KitPart.tableHeader ||
+      KitPart.tableColumnHeader ||
+      KitPart.avatar ||
+      KitPart.kbd => t.inkMuted,
       KitPart.page ||
       KitPart.card ||
       KitPart.buttonSecondary ||

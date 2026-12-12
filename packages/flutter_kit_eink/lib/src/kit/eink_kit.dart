@@ -275,12 +275,13 @@ class EinkSkin extends KitSkin {
       ),
       KitPart.sidebar => _box(fill: _paper, border: _ink),
       // Selected entries hang from a heavy rule on the leading edge.
-      KitPart.navItem => _lines(
+      KitPart.navItem || KitPart.listItem => _lines(
         fill: pressed ? _ink : (hover ?? (selected ? _wash : null)),
         start: selected ? _side(line, _rule * 2) : BorderSide.none,
       ),
       KitPart.table => _box(border: _ink),
-      KitPart.tableHeader => _lines(bottom: _side(_ink, _rule)),
+      KitPart.tableHeader ||
+      KitPart.tableColumnHeader => _lines(bottom: _side(_ink, _rule)),
       KitPart.tableRow => _lines(
         fill: selected ? _ink : hover,
         bottom: _side(_ink, _hair),
@@ -340,7 +341,8 @@ class EinkSkin extends KitSkin {
       KitPart.buttonDestructive ||
       KitPart.tab ||
       KitPart.accordionTrigger ||
-      KitPart.navItem => pressed,
+      KitPart.navItem ||
+      KitPart.listItem => pressed,
       KitPart.toggle ||
       KitPart.calendarDay ||
       KitPart.calendarToday => selected != pressed,
@@ -381,6 +383,7 @@ class EinkSkin extends KitSkin {
       KitPart.sidebar ||
       KitPart.table ||
       KitPart.tableHeader ||
+      KitPart.tableColumnHeader ||
       KitPart.calendarRange ||
       KitPart.carouselIndicator ||
       KitPart.resizeHandle ||
@@ -400,7 +403,10 @@ class EinkSkin extends KitSkin {
       return _paper;
     }
     return switch (spec.part) {
-      KitPart.avatar || KitPart.tableHeader || KitPart.kbd => _faint,
+      KitPart.avatar ||
+      KitPart.tableHeader ||
+      KitPart.tableColumnHeader ||
+      KitPart.kbd => _faint,
       KitPart.page ||
       KitPart.card ||
       KitPart.buttonPrimary ||
@@ -443,6 +449,7 @@ class EinkSkin extends KitSkin {
       KitPart.accordionTrigger ||
       KitPart.sidebar ||
       KitPart.navItem ||
+      KitPart.listItem ||
       KitPart.table ||
       KitPart.tableRow ||
       KitPart.calendarDay ||
@@ -464,6 +471,7 @@ class EinkSkin extends KitSkin {
       KitPart.input => double.nan,
       KitPart.menuItem ||
       KitPart.navItem ||
+      KitPart.listItem ||
       KitPart.tableRow ||
       KitPart.tab ||
       KitPart.accordionTrigger ||

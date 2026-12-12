@@ -279,13 +279,14 @@ class TerminalSkin extends KitSkin {
       KitPart.sheetHandle => _fill(dim),
       KitPart.toast => _frame(error ? _t.error : fg),
       KitPart.accordionTrigger => lit ? _fill(muted) : _none,
-      KitPart.navItem =>
+      KitPart.navItem || KitPart.listItem =>
         selected || pressed
             ? _inverse(fg)
             : hovered
             ? _fill(muted)
             : _none,
-      KitPart.tableHeader => _rule(fg, fill: muted),
+      KitPart.tableHeader ||
+      KitPart.tableColumnHeader => _rule(fg, fill: muted),
       KitPart.tableRow =>
         selected
             ? _inverse(fg)
@@ -351,7 +352,8 @@ class TerminalSkin extends KitSkin {
       KitPart.menubarItem => lit || selected ? paper : fg,
       KitPart.toggle ||
       KitPart.tab => selected || spec.has(WidgetState.pressed) ? paper : _t.dim,
-      KitPart.navItem => selected || spec.has(WidgetState.pressed) ? paper : fg,
+      KitPart.navItem || KitPart.listItem =>
+        selected || spec.has(WidgetState.pressed) ? paper : fg,
       KitPart.menuItem =>
         lit
             ? paper
@@ -370,6 +372,7 @@ class TerminalSkin extends KitSkin {
       KitPart.link => _t.accent,
       KitPart.badgeSecondary ||
       KitPart.tableHeader ||
+      KitPart.tableColumnHeader ||
       KitPart.kbd ||
       KitPart.avatar => _t.dim,
       KitPart.page ||
@@ -413,6 +416,7 @@ class TerminalSkin extends KitSkin {
       KitPart.carouselIndicator => 3,
       KitPart.menuItem ||
       KitPart.navItem ||
+      KitPart.listItem ||
       KitPart.tableRow ||
       KitPart.calendarDay ||
       KitPart.calendarToday ||

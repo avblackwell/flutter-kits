@@ -30,6 +30,7 @@ class KitInput extends StatefulWidget {
     this.semanticLabel,
     this.leading,
     this.trailing,
+    this.size = KitControlSize.md,
   }) : lines = 1;
 
   /// Creates a multi-line text area showing [lines] lines.
@@ -49,6 +50,7 @@ class KitInput extends StatefulWidget {
        obscureText = false,
        leading = null,
        trailing = null,
+       size = KitControlSize.md,
        keyboardType = TextInputType.multiline,
        textInputAction = TextInputAction.newline;
 
@@ -96,6 +98,10 @@ class KitInput extends StatefulWidget {
 
   /// An optional widget after the text, such as a clear button.
   final Widget? trailing;
+
+  /// The height of a single-line field. Small fields fit dense rows, such as
+  /// a cell being edited in a table view.
+  final KitControlSize size;
 
   @override
   State<KitInput> createState() => _KitInputState();
@@ -174,7 +180,7 @@ class _KitInputState extends State<KitInput>
       color: foreground,
     );
     final double lineHeight = metrics.lineHeight(KitTextSize.sm);
-    final double controlHeight = metrics.controlHeight(KitControlSize.md);
+    final double controlHeight = metrics.controlHeight(widget.size);
     final double padY = (controlHeight - lineHeight) / 2;
     final double height = lineHeight * widget.lines + padY * 2;
     final bool multiline = widget.lines > 1;

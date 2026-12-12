@@ -92,6 +92,7 @@ class GlassSkin extends KitSkin {
     KitPart.tooltip ||
     KitPart.menubarItem ||
     KitPart.navItem ||
+    KitPart.listItem ||
     KitPart.calendarDay ||
     KitPart.calendarToday => glass.radiusSmall,
     KitPart.kbd => 6,
@@ -99,7 +100,10 @@ class GlassSkin extends KitSkin {
     KitPart.sidebar ||
     KitPart.table ||
     KitPart.toast => glass.radiusLarge,
-    KitPart.tableHeader || KitPart.tableRow || KitPart.calendarRange => 0,
+    KitPart.tableHeader ||
+    KitPart.tableColumnHeader ||
+    KitPart.tableRow ||
+    KitPart.calendarRange => 0,
     _ => glass.radiusMedium,
   };
 
@@ -300,7 +304,10 @@ class GlassSkin extends KitSkin {
       KitPart.menubar ||
       KitPart.sidebar ||
       KitPart.table => _surface(p, blur: true),
-      KitPart.menubarItem || KitPart.navItem || KitPart.accordionTrigger =>
+      KitPart.menubarItem ||
+      KitPart.navItem ||
+      KitPart.listItem ||
+      KitPart.accordionTrigger =>
         selected
             ? _surface(p, tint: glass.elevatedSurfaceColor)
             : hovered || pressed
@@ -325,7 +332,7 @@ class GlassSkin extends KitSkin {
                 border: glass.dangerColor.withValues(alpha: 0.7),
               )
             : _surface(p, elevation: GlassElevation.floating, blur: true),
-      KitPart.tableHeader => _line(),
+      KitPart.tableHeader || KitPart.tableColumnHeader => _line(),
       KitPart.tableRow => _line(
         fill: selected
             ? glass.accentColor.withValues(alpha: 0.16)
@@ -388,11 +395,12 @@ class GlassSkin extends KitSkin {
       KitPart.menuItem when spec.has(WidgetState.error) => glass.dangerColor,
       KitPart.calendarDay || KitPart.calendarToday =>
         selected ? glass.onAccentColor : glass.foregroundColor,
-      KitPart.navItem || KitPart.menubarItem =>
+      KitPart.navItem || KitPart.listItem || KitPart.menubarItem =>
         selected || spec.has(WidgetState.hovered)
             ? glass.foregroundColor
             : glass.secondaryForegroundColor,
-      KitPart.tableHeader => glass.secondaryForegroundColor,
+      KitPart.tableHeader ||
+      KitPart.tableColumnHeader => glass.secondaryForegroundColor,
       KitPart.kbd => glass.foregroundColor,
       KitPart.tab || KitPart.toggle =>
         selected ? glass.foregroundColor : glass.secondaryForegroundColor,

@@ -105,6 +105,7 @@ class GlossySkin extends KitSkin {
     KitPart.menuItem ||
     KitPart.menubarItem ||
     KitPart.navItem ||
+    KitPart.listItem ||
     KitPart.calendarDay ||
     KitPart.calendarToday ||
     KitPart.kbd ||
@@ -113,6 +114,7 @@ class GlossySkin extends KitSkin {
     KitPart.sheet ||
     KitPart.sidebar ||
     KitPart.tableHeader ||
+    KitPart.tableColumnHeader ||
     KitPart.tableRow ||
     KitPart.calendarRange ||
     KitPart.separator ||
@@ -438,7 +440,7 @@ class GlossySkin extends KitSkin {
         selected || hovered || pressed
             ? _gel(p, glossy.accent, const <WidgetState>{})
             : nothing,
-      KitPart.navItem =>
+      KitPart.navItem || KitPart.listItem =>
         selected
             ? _gel(p, glossy.accent, const <WidgetState>{})
             : hovered || pressed
@@ -465,7 +467,7 @@ class GlossySkin extends KitSkin {
             ? _gel(p, danger, const <WidgetState>{}, shadow: true)
             : _panel(p, border: glossy.border, floating: true),
       KitPart.table => _panel(p, shadow: false),
-      KitPart.tableHeader => _gel(
+      KitPart.tableHeader || KitPart.tableColumnHeader => _gel(
         p,
         glossy.neutral,
         const <WidgetState>{},
@@ -543,6 +545,7 @@ class GlossySkin extends KitSkin {
       KitPart.toggle ||
       KitPart.tab ||
       KitPart.navItem ||
+      KitPart.listItem ||
       KitPart.tableRow ||
       KitPart.calendarDay ||
       KitPart.calendarToday => selected ? onGel : glossy.text,
@@ -553,7 +556,10 @@ class GlossySkin extends KitSkin {
       KitPart.toast => error ? onGel : glossy.text,
       KitPart.alertDestructive => dangerText,
       KitPart.link => _accentText,
-      KitPart.tableHeader || KitPart.kbd || KitPart.avatar => glossy.text,
+      KitPart.tableHeader ||
+      KitPart.tableColumnHeader ||
+      KitPart.kbd ||
+      KitPart.avatar => glossy.text,
       KitPart.page ||
       KitPart.card ||
       KitPart.buttonSecondary ||

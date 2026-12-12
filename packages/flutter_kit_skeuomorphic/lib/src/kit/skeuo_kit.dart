@@ -158,6 +158,7 @@ class SkeuoSkin extends KitSkin {
       KitPart.menuItem ||
       KitPart.menubarItem ||
       KitPart.navItem ||
+      KitPart.listItem ||
       KitPart.accordionTrigger ||
       KitPart.calendarDay ||
       KitPart.calendarToday ||
@@ -185,6 +186,7 @@ class SkeuoSkin extends KitSkin {
       KitPart.separator ||
       KitPart.link ||
       KitPart.tableHeader ||
+      KitPart.tableColumnHeader ||
       KitPart.tableRow ||
       KitPart.calendarRange => 0,
     };
@@ -241,8 +243,10 @@ class SkeuoSkin extends KitSkin {
     KitPart.accordionTrigger ||
     KitPart.sidebar ||
     KitPart.navItem ||
+    KitPart.listItem ||
     KitPart.table ||
     KitPart.tableHeader ||
+    KitPart.tableColumnHeader ||
     KitPart.tableRow ||
     KitPart.calendarDay ||
     KitPart.calendarToday ||
@@ -494,13 +498,13 @@ class SkeuoSkin extends KitSkin {
         p,
         color: Color.lerp(palette.leather, palette.leatherShade, 0.45),
       ),
-      KitPart.navItem =>
+      KitPart.navItem || KitPart.listItem =>
         selected
             ? _metal(p, brass: true, elevation: 0.3, overlay: press)
             : _fill(p, _hoverSheen(hovered, pressed)),
       // A ledger pane pressed into the leather.
       KitPart.table => _well(p, c.groove.withValues(alpha: 0.55), depth: 0.8),
-      KitPart.tableHeader => CustomPaint(
+      KitPart.tableHeader || KitPart.tableColumnHeader => CustomPaint(
         painter: _RulePainter(
           line: palette.stitch.withValues(alpha: 0.55),
           fill: palette.shadow.withValues(alpha: 0.18),
@@ -585,14 +589,15 @@ class SkeuoSkin extends KitSkin {
         hovered || pressed
             ? (error ? c.dangerEtched : c.etched)
             : (error ? c.dangerText : palette.engraving),
-      KitPart.navItem => selected ? c.etched : palette.engraving,
+      KitPart.navItem ||
+      KitPart.listItem => selected ? c.etched : palette.engraving,
       KitPart.radio || KitPart.carouselIndicator => palette.lampOn,
       KitPart.alertDestructive => c.dangerText,
       KitPart.link => palette.brassLight,
       KitPart.toggle =>
         selected || hovered || pressed ? palette.engraving : c.muted,
       KitPart.tab => selected || hovered ? palette.engraving : c.muted,
-      KitPart.tableHeader => c.muted,
+      KitPart.tableHeader || KitPart.tableColumnHeader => c.muted,
       // A selected row is washed with the highlighter; on the saddle's
       // yellow that needs dark ink, on the ebony's blue the light engraving.
       KitPart.tableRow when selected =>

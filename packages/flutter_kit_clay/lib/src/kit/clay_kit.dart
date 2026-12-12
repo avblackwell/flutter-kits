@@ -96,6 +96,7 @@ class ClaySkin extends KitSkin {
     KitPart.menuItem ||
     KitPart.menubarItem ||
     KitPart.navItem ||
+    KitPart.listItem ||
     KitPart.tooltip ||
     KitPart.calendarDay ||
     KitPart.calendarToday ||
@@ -106,6 +107,7 @@ class ClaySkin extends KitSkin {
     KitPart.page ||
     KitPart.dialogHeader ||
     KitPart.tableHeader ||
+    KitPart.tableColumnHeader ||
     KitPart.tableRow ||
     KitPart.calendarRange => 0,
     KitPart.buttonPrimary ||
@@ -429,7 +431,7 @@ class ClaySkin extends KitSkin {
       ),
       KitPart.accordionTrigger => disabled ? none : ghost(rest: 0.3),
       KitPart.sidebar => _clay(theme, p, depth: 0.7),
-      KitPart.navItem =>
+      KitPart.navItem || KitPart.listItem =>
         selected
             ? _clay(
                 theme,
@@ -441,7 +443,7 @@ class ClaySkin extends KitSkin {
             ? none
             : ghost(rest: 0.4),
       KitPart.table => _clay(theme, p, depth: 0.6),
-      KitPart.tableHeader => _line(),
+      KitPart.tableHeader || KitPart.tableColumnHeader => _line(),
       KitPart.tableRow => _line(
         fill: selected
             ? _tint(clay.primary, 0.3)
@@ -531,9 +533,15 @@ class ClaySkin extends KitSkin {
       KitPart.toggle when selected => clay.foregroundFor(
         _tint(clay.primary, 0.7),
       ),
-      KitPart.tab || KitPart.toggle || KitPart.navItem || KitPart.menubarItem =>
+      KitPart.tab ||
+      KitPart.toggle ||
+      KitPart.navItem ||
+      KitPart.listItem ||
+      KitPart.menubarItem =>
         selected || hovered ? clay.onSurface : clay.onSurfaceMuted,
-      KitPart.tableHeader || KitPart.kbd => clay.onSurfaceMuted,
+      KitPart.tableHeader ||
+      KitPart.tableColumnHeader ||
+      KitPart.kbd => clay.onSurfaceMuted,
       KitPart.page ||
       KitPart.card ||
       KitPart.buttonOutline ||

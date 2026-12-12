@@ -235,8 +235,12 @@ class Retro95Skin extends KitSkin {
         Retro95BevelStyle.field,
         fill: palette.fieldBackground,
       ),
-      KitPart.tableHeader => _bevel(Retro95BevelStyle.raised),
-      KitPart.navItem || KitPart.tableRow || KitPart.calendarDay =>
+      KitPart.tableHeader ||
+      KitPart.tableColumnHeader => _bevel(Retro95BevelStyle.raised),
+      KitPart.navItem ||
+      KitPart.listItem ||
+      KitPart.tableRow ||
+      KitPart.calendarDay =>
         selected
             ? ColoredBox(color: palette.selection)
             : const SizedBox.shrink(),
@@ -274,6 +278,7 @@ class Retro95Skin extends KitSkin {
                   ? theme.colors.destructive
                   : palette.text),
       KitPart.navItem ||
+      KitPart.listItem ||
       KitPart.tableRow ||
       KitPart.calendarDay ||
       KitPart.calendarToday =>
@@ -320,6 +325,7 @@ class Retro95Skin extends KitSkin {
       KitPart.sidebar ||
       KitPart.table ||
       KitPart.tableHeader ||
+      KitPart.tableColumnHeader ||
       KitPart.calendarRange ||
       KitPart.carouselIndicator ||
       KitPart.resizeHandle ||
@@ -343,7 +349,7 @@ class Retro95Skin extends KitSkin {
       KitPart.avatar => -3,
       KitPart.link => -1,
       KitPart.resizeHandle => 1,
-      KitPart.navItem || KitPart.tableRow => 2,
+      KitPart.navItem || KitPart.listItem || KitPart.tableRow => 2,
       KitPart.calendarDay || KitPart.calendarToday || KitPart.menubarItem => 3,
       _ => 4,
     };

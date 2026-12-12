@@ -80,6 +80,7 @@ class PlainSkin extends KitSkin {
     KitPart.tabList => 8,
     KitPart.checkbox ||
     KitPart.menuItem ||
+    KitPart.listItem ||
     KitPart.menubarItem ||
     KitPart.kbd => 4,
     KitPart.table || KitPart.toast => 8,
@@ -87,6 +88,7 @@ class PlainSkin extends KitSkin {
     KitPart.sidebar ||
     KitPart.calendarRange ||
     KitPart.tableHeader ||
+    KitPart.tableColumnHeader ||
     KitPart.tableRow ||
     KitPart.page => 0,
     _ => 6,
@@ -313,6 +315,24 @@ class PlainSkin extends KitSkin {
             ? c.muted
             : (hovered ? c.muted.withValues(alpha: 0.5) : null),
       ),
+      KitPart.tableColumnHeader => DecoratedBox(
+        decoration: BoxDecoration(
+          color: hovered || pressed
+              ? c.muted
+              : (selected ? c.muted.withValues(alpha: 0.5) : null),
+          border: Border(
+            bottom: BorderSide(color: c.border),
+            right: BorderSide(color: c.border),
+          ),
+        ),
+      ),
+      KitPart.listItem => _box(
+        theme,
+        p,
+        fill: selected
+            ? c.selection
+            : (hovered ? c.muted.withValues(alpha: 0.6) : null),
+      ),
       KitPart.calendarDay => _box(
         theme,
         p,
@@ -398,6 +418,7 @@ class PlainSkin extends KitSkin {
       KitPart.sidebar ||
       KitPart.table ||
       KitPart.tableRow ||
+      KitPart.listItem ||
       KitPart.calendarRange ||
       KitPart.carouselIndicator ||
       KitPart.resizeHandle ||
@@ -411,6 +432,8 @@ class PlainSkin extends KitSkin {
             ? c.destructiveForeground
             : c.popoverForeground,
       KitPart.tableHeader || KitPart.kbd => c.mutedForeground,
+      KitPart.tableColumnHeader =>
+        selected || hovered ? c.foreground : c.mutedForeground,
       KitPart.calendarDay ||
       KitPart.calendarToday => selected ? c.primaryForeground : c.foreground,
     };
@@ -425,12 +448,16 @@ class PlainSkin extends KitSkin {
 
   @override
   Widget focus(BuildContext context, KitThemeData theme, KitPart part) {
-    const double gap = 3;
+    // Rows and header cells sit edge to edge, so their ring goes inside.
+    final double gap =
+        part == KitPart.listItem || part == KitPart.tableColumnHeader ? -2 : 3;
     final ShapeBorder base = shape(theme, part);
     final ShapeBorder ring = switch (base) {
       RoundedRectangleBorder(:final BorderRadiusGeometry borderRadius) =>
         RoundedRectangleBorder(
-          borderRadius: borderRadius.add(BorderRadius.circular(gap)),
+          borderRadius: gap > 0
+              ? borderRadius.add(BorderRadius.circular(gap))
+              : borderRadius,
           side: BorderSide(color: theme.colors.ring, width: 2),
         ),
       final OutlinedBorder o => o.copyWith(

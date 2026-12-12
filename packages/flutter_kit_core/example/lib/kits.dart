@@ -12,6 +12,7 @@ import 'package:flutter_kit_retro95/flutter_kit_retro95.dart';
 import 'package:flutter_kit_sketch/flutter_kit_sketch.dart';
 import 'package:flutter_kit_skeuomorphic/flutter_kit_skeuomorphic.dart';
 import 'package:flutter_kit_terminal/flutter_kit_terminal.dart';
+import 'package:flutter_kit_terra/flutter_kit_terra.dart';
 
 /// The kits the gallery can switch between.
 enum GalleryKit {
@@ -97,7 +98,13 @@ enum GalleryKit {
   skeuomorphic('Skeuomorphic'),
 
   /// Stitched ebony leather and chrome.
-  skeuomorphicEbony('Skeuomorphic ebony');
+  skeuomorphicEbony('Skeuomorphic ebony'),
+
+  /// The calm desktop: warm panels and blue selection.
+  terra('Terra'),
+
+  /// The calm desktop, charcoal.
+  terraDark('Terra dark');
 
   const GalleryKit(this.label);
 
@@ -134,5 +141,7 @@ enum GalleryKit {
     GalleryKit.sketchChalkboard => SketchKit.chalkboard(),
     GalleryKit.skeuomorphic => SkeuoKit.saddle(),
     GalleryKit.skeuomorphicEbony => SkeuoKit.ebony(),
+    GalleryKit.terra => TerraKit.light(),
+    GalleryKit.terraDark => TerraKit.dark(),
   };
 }

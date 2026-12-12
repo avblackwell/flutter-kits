@@ -103,6 +103,7 @@ class CyberSkin extends KitSkin {
     KitPart.menuItem ||
     KitPart.menubarItem ||
     KitPart.navItem ||
+    KitPart.listItem ||
     KitPart.accordionTrigger ||
     KitPart.badgePrimary ||
     KitPart.badgeSecondary ||
@@ -128,6 +129,7 @@ class CyberSkin extends KitSkin {
     KitPart.sheetHandle ||
     KitPart.sidebar ||
     KitPart.tableHeader ||
+    KitPart.tableColumnHeader ||
     KitPart.tableRow ||
     KitPart.calendarRange ||
     KitPart.resizeHandle ||
@@ -448,6 +450,7 @@ class CyberSkin extends KitSkin {
             : const SizedBox.shrink(),
       KitPart.menubarItem ||
       KitPart.navItem ||
+      KitPart.listItem ||
       KitPart.accordionTrigger => _row(p, s),
       KitPart.sheetHandle => ColoredBox(
         color: cyber.primary.withValues(alpha: 0.6),
@@ -465,7 +468,7 @@ class CyberSkin extends KitSkin {
         fill: cyber.surface.withValues(alpha: 0.92),
         border: muted.withValues(alpha: 0.4),
       ),
-      KitPart.tableHeader => _line(
+      KitPart.tableHeader || KitPart.tableColumnHeader => _line(
         fill: cyber.primary.withValues(alpha: 0.06),
         line: cyber.primary.withValues(alpha: 0.5),
       ),
@@ -560,12 +563,14 @@ class CyberSkin extends KitSkin {
         selected
             ? cyber.primary
             : (hot ? cyber.onSurface : cyber.onSurfaceMuted),
-      KitPart.navItem || KitPart.menubarItem =>
+      KitPart.navItem || KitPart.listItem || KitPart.menubarItem =>
         selected
             ? cyber.primary
             : (hot ? cyber.onSurface : cyber.onSurfaceMuted),
       KitPart.avatar => cyber.secondary,
-      KitPart.tableHeader || KitPart.kbd => cyber.onSurfaceMuted,
+      KitPart.tableHeader ||
+      KitPart.tableColumnHeader ||
+      KitPart.kbd => cyber.onSurfaceMuted,
       KitPart.page ||
       KitPart.card ||
       KitPart.alert ||
