@@ -61,6 +61,22 @@ cd example
 flutter run -d chrome   # or macos, windows, linux, an emulator
 ```
 
+## Use as a flutter_kit_core theme
+
+This kit is also a theme for the shared widgets in `flutter_kit_core`. Pass
+it to `KitApp` and every shared `Kit*` widget paints as a neon HUD, with the
+same sizes and spacing as every other kit:
+
+```dart
+KitApp(theme: CyberKit.neon(), home: const MyHome()); // or CyberKit.acid()
+```
+
+`CyberKit.fromCyber(CyberThemeData)` builds a theme from custom tokens. The
+`Cyber*` widgets below (glitch text, scanlines, rings, readouts and the rest)
+stay available as optional, kit-only extras.
+
+![Gallery under the Cyberpunk theme](doc/screenshots/kit_gallery.png)
+
 ## Widgets
 
 | Group | Widgets |

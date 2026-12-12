@@ -11,6 +11,7 @@ export 'src/foundation/clay_decoration.dart';
 export 'src/foundation/clay_glyph.dart';
 export 'src/foundation/clay_pressable.dart';
 export 'src/foundation/clay_surface.dart';
+export 'src/kit/clay_kit.dart';
 export 'src/theme/clay_theme.dart';
 export 'src/theme/clay_theme_data.dart';
 export 'src/widgets/clay_button.dart';
