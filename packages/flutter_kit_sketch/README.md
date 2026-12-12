@@ -12,6 +12,27 @@ wireframes, games and playful apps.
 | --- | --- |
 | ![Chalkboard](doc/screenshots/chalkboard_controls.png) | ![Menu](doc/screenshots/menu_open.png) ![Dialog](doc/screenshots/dialog_open.png) |
 
+## Use it as a theme for the shared widgets
+
+The workspace's `flutter_kit_core` package holds one set of widgets (buttons,
+inputs, menus, dialogs, tables, calendars and the rest of a shadcn-style
+catalog) whose sizes and spacing never change between kits. This package
+paints them in the sketch style, so switching to or from the sketch look is
+only a theme change:
+
+```dart
+import 'package:flutter_kit_core/flutter_kit_core.dart';
+import 'package:flutter_kit_sketch/flutter_kit_sketch.dart';
+
+KitApp(theme: SketchKit.paper(), home: const MyHome());
+// or SketchKit.chalkboard(), or SketchKit.fromSketch(myThemeData)
+```
+
+The `Sketch*` widgets below still work on their own. Ones the shared catalog
+has no equivalent for (sticky notes, arrows, highlights, image placeholders,
+the hand-drawn icons) are optional extras that sit alongside the shared
+widgets.
+
 ## Requirements
 
 * Flutter 3.50 or later (Dart 3.14). Built and tested on Flutter 3.50.3.
