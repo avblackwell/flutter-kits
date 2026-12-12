@@ -1,7 +1,9 @@
 import 'package:flutter_kit_core/flutter_kit_core.dart';
 import 'package:flutter_kit_glass/flutter_kit_glass.dart';
+import 'package:flutter_kit_glossy/flutter_kit_glossy.dart';
 import 'package:flutter_kit_pixel/flutter_kit_pixel.dart';
 import 'package:flutter_kit_retro95/flutter_kit_retro95.dart';
+import 'package:flutter_kit_terminal/flutter_kit_terminal.dart';
 
 /// The kits the gallery can switch between.
 enum GalleryKit {
@@ -23,6 +25,18 @@ enum GalleryKit {
   /// Frosted glass, dark.
   glassDark('Glass dark'),
 
+  /// A green-phosphor terminal.
+  terminal('Terminal'),
+
+  /// An amber-phosphor terminal.
+  terminalAmber('Terminal amber'),
+
+  /// Candy gel and brushed metal.
+  glossy('Glossy'),
+
+  /// Candy gel and brushed metal, dark.
+  glossyDark('Glossy dark'),
+
   /// Pixel art, dark.
   pixelDusk('Pixel dusk'),
 
@@ -42,6 +56,10 @@ enum GalleryKit {
     GalleryKit.retro95HighContrast => Retro95Kit.highContrast(),
     GalleryKit.glass => GlassKit.light(),
     GalleryKit.glassDark => GlassKit.dark(),
+    GalleryKit.terminal => TerminalKit.green(),
+    GalleryKit.terminalAmber => TerminalKit.amber(),
+    GalleryKit.glossy => GlossyKit.light(),
+    GalleryKit.glossyDark => GlossyKit.dark(),
     GalleryKit.pixelDusk => PixelKit.dusk(),
     GalleryKit.pixelDaybreak => PixelKit.daybreak(),
   };
