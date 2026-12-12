@@ -19,6 +19,19 @@ animation, serif type and hairline rules. It is built on
 | Hairline rules | Outlines, dividers and field underlines use `hairlineWidth`; emphasis uses `ruleWidth`. Shadows are hard and unblurred, like paper laid on paper. |
 | No colour-only meaning | Errors use a ✕ glyph and italic type. Notice tones differ by rule weight and inversion. |
 
+## Use it as a kit theme
+
+The e-ink look is also a theme for the shared widgets in
+[`flutter_kit_core`](../flutter_kit_core). Switching kits is then only a theme
+change; sizes and spacing come from the shared metrics and never move.
+
+```dart
+KitApp(theme: EinkKit.day(), home: const MyHome());  // or EinkKit.night()
+```
+
+`EinkKit.fromPalette` builds a theme from any `EinkThemeData`. The `Eink*`
+widgets below stay available as optional, e-ink-only extras.
+
 ## Install
 
 The package is not on pub.dev. Add it by path or from git:

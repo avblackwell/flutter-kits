@@ -9,6 +9,7 @@ library;
 export 'src/foundation/eink_focus_frame.dart';
 export 'src/foundation/eink_glyph.dart';
 export 'src/foundation/eink_pressable.dart';
+export 'src/kit/eink_kit.dart';
 export 'src/theme/eink_theme.dart';
 export 'src/theme/eink_theme_data.dart';
 export 'src/theme/eink_typography.dart' hide einkLerpDouble;
