@@ -42,7 +42,12 @@ void main() {
       fg(KitPart.buttonPrimary, <WidgetState>{WidgetState.pressed}),
       palette.paper,
     );
-    expect(fg(KitPart.buttonDestructive, <WidgetState>{}), palette.paper);
+    // Destructive buttons are a double frame on paper until pressed.
+    expect(fg(KitPart.buttonDestructive, <WidgetState>{}), palette.ink);
+    expect(
+      fg(KitPart.buttonDestructive, <WidgetState>{WidgetState.pressed}),
+      palette.paper,
+    );
     // Disabled surfaces are never inverted, so text stays on paper.
     expect(
       fg(KitPart.buttonDestructive, <WidgetState>{WidgetState.disabled}),

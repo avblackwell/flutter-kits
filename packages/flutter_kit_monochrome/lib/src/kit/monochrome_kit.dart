@@ -49,9 +49,9 @@ abstract final class MonochromeKit {
       typography: KitTypography(
         fontFamily: p.textStyle.fontFamily,
         fontFamilyFallback: p.textStyle.fontFamilyFallback,
-        regular: FontWeight.w400,
-        medium: FontWeight.w500,
-        strong: FontWeight.w700,
+        // The bundled face has a single, already heavy weight.
+        medium: FontWeight.w400,
+        strong: FontWeight.w400,
       ),
       colors: KitColors(
         background: p.paper,
@@ -173,8 +173,8 @@ class MonochromeSkin extends KitSkin {
       KitPart.buttonPrimary ||
       KitPart.buttonSecondary ||
       KitPart.buttonOutline ||
-      KitPart.buttonGhost => pressed,
-      KitPart.buttonDestructive => !pressed,
+      KitPart.buttonGhost ||
+      KitPart.buttonDestructive => pressed,
       KitPart.toggle || KitPart.tab => selected || pressed,
       KitPart.badgePrimary || KitPart.badgeDestructive => true,
       KitPart.menuItem => hovered || pressed,
@@ -285,10 +285,18 @@ class MonochromeSkin extends KitSkin {
         frame: hovered && !pressed ? 2 * s : s,
         shadow: !pressed,
       ),
-      KitPart.buttonOutline || KitPart.buttonDestructive => _box(
+      KitPart.buttonOutline => _box(
         p,
         fill: face,
         frame: hovered && !pressed ? 2 * s : s,
+      ),
+      // A dangerous action gets the alert's double keyline. It used to be
+      // solid ink, which made it louder than the default button.
+      KitPart.buttonDestructive => _box(
+        p,
+        fill: face,
+        frame: hovered && !pressed ? 2 * s : s,
+        inner: s,
       ),
       KitPart.buttonGhost =>
         pressed || hovered
@@ -325,9 +333,11 @@ class MonochromeSkin extends KitSkin {
       ),
       KitPart.alert => _box(p, frame: s),
       KitPart.alertDestructive => _box(p, frame: s, inner: s),
+      // An invalid field gets a heavy frame plus a keyline, so it differs
+      // clearly from a focused one (heavy frame alone).
       KitPart.input => _box(
         p,
-        frame: focused && !error ? 2 * s : s,
+        frame: focused || error ? 2 * s : s,
         inner: error ? s : 0,
       ),
       KitPart.checkbox => _box(p, frame: pressed || error ? 2 * s : s),

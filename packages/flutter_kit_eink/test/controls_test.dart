@@ -46,12 +46,7 @@ void main() {
       await pumpEink(tester, const EinkButton(label: 'Nope', onPressed: null));
       expect(
         tester.getSemantics(find.byType(EinkButton)),
-        matchesSemantics(
-          label: 'Nope',
-          isButton: true,
-          hasEnabledState: true,
-          isEnabled: false,
-        ),
+        matchesSemantics(label: 'Nope', isButton: true, hasEnabledState: true),
       );
       handle.dispose();
     });

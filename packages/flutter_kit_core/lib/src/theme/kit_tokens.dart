@@ -225,6 +225,11 @@ class KitTypography with Diagnosticable {
     Color? color,
   }) {
     final double fontSize = metrics.fontSize(size);
+    final FontWeight fontWeight = switch (weight) {
+      KitFontWeight.regular => regular,
+      KitFontWeight.medium => medium,
+      KitFontWeight.strong => strong,
+    };
     return TextStyle(
       inherit: false,
       color: color,
@@ -233,11 +238,12 @@ class KitTypography with Diagnosticable {
       fontSize: fontSize,
       height: metrics.lineHeight(size) / fontSize,
       leadingDistribution: TextLeadingDistribution.even,
-      fontWeight: switch (weight) {
-        KitFontWeight.regular => regular,
-        KitFontWeight.medium => medium,
-        KitFontWeight.strong => strong,
-      },
+      fontWeight: fontWeight,
+      // Variable fonts read their weight from the `wght` axis, not from
+      // fontWeight. Static fonts ignore an axis they do not have.
+      fontVariations: <FontVariation>[
+        FontVariation.weight(fontWeight.value.toDouble()),
+      ],
       decoration: TextDecoration.none,
     );
   }

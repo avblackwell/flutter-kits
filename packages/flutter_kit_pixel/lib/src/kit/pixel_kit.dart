@@ -49,7 +49,6 @@ abstract final class PixelKit {
       typography: const KitTypography(
         fontFamily: fontFamily,
         monoFontFamily: fontFamily,
-        regular: FontWeight.w400,
         medium: FontWeight.w400,
         strong: FontWeight.w400,
       ),
@@ -93,6 +92,13 @@ class PixelSkin extends KitSkin {
   static Color _lighten(Color c) =>
       Color.lerp(c, const Color(0xFFFFFFFF), 0.15)!;
 
+  /// The hover shade of a filled button: lighter for light fills (which
+  /// carry dark text) and darker for dark fills (which carry light text), so
+  /// hovering never weakens the label.
+  static Color _hoverFill(Color c) => c.computeLuminance() > 0.35
+      ? _lighten(c)
+      : Color.lerp(c, const Color(0xFF000000), 0.12)!;
+
   /// A pixel frame. With no [color] it uses the palette's surface colors and
   /// bevels; with a [color] the bevels are derived from it.
   Widget _frame({
@@ -129,7 +135,7 @@ class PixelSkin extends KitSkin {
       );
     }
     return _frame(
-      color: spec.has(WidgetState.hovered) ? _lighten(base) : base,
+      color: spec.has(WidgetState.hovered) ? _hoverFill(base) : base,
       shadow: true,
     );
   }

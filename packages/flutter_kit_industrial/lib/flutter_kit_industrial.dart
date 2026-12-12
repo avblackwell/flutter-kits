@@ -7,6 +7,8 @@
 /// The HMI add-ons (gauges, trends, lamps, alarm widgets and the rest) are
 /// optional extras: wrap a subtree in an [IndustrialThemeScope] to use them. Everything is drawn in code and depends only on
 /// `package:flutter/widgets.dart`.
+/// @docImport 'src/kit/industrial_kit.dart';
+/// @docImport 'src/theme/industrial_theme.dart';
 library;
 
 export 'src/foundation/alarm.dart';

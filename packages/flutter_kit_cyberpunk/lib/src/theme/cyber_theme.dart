@@ -57,7 +57,7 @@ class CyberThemeData with Diagnosticable {
     borderWidth: 1.5,
     glowBlur: 10,
     glowOpacity: 0.55,
-    fontFamily: null,
+    fontFamily: bundledFontFamily,
     fontFamilyFallback: _monoFallback,
     motionDuration: Duration(milliseconds: 180),
     glitchInterval: Duration(milliseconds: 3200),
@@ -82,11 +82,21 @@ class CyberThemeData with Diagnosticable {
     borderWidth: 1.5,
     glowBlur: 8,
     glowOpacity: 0.5,
-    fontFamily: null,
+    fontFamily: bundledFontFamily,
     fontFamilyFallback: _monoFallback,
     motionDuration: Duration(milliseconds: 180),
     glitchInterval: Duration(milliseconds: 2800),
   );
+
+  /// The bundled squared display family (Chakra Petch, SIL Open Font
+  /// License), used for all text by default.
+  static const String bundledFontFamily =
+      'packages/flutter_kit_cyberpunk/ChakraPetch';
+
+  /// The bundled monospace family (Share Tech Mono, SIL Open Font License),
+  /// used for code and numbers.
+  static const String bundledMonoFontFamily =
+      'packages/flutter_kit_cyberpunk/ShareTechMono';
 
   static const List<String> _monoFallback = <String>[
     'JetBrains Mono',
@@ -145,8 +155,8 @@ class CyberThemeData with Diagnosticable {
   /// Opacity of the neon glow, from 0 to 1.
   final double glowOpacity;
 
-  /// Optional font family. `null` uses [fontFamilyFallback] only, so the kit
-  /// ships no font files. Supply your own licensed font here.
+  /// The font family. Defaults to the bundled [bundledFontFamily]; `null`
+  /// uses [fontFamilyFallback] only.
   final String? fontFamily;
 
   /// Fallback families tried in order. Monospace faces suit the HUD look.

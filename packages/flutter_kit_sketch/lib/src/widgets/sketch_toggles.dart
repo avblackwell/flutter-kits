@@ -427,7 +427,6 @@ class _SketchSwitchState extends State<SketchSwitch>
     final Set<WidgetState> s = states;
     final Widget track = SketchFocusRing(
       visible: s.contains(WidgetState.focused),
-      shape: SketchShape.roundedRectangle,
       outset: 3,
       child: SizedBox(
         width: 52,
@@ -479,7 +478,6 @@ class _SwitchPainter extends SketchPainter {
     final Rect rect = Offset.zero & size;
     final SketchDecoration track = SketchDecoration.fromTheme(
       theme,
-      shape: SketchShape.roundedRectangle,
       color: ink,
       seed: seed,
     ).copyWith(cornerRadius: size.height / 2);

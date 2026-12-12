@@ -1,3 +1,7 @@
+/// @docImport '../foundation/metrics.dart';
+/// @docImport 'kit_skin.dart';
+library;
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 

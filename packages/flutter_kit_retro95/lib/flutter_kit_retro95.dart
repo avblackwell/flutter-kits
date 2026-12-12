@@ -2,6 +2,8 @@
 ///
 /// Wrap your app in [Retro95App] (or put a [Retro95Theme] above your widgets)
 /// and compose the `Retro95*` widgets.
+/// @docImport 'src/theme/retro95_theme.dart';
+/// @docImport 'src/widgets/app.dart';
 library;
 
 export 'src/foundation/bevel.dart';

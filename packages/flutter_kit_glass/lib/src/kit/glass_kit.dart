@@ -164,7 +164,18 @@ class GlassSkin extends KitSkin {
   Widget _accent(KitPart part, Set<WidgetState> states, Color color) =>
       _surface(
         part,
-        tint: glassStateTint(glass, color.withValues(alpha: 0.88), states),
+        tint:
+            glass.brightness == Brightness.light &&
+                (states.contains(WidgetState.hovered) ||
+                    states.contains(WidgetState.focused)) &&
+                !states.contains(WidgetState.pressed)
+            // Lightening an accent under white text washes the text out, so
+            // on light glass a hovered accent deepens instead.
+            ? Color.alphaBlend(
+                const Color(0x1F000000),
+                color.withValues(alpha: 0.88),
+              )
+            : glassStateTint(glass, color.withValues(alpha: 0.88), states),
         border: color.withValues(alpha: 0.6),
         sheen: 0.5,
       );
@@ -237,7 +248,13 @@ class GlassSkin extends KitSkin {
           glass.surfaceColor,
           states.difference(<WidgetState>{WidgetState.focused}),
         ),
-        border: spec.has(WidgetState.error) ? glass.dangerColor : null,
+        // On light glass a white rim vanishes against a white card, so
+        // fields get a faint ink rim there.
+        border: spec.has(WidgetState.error)
+            ? glass.dangerColor
+            : (glass.brightness == Brightness.light
+                  ? glass.foregroundColor.withValues(alpha: 0.16)
+                  : null),
       ),
       KitPart.checkbox || KitPart.radio =>
         selected && p == KitPart.checkbox
@@ -362,8 +379,11 @@ class GlassSkin extends KitSkin {
       KitPart.checkbox =>
         selected ? glass.onAccentColor : glass.foregroundColor,
       KitPart.switchTrack => glass.onAccentColor,
-      KitPart.buttonDestructive ||
-      KitPart.badgeDestructive => const Color(0xFFFFFFFF),
+      // White on the soft red is too faint on dark glass.
+      KitPart.buttonDestructive || KitPart.badgeDestructive =>
+        glass.brightness == Brightness.dark
+            ? glass.onAccentColor
+            : const Color(0xFFFFFFFF),
       KitPart.radio || KitPart.link => glass.accentColor,
       KitPart.menuItem when spec.has(WidgetState.error) => glass.dangerColor,
       KitPart.calendarDay || KitPart.calendarToday =>
@@ -372,10 +392,11 @@ class GlassSkin extends KitSkin {
         selected || spec.has(WidgetState.hovered)
             ? glass.foregroundColor
             : glass.secondaryForegroundColor,
-      KitPart.tableHeader || KitPart.kbd => glass.secondaryForegroundColor,
+      KitPart.tableHeader => glass.secondaryForegroundColor,
+      KitPart.kbd => glass.foregroundColor,
       KitPart.tab || KitPart.toggle =>
         selected ? glass.foregroundColor : glass.secondaryForegroundColor,
-      KitPart.avatar => glass.secondaryForegroundColor,
+      KitPart.avatar => glass.foregroundColor,
       KitPart.page ||
       KitPart.card ||
       KitPart.buttonSecondary ||
@@ -414,9 +435,13 @@ class GlassSkin extends KitSkin {
       KitPart.scrollbarTrack ||
       KitPart.scrollbarThumb => glass.foregroundColor,
     };
-    return spec.has(WidgetState.disabled)
-        ? color.withValues(alpha: color.a * 0.6)
-        : color;
+    if (!spec.has(WidgetState.disabled)) return color;
+    // A disabled accent fill fades towards the backdrop, so white text on it
+    // would fade into it too. Disabled accent parts use dimmed ink instead.
+    final bool onAccent =
+        color == glass.onAccentColor || color == const Color(0xFFFFFFFF);
+    final Color base = onAccent ? glass.foregroundColor : color;
+    return base.withValues(alpha: base.a * 0.6);
   }
 
   @override

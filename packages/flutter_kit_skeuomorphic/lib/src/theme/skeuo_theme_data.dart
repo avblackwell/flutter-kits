@@ -104,8 +104,10 @@ class SkeuoThemeData with Diagnosticable {
         engraving: const Color(0xFFD9D2C3),
         metalLight: const Color(0xFFE9EDF2),
         metalDark: const Color(0xFF6B7380),
-        brassLight: const Color(0xFFE6ECF2),
-        brassDark: const Color(0xFF7A8594),
+        // Blued steel rather than a second chrome, so the default button
+        // stands apart from the plain chrome ones.
+        brassLight: const Color(0xFFD3E4F7),
+        brassDark: const Color(0xFF5C82B0),
         lampOn: const Color(0xFFFFB13B),
         lampOff: const Color(0xFF4A3414),
         liquid: const Color(0xFF3BA6D9),

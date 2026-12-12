@@ -3,6 +3,7 @@
 /// Everything is built on `package:flutter/widgets.dart`, so the kit works
 /// in a plain [WidgetsApp] with no Material or Cupertino dependency. Wrap
 /// your app in a [ClayTheme] and start each screen with a [ClayBackground].
+/// @docImport 'package:flutter/widgets.dart';
 library;
 
 import 'src/theme/clay_theme.dart';

@@ -78,10 +78,7 @@ void main() {
 
   group('ChamferBorder', () {
     test('cuts the requested corners', () {
-      const ChamferBorder border = ChamferBorder(
-        cut: 10,
-        corners: ChamferCorners.diagonal,
-      );
+      const ChamferBorder border = ChamferBorder(cut: 10);
       final Path p = border.getOuterPath(const Rect.fromLTWH(0, 0, 100, 50));
       expect(p.contains(const Offset(1, 1)), isFalse); // top-left cut
       expect(p.contains(const Offset(98, 2)), isTrue); // top-right square

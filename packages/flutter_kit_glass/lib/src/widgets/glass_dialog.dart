@@ -1,3 +1,6 @@
+/// @docImport 'glass_button.dart';
+library;
+
 import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/semantics.dart' show SemanticsRole;

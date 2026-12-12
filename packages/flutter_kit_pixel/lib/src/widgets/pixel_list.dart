@@ -1,3 +1,6 @@
+/// @docImport '../foundation/pixel_icon.dart';
+library;
+
 import 'package:flutter/widgets.dart';
 
 import '../foundation/pixel_interaction.dart';
