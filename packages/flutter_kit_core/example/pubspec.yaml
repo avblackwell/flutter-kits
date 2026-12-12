@@ -33,6 +33,8 @@ dependencies:
     path: ../../flutter_kit_pixel
   flutter_kit_retro95:
     path: ../../flutter_kit_retro95
+  flutter_kit_sketch:
+    path: ../../flutter_kit_sketch
   flutter_kit_terminal:
     path: ../../flutter_kit_terminal
 

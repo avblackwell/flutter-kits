@@ -9,6 +9,7 @@ import 'package:flutter_kit_industrial/flutter_kit_industrial.dart';
 import 'package:flutter_kit_monochrome/flutter_kit_monochrome.dart';
 import 'package:flutter_kit_pixel/flutter_kit_pixel.dart';
 import 'package:flutter_kit_retro95/flutter_kit_retro95.dart';
+import 'package:flutter_kit_sketch/flutter_kit_sketch.dart';
 import 'package:flutter_kit_terminal/flutter_kit_terminal.dart';
 
 /// The kits the gallery can switch between.
@@ -83,7 +84,13 @@ enum GalleryKit {
   industrial('Industrial'),
 
   /// The light industrial cabinet.
-  industrialLight('Industrial light');
+  industrialLight('Industrial light'),
+
+  /// Hand-drawn pencil on paper.
+  sketch('Sketch'),
+
+  /// Hand-drawn chalk on a slate board.
+  sketchChalkboard('Sketch chalkboard');
 
   const GalleryKit(this.label);
 
@@ -116,5 +123,7 @@ enum GalleryKit {
     GalleryKit.clayDark => ClayKit.dark(),
     GalleryKit.industrial => IndustrialKit.dark(),
     GalleryKit.industrialLight => IndustrialKit.light(),
+    GalleryKit.sketch => SketchKit.paper(),
+    GalleryKit.sketchChalkboard => SketchKit.chalkboard(),
   };
 }
