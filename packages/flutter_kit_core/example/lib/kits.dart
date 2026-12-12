@@ -1,5 +1,6 @@
 import 'package:flutter_kit_brutalist/flutter_kit_brutalist.dart';
 import 'package:flutter_kit_core/flutter_kit_core.dart';
+import 'package:flutter_kit_eink/flutter_kit_eink.dart';
 import 'package:flutter_kit_glass/flutter_kit_glass.dart';
 import 'package:flutter_kit_glossy/flutter_kit_glossy.dart';
 import 'package:flutter_kit_pixel/flutter_kit_pixel.dart';
@@ -48,7 +49,13 @@ enum GalleryKit {
   brutalist('Brutalist'),
 
   /// Neo-brutalist, dark.
-  brutalistDark('Brutalist dark');
+  brutalistDark('Brutalist dark'),
+
+  /// Ink on paper.
+  eink('E-ink'),
+
+  /// Ink on paper, night.
+  einkNight('E-ink night');
 
   const GalleryKit(this.label);
 
@@ -71,5 +78,7 @@ enum GalleryKit {
     GalleryKit.pixelDaybreak => PixelKit.daybreak(),
     GalleryKit.brutalist => BrutalistKit.light(),
     GalleryKit.brutalistDark => BrutalistKit.dark(),
+    GalleryKit.eink => EinkKit.day(),
+    GalleryKit.einkNight => EinkKit.night(),
   };
 }
