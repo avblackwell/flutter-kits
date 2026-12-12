@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 import '../foundation/glyphs.dart';
+import '../foundation/interaction.dart';
 import '../foundation/metrics.dart';
 import '../foundation/surface.dart';
 import '../theme/kit_part.dart';
@@ -413,5 +414,101 @@ class _KitSkeletonState extends State<KitSkeleton>
         ),
       ),
     );
+  }
+}
+
+/// A keyboard key, as in a shortcut hint like "⌘K".
+class KitKbd extends StatelessWidget {
+  /// Shows [keys] as a key cap.
+  const KitKbd(this.keys, {super.key});
+
+  /// The key or keys, such as "⌘K" or "Esc".
+  final String keys;
+
+  @override
+  Widget build(BuildContext context) {
+    final KitMetrics metrics = KitMetricsScope.of(context);
+    final KitThemeData theme = KitTheme.of(context);
+    return Semantics(
+      label: keys,
+      excludeSemantics: true,
+      child: KitSurface(
+        part: KitPart.kbd,
+        textSize: KitTextSize.xs,
+        weight: KitFontWeight.medium,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minWidth: metrics.kbdHeight),
+          child: SizedBox(
+            height: metrics.kbdHeight,
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: metrics.kbdPaddingX),
+              child: Center(
+                widthFactor: 1,
+                child: Text(
+                  keys,
+                  maxLines: 1,
+                  style: TextStyle(fontFamily: theme.typography.monoFontFamily),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(StringProperty('keys', keys));
+  }
+}
+
+/// An inline text link.
+class KitLink extends StatelessWidget {
+  /// Creates a link.
+  const KitLink({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.size = KitTextSize.sm,
+  });
+
+  /// The link text.
+  final String label;
+
+  /// Called when the link is followed. Null shows it as plain text.
+  final VoidCallback? onPressed;
+
+  /// The step on the type scale.
+  final KitTextSize size;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      link: true,
+      child: KitPressable(
+        onPressed: onPressed,
+        builder: (BuildContext context, Set<WidgetState> states) => KitSurface(
+          part: KitPart.link,
+          states: states,
+          textSize: size,
+          child: Text(
+            label,
+            style: TextStyle(
+              decoration: states.contains(WidgetState.hovered)
+                  ? TextDecoration.underline
+                  : TextDecoration.none,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(StringProperty('label', label));
   }
 }

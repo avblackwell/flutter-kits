@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_kit_core/flutter_kit_core.dart';
 
+import 'catalog.dart';
 import 'kits.dart';
 
 /// One page showing every shared widget.
@@ -73,6 +74,7 @@ class _GalleryPageState extends State<GalleryPage> {
                     _card(_people(m)),
                   ],
                 ),
+                const CatalogCards(cardWidth: cardWidth),
               ],
             ),
           ),

@@ -16,6 +16,33 @@ enum KitGlyph {
   /// A downward chevron, for selects and accordions.
   chevronDown,
 
+  /// A left chevron, for "previous".
+  chevronLeft,
+
+  /// A right chevron, for "next", breadcrumbs and submenus.
+  chevronRight,
+
+  /// An upward chevron.
+  chevronUp,
+
+  /// Up and down arrows, for sortable table columns.
+  sort,
+
+  /// A magnifying glass, for search fields.
+  search,
+
+  /// Three dots, for "more" and truncated lists.
+  ellipsis,
+
+  /// A calendar page, for date pickers.
+  calendar,
+
+  /// Two columns of dots, for drag handles.
+  grip,
+
+  /// A filled dot, for the chosen item in a radio-style menu.
+  dot,
+
   /// A cross, for close buttons.
   close,
 
@@ -110,6 +137,56 @@ class _GlyphPainter extends CustomPainter {
           ..moveTo(6, 9)
           ..lineTo(12, 15)
           ..lineTo(18, 9);
+      case KitGlyph.chevronLeft:
+        path
+          ..moveTo(15, 6)
+          ..lineTo(9, 12)
+          ..lineTo(15, 18);
+      case KitGlyph.chevronRight:
+        path
+          ..moveTo(9, 6)
+          ..lineTo(15, 12)
+          ..lineTo(9, 18);
+      case KitGlyph.chevronUp:
+        path
+          ..moveTo(6, 15)
+          ..lineTo(12, 9)
+          ..lineTo(18, 15);
+      case KitGlyph.sort:
+        path
+          ..moveTo(8, 9)
+          ..lineTo(12, 5)
+          ..lineTo(16, 9)
+          ..moveTo(8, 15)
+          ..lineTo(12, 19)
+          ..lineTo(16, 15);
+      case KitGlyph.search:
+        path
+          ..addOval(Rect.fromCircle(center: const Offset(11, 11), radius: 6.5))
+          ..moveTo(16, 16)
+          ..lineTo(20, 20);
+      case KitGlyph.ellipsis:
+        for (final double x in <double>[6, 12, 18]) {
+          path.addOval(Rect.fromCircle(center: Offset(x, 12), radius: 0.6));
+        }
+      case KitGlyph.calendar:
+        path
+          ..addRect(const Rect.fromLTRB(4, 6, 20, 20))
+          ..moveTo(4, 10.5)
+          ..lineTo(20, 10.5)
+          ..moveTo(8.5, 3.5)
+          ..lineTo(8.5, 7.5)
+          ..moveTo(15.5, 3.5)
+          ..lineTo(15.5, 7.5);
+      case KitGlyph.grip:
+        for (final double x in <double>[9.5, 14.5]) {
+          for (final double y in <double>[6, 12, 18]) {
+            path.addOval(Rect.fromCircle(center: Offset(x, y), radius: 0.6));
+          }
+        }
+      case KitGlyph.dot:
+        canvas.drawCircle(const Offset(12, 12), 4, Paint()..color = color);
+        return;
       case KitGlyph.close:
         path
           ..moveTo(6, 6)

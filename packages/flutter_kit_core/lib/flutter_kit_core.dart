@@ -7,6 +7,7 @@
 /// come from [KitMetrics], which kits cannot change.
 library;
 
+export 'src/foundation/anchored.dart';
 export 'src/foundation/glyphs.dart';
 export 'src/foundation/interaction.dart';
 export 'src/foundation/metrics.dart';
@@ -18,8 +19,15 @@ export 'src/theme/kit_theme.dart';
 export 'src/theme/kit_tokens.dart';
 export 'src/widgets/app.dart';
 export 'src/widgets/button.dart';
+export 'src/widgets/command.dart';
+export 'src/widgets/data.dart';
 export 'src/widgets/display.dart';
 export 'src/widgets/input.dart';
+export 'src/widgets/inputs.dart';
+export 'src/widgets/menu.dart';
+export 'src/widgets/navigation.dart';
 export 'src/widgets/overlays.dart';
+export 'src/widgets/panels.dart';
+export 'src/widgets/popover.dart';
 export 'src/widgets/selection.dart';
 export 'src/widgets/tabs.dart';

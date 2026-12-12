@@ -1,0 +1,782 @@
+import 'package:flutter/widgets.dart';
+import 'package:flutter_kit_core/flutter_kit_core.dart';
+
+/// A row of the demo data table.
+@immutable
+class Payment {
+  /// Creates a payment.
+  const Payment(this.id, this.email, this.status, this.amount);
+
+  /// The payment's id.
+  final String id;
+
+  /// The customer's email.
+  final String email;
+
+  /// The payment's status.
+  final String status;
+
+  /// The amount in dollars.
+  final double amount;
+}
+
+/// Demo payments for the data table.
+const List<Payment> payments = <Payment>[
+  Payment('m5gr84i9', 'ken99@example.com', 'Success', 316),
+  Payment('3u1reuv4', 'abe45@example.com', 'Success', 242),
+  Payment('derv1ws0', 'monserrat44@example.com', 'Processing', 837),
+  Payment('5kma53ae', 'silas22@example.com', 'Success', 874),
+  Payment('bhqecj4p', 'carmella@example.com', 'Failed', 721),
+  Payment('p0r8k2la', 'noor@example.com', 'Pending', 129),
+  Payment('z9x8c7v6', 'ines@example.com', 'Success', 560),
+];
+
+/// The rest of the catalog: overlays, navigation, data and layout widgets.
+///
+/// Like the rest of the gallery, nothing here names a kit.
+class CatalogCards extends StatefulWidget {
+  /// Creates the catalog cards, each [cardWidth] wide (or twice that plus a
+  /// gap for wide cards).
+  const CatalogCards({super.key, required this.cardWidth});
+
+  /// The width of one card.
+  final double cardWidth;
+
+  @override
+  State<CatalogCards> createState() => _CatalogCardsState();
+}
+
+class _CatalogCardsState extends State<CatalogCards> {
+  bool _showGrid = true;
+  bool _wrap = false;
+  String? _framework = 'flutter';
+  Set<String> _align = <String>{'left'};
+  Set<String> _styles = <String>{'bold'};
+  int _page = 3;
+  bool _details = false;
+  DateTime? _date = DateTime(2026, 3, 14);
+  KitDateRange? _range = KitDateRange(
+    start: DateTime(2026, 3, 9),
+    end: DateTime(2026, 3, 13),
+  );
+  String _nav = 'inbox';
+  final GlobalKey<FormState> _form = GlobalKey<FormState>();
+  String _log = 'Nothing yet.';
+
+  void _say(String what) => setState(() => _log = what);
+
+  @override
+  Widget build(BuildContext context) {
+    final KitMetrics m = KitMetricsScope.of(context);
+    final double wide = widget.cardWidth * 2 + m.spaceXl;
+    return Wrap(
+      spacing: m.spaceXl,
+      runSpacing: m.spaceXl,
+      children: <Widget>[
+        SizedBox(width: wide, child: _menus(m)),
+        SizedBox(width: widget.cardWidth, child: _overlays(m)),
+        SizedBox(width: widget.cardWidth, child: _pickers(m)),
+        SizedBox(width: wide, child: _navigation(m)),
+        SizedBox(width: widget.cardWidth, child: _calendar(m)),
+        SizedBox(width: widget.cardWidth, child: _disclosure(m)),
+        SizedBox(width: widget.cardWidth, child: _formCard(m)),
+        SizedBox(width: wide, child: _table(m)),
+        SizedBox(width: wide, child: _layout(m)),
+      ],
+    );
+  }
+
+  Widget _menus(KitMetrics m) {
+    return KitCard(
+      title: 'Menus',
+      description: 'Menubar, dropdown with a submenu, and a context menu.',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: m.spaceLg,
+        children: <Widget>[
+          KitMenubar(
+            menus: <KitMenubarMenu>[
+              KitMenubarMenu(
+                label: 'File',
+                children: <Widget>[
+                  KitMenuItem(
+                    label: 'New tab',
+                    shortcut: 'Ctrl+T',
+                    onSelected: () => _say('File › New tab'),
+                  ),
+                  KitMenuItem(
+                    label: 'New window',
+                    shortcut: 'Ctrl+N',
+                    onSelected: () => _say('File › New window'),
+                  ),
+                  const KitMenuSeparator(),
+                  KitSubmenu(
+                    label: 'Share',
+                    children: <Widget>[
+                      KitMenuItem(
+                        label: 'Email link',
+                        onSelected: () => _say('Share › Email'),
+                      ),
+                      KitMenuItem(
+                        label: 'Copy link',
+                        onSelected: () => _say('Share › Copy'),
+                      ),
+                    ],
+                  ),
+                  const KitMenuSeparator(),
+                  KitMenuItem(
+                    label: 'Print…',
+                    shortcut: 'Ctrl+P',
+                    onSelected: () => _say('File › Print'),
+                  ),
+                ],
+              ),
+              KitMenubarMenu(
+                label: 'Edit',
+                children: <Widget>[
+                  KitMenuItem(
+                    label: 'Undo',
+                    shortcut: 'Ctrl+Z',
+                    onSelected: () => _say('Edit › Undo'),
+                  ),
+                  const KitMenuItem(label: 'Redo', shortcut: 'Ctrl+Y'),
+                ],
+              ),
+              KitMenubarMenu(
+                label: 'View',
+                children: <Widget>[
+                  KitMenuCheckboxItem(
+                    label: 'Show grid',
+                    value: _showGrid,
+                    onChanged: (bool v) => setState(() => _showGrid = v),
+                  ),
+                  KitMenuCheckboxItem(
+                    label: 'Word wrap',
+                    value: _wrap,
+                    onChanged: (bool v) => setState(() => _wrap = v),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          Wrap(
+            spacing: m.spaceSm,
+            runSpacing: m.spaceSm,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: <Widget>[
+              KitDropdownMenu(
+                builder: (BuildContext context, MenuController c) => KitButton(
+                  key: const ValueKey<String>('dropdown'),
+                  onPressed: c.open,
+                  label: 'Account',
+                  variant: KitButtonVariant.outline,
+                  trailing: const KitIcon(KitGlyph.chevronDown),
+                ),
+                children: <Widget>[
+                  const KitMenuLabel('My account'),
+                  KitMenuItem(
+                    label: 'Profile',
+                    shortcut: '⇧⌘P',
+                    onSelected: () => _say('Profile'),
+                  ),
+                  KitMenuItem(
+                    label: 'Settings',
+                    onSelected: () => _say('Settings'),
+                  ),
+                  KitSubmenu(
+                    label: 'Invite users',
+                    children: <Widget>[
+                      KitMenuItem(
+                        label: 'Email',
+                        onSelected: () => _say('Invite by email'),
+                      ),
+                      KitMenuItem(
+                        label: 'Message',
+                        onSelected: () => _say('Invite by message'),
+                      ),
+                    ],
+                  ),
+                  const KitMenuSeparator(),
+                  KitMenuItem(
+                    label: 'Log out',
+                    destructive: true,
+                    onSelected: () => _say('Log out'),
+                  ),
+                ],
+              ),
+              KitContextMenu(
+                children: <Widget>[
+                  KitMenuItem(label: 'Back', onSelected: () => _say('Back')),
+                  KitMenuItem(
+                    label: 'Reload',
+                    shortcut: 'Ctrl+R',
+                    onSelected: () => _say('Reload'),
+                  ),
+                  const KitMenuSeparator(),
+                  KitMenuItem(
+                    label: 'Inspect',
+                    onSelected: () => _say('Inspect'),
+                  ),
+                ],
+                child: SizedBox(
+                  width: 300,
+                  height: m.controlHeight(KitControlSize.md),
+                  child: const KitSurface(
+                    part: KitPart.input,
+                    child: Center(
+                      child: KitText(
+                        'Right-click or long-press here',
+                        muted: true,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          KitText('Last action: $_log', muted: true),
+        ],
+      ),
+    );
+  }
+
+  Widget _overlays(KitMetrics m) {
+    return KitCard(
+      title: 'Overlays',
+      description:
+          'Popover, hover card, sheets, drawer, alert, toasts, '
+          'command palette.',
+      child: Wrap(
+        spacing: m.spaceSm,
+        runSpacing: m.spaceSm,
+        children: <Widget>[
+          KitPopover(
+            builder: (BuildContext context, MenuController c) => KitButton(
+              key: const ValueKey<String>('popover'),
+              onPressed: c.open,
+              label: 'Popover',
+              variant: KitButtonVariant.outline,
+            ),
+            contentBuilder: (BuildContext context) => Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: m.spaceMd,
+              children: const <Widget>[
+                KitText('Dimensions', weight: KitFontWeight.medium),
+                KitLabel('Width', child: KitInput(placeholder: '100%')),
+                KitLabel('Height', child: KitInput(placeholder: '25px')),
+              ],
+            ),
+          ),
+          KitHoverCard(
+            contentBuilder: (BuildContext context) => Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: m.spaceMd,
+              children: const <Widget>[
+                KitAvatar(initials: 'FK'),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      KitText('@flutterkits', weight: KitFontWeight.medium),
+                      KitText('Swappable widget kits.', muted: true),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            child: KitButton(
+              onPressed: () {},
+              label: '@flutterkits',
+              variant: KitButtonVariant.link,
+            ),
+          ),
+          KitButton(
+            onPressed: () => showKitSheet<void>(
+              context: context,
+              builder: (BuildContext context) => KitSheet(
+                title: 'Edit profile',
+                description: 'Make changes and save when you are done.',
+                actions: <Widget>[
+                  KitButton(
+                    onPressed: () => Navigator.pop(context),
+                    label: 'Save changes',
+                  ),
+                ],
+                child: const Column(
+                  spacing: 16,
+                  children: <Widget>[
+                    KitLabel('Name', child: KitInput(placeholder: 'Ada')),
+                    KitLabel('Username', child: KitInput(placeholder: '@ada')),
+                  ],
+                ),
+              ),
+            ),
+            label: 'Sheet',
+            variant: KitButtonVariant.outline,
+          ),
+          KitButton(
+            onPressed: () => showKitDrawer<void>(
+              context: context,
+              builder: (BuildContext context) => KitDrawer(
+                title: 'Move goal',
+                description: 'Set your daily activity goal.',
+                actions: <Widget>[
+                  KitButton(
+                    onPressed: () => Navigator.pop(context),
+                    label: 'Submit',
+                  ),
+                  KitButton(
+                    onPressed: () => Navigator.pop(context),
+                    label: 'Cancel',
+                    variant: KitButtonVariant.outline,
+                  ),
+                ],
+                child: const Center(
+                  child: KitText('350 kcal/day', size: KitTextSize.xl),
+                ),
+              ),
+            ),
+            label: 'Drawer',
+            variant: KitButtonVariant.outline,
+          ),
+          KitButton(
+            onPressed: () async {
+              final bool ok = await showKitAlertDialog(
+                context: context,
+                title: 'Are you absolutely sure?',
+                description: 'This cannot be undone.',
+                confirmLabel: 'Delete',
+                destructive: true,
+              );
+              _say(ok ? 'Confirmed' : 'Cancelled');
+            },
+            label: 'Alert dialog',
+            variant: KitButtonVariant.outline,
+          ),
+          KitButton(
+            onPressed: () => KitToaster.show(
+              context,
+              title: 'Event created',
+              description: 'Sunday, March 15 at 9:00 AM',
+              action: KitToastAction(label: 'Undo', onPressed: () {}),
+            ),
+            label: 'Toast',
+            variant: KitButtonVariant.outline,
+          ),
+          KitButton(
+            onPressed: () => KitToaster.show(
+              context,
+              title: 'Upload failed',
+              description: 'Check your connection.',
+              destructive: true,
+            ),
+            label: 'Error toast',
+            variant: KitButtonVariant.outline,
+          ),
+          KitButton(
+            onPressed: () => showKitCommandPalette(
+              context: context,
+              groups: <KitCommandGroup>[
+                KitCommandGroup(
+                  heading: 'Suggestions',
+                  items: <KitCommandItem>[
+                    KitCommandItem(
+                      label: 'Calendar',
+                      leading: const KitIcon(KitGlyph.calendar),
+                      onSelected: () => _say('Calendar'),
+                    ),
+                    KitCommandItem(
+                      label: 'Search',
+                      leading: const KitIcon(KitGlyph.search),
+                      onSelected: () => _say('Search'),
+                    ),
+                  ],
+                ),
+                KitCommandGroup(
+                  heading: 'Settings',
+                  items: <KitCommandItem>[
+                    KitCommandItem(
+                      label: 'Profile',
+                      shortcut: '⌘P',
+                      onSelected: () => _say('Profile'),
+                    ),
+                    KitCommandItem(
+                      label: 'Billing',
+                      shortcut: '⌘B',
+                      onSelected: () => _say('Billing'),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+            label: 'Command palette',
+            variant: KitButtonVariant.outline,
+            trailing: const KitKbd('⌘K'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _navigation(KitMetrics m) {
+    return KitCard(
+      title: 'Navigation',
+      description: 'Breadcrumb, navigation menu and pagination.',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: m.spaceLg,
+        children: <Widget>[
+          KitBreadcrumb(
+            items: <KitBreadcrumbItem>[
+              KitBreadcrumbItem(label: 'Home', onPressed: () {}),
+              KitBreadcrumbItem(label: 'Components', onPressed: () {}),
+              const KitBreadcrumbItem(label: 'Breadcrumb'),
+            ],
+          ),
+          KitNavigationMenu(
+            entries: <KitNavigationEntry>[
+              KitNavigationEntry.panel(
+                label: 'Getting started',
+                contentBuilder: (BuildContext context) => Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: m.spaceSm,
+                  children: <Widget>[
+                    KitLink(label: 'Introduction', onPressed: () {}),
+                    KitLink(label: 'Installation', onPressed: () {}),
+                    KitLink(label: 'Theming', onPressed: () {}),
+                  ],
+                ),
+              ),
+              KitNavigationEntry.link(label: 'Docs', onPressed: () {}),
+            ],
+          ),
+          KitPagination(
+            page: _page,
+            pageCount: 10,
+            onChanged: (int p) => setState(() => _page = p),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _pickers(KitMetrics m) {
+    return KitCard(
+      title: 'Pickers',
+      description: 'Combobox, date picker, toggle groups and a code input.',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: m.spaceLg,
+        children: <Widget>[
+          KitLabel(
+            'Framework',
+            child: KitCombobox<String>(
+              value: _framework,
+              semanticLabel: 'Framework',
+              options: const <KitOption<String>>[
+                KitOption<String>(value: 'flutter', label: 'Flutter'),
+                KitOption<String>(value: 'react', label: 'React'),
+                KitOption<String>(value: 'svelte', label: 'Svelte'),
+                KitOption<String>(value: 'vue', label: 'Vue'),
+              ],
+              onChanged: (String v) => setState(() => _framework = v),
+            ),
+          ),
+          KitLabel(
+            'Due date',
+            child: KitDatePicker(
+              value: _date,
+              semanticLabel: 'Due date',
+              onChanged: (DateTime d) => setState(() => _date = d),
+            ),
+          ),
+          Row(
+            spacing: m.spaceLg,
+            children: <Widget>[
+              KitToggleGroup<String>(
+                values: _align,
+                onChanged: (Set<String> v) => setState(() => _align = v),
+                items: const <KitToggleGroupItem<String>>[
+                  KitToggleGroupItem<String>(
+                    value: 'left',
+                    semanticLabel: 'Align left',
+                    child: KitText('L'),
+                  ),
+                  KitToggleGroupItem<String>(
+                    value: 'center',
+                    semanticLabel: 'Align center',
+                    child: KitText('C'),
+                  ),
+                  KitToggleGroupItem<String>(
+                    value: 'right',
+                    semanticLabel: 'Align right',
+                    child: KitText('R'),
+                  ),
+                ],
+              ),
+              KitToggleGroup<String>(
+                multiple: true,
+                values: _styles,
+                onChanged: (Set<String> v) => setState(() => _styles = v),
+                items: const <KitToggleGroupItem<String>>[
+                  KitToggleGroupItem<String>(
+                    value: 'bold',
+                    semanticLabel: 'Bold',
+                    child: KitText('B', weight: KitFontWeight.strong),
+                  ),
+                  KitToggleGroupItem<String>(
+                    value: 'italic',
+                    semanticLabel: 'Italic',
+                    child: KitText('I'),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          const KitLabel('Verification code', child: KitOtpInput()),
+        ],
+      ),
+    );
+  }
+
+  Widget _calendar(KitMetrics m) {
+    return KitCard(
+      title: 'Calendar',
+      description: 'Range selection. Six weeks always, so it never jumps.',
+      child: Center(
+        child: KitCalendar.range(
+          range: _range,
+          today: DateTime(2026, 3, 11),
+          initialMonth: DateTime(2026, 3),
+          onRangeChanged: (KitDateRange r) => setState(() => _range = r),
+        ),
+      ),
+    );
+  }
+
+  Widget _disclosure(KitMetrics m) {
+    return KitCard(
+      title: 'Disclosure',
+      description: 'Accordion, collapsible and a carousel.',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: m.spaceLg,
+        children: <Widget>[
+          const KitAccordion(
+            initiallyExpanded: <int>{0},
+            items: <KitAccordionItem>[
+              KitAccordionItem(
+                title: 'Is it accessible?',
+                content: KitText(
+                  'Yes. Every widget has semantics and keyboard support.',
+                  muted: true,
+                ),
+              ),
+              KitAccordionItem(
+                title: 'Is it styled?',
+                content: KitText('By whichever kit you pick.', muted: true),
+              ),
+              KitAccordionItem(
+                title: 'Is it animated?',
+                content: KitText('If the kit wants it to be.', muted: true),
+              ),
+            ],
+          ),
+          KitCollapsible(
+            open: _details,
+            trigger: Row(
+              children: <Widget>[
+                const Expanded(
+                  child: KitText(
+                    '3 repositories',
+                    weight: KitFontWeight.medium,
+                  ),
+                ),
+                KitButton(
+                  onPressed: () => setState(() => _details = !_details),
+                  label: _details ? 'Hide' : 'Show',
+                  size: KitControlSize.sm,
+                  variant: KitButtonVariant.ghost,
+                ),
+              ],
+            ),
+            child: const Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                KitText('flutter/flutter'),
+                KitText('dart-lang/sdk'),
+              ],
+            ),
+          ),
+          KitCarousel(
+            height: 120,
+            items: <Widget>[
+              for (int i = 1; i <= 5; i++)
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: m.spaceXs),
+                  child: KitCard(
+                    child: Center(child: KitText('$i', size: KitTextSize.xl)),
+                  ),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _formCard(KitMetrics m) {
+    return KitCard(
+      title: 'Form',
+      description: 'Validation with Flutter\'s Form and KitTextFormField.',
+      child: Form(
+        key: _form,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: m.spaceLg,
+          children: <Widget>[
+            KitTextFormField(
+              label: 'Username',
+              helper: 'This is your public display name.',
+              placeholder: 'ada',
+              validator: (String? v) => (v ?? '').length < 2
+                  ? 'Username must be at least 2 characters.'
+                  : null,
+            ),
+            KitTextFormField(
+              label: 'Email',
+              placeholder: 'you@example.com',
+              keyboardType: TextInputType.emailAddress,
+              validator: (String? v) =>
+                  (v ?? '').contains('@') ? null : 'Enter a valid email.',
+            ),
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: KitButton(
+                onPressed: () => _say(
+                  _form.currentState!.validate()
+                      ? 'Form valid'
+                      : 'Form invalid',
+                ),
+                label: 'Submit',
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _table(KitMetrics m) {
+    return KitCard(
+      title: 'Data table',
+      description: 'Sorting, filtering, selection and pages.',
+      child: KitDataTable<Payment>(
+        rows: payments,
+        selectable: true,
+        pageSize: 5,
+        filter: (Payment p, String q) => p.email.contains(q.toLowerCase()),
+        filterPlaceholder: 'Filter emails…',
+        columns: <KitDataColumn<Payment>>[
+          KitDataColumn<Payment>(
+            label: 'Status',
+            width: 140,
+            cell: (Payment p) => KitBadge(
+              p.status,
+              variant: switch (p.status) {
+                'Success' => KitBadgeVariant.secondary,
+                'Failed' => KitBadgeVariant.destructive,
+                _ => KitBadgeVariant.outline,
+              },
+            ),
+            sortBy: (Payment p) => p.status,
+          ),
+          KitDataColumn<Payment>(
+            label: 'Email',
+            flex: 2,
+            cell: (Payment p) =>
+                KitText(p.email, maxLines: 1, overflow: TextOverflow.ellipsis),
+            sortBy: (Payment p) => p.email,
+          ),
+          KitDataColumn<Payment>(
+            label: 'Amount',
+            numeric: true,
+            width: 140,
+            cell: (Payment p) => KitText('\$${p.amount.toStringAsFixed(2)}'),
+            sortBy: (Payment p) => p.amount,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _layout(KitMetrics m) {
+    return KitCard(
+      title: 'Layout',
+      description: 'Sidebar, resizable panels and a scroll area.',
+      child: SizedBox(
+        height: 320,
+        child: Row(
+          spacing: m.spaceLg,
+          children: <Widget>[
+            KitSidebar(
+              header: const KitText('Acme Inc', weight: KitFontWeight.strong),
+              footer: const Row(
+                spacing: 8,
+                children: <Widget>[
+                  KitAvatar(initials: 'AB', size: KitControlSize.sm),
+                  KitText('Ada Byron'),
+                ],
+              ),
+              groups: <KitSidebarGroup>[
+                KitSidebarGroup(
+                  label: 'Mail',
+                  items: <KitSidebarItem>[
+                    for (final (String id, String label, String? badge)
+                        in const <(String, String, String?)>[
+                          ('inbox', 'Inbox', '128'),
+                          ('drafts', 'Drafts', '9'),
+                          ('sent', 'Sent', null),
+                        ])
+                      KitSidebarItem(
+                        label: label,
+                        badge: badge,
+                        selected: _nav == id,
+                        onPressed: () => setState(() => _nav = id),
+                      ),
+                  ],
+                ),
+              ],
+            ),
+            Expanded(
+              child: KitResizablePanels(
+                withHandle: true,
+                initialFractions: const <double>[0.4, 0.6],
+                children: <Widget>[
+                  Padding(
+                    padding: EdgeInsets.all(m.spaceSm),
+                    child: KitScrollArea(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: <Widget>[
+                          for (int i = 1; i <= 30; i++)
+                            KitText('v1.2.0-beta.$i', muted: i.isEven),
+                        ],
+                      ),
+                    ),
+                  ),
+                  Center(
+                    child: KitText(
+                      'Drag the divider. Selected: $_nav',
+                      muted: true,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

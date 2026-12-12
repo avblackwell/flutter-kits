@@ -96,7 +96,8 @@ enum KitPart {
   /// A floating panel, such as a select's list of options.
   popover,
 
-  /// One row in a menu or select list.
+  /// One row in a menu or select list. `hovered` marks the highlighted row
+  /// (by pointer or keyboard); `error` marks a destructive item.
   menuItem,
 
   /// The body of a dialog.
@@ -110,6 +111,74 @@ enum KitPart {
 
   /// A loading placeholder block.
   skeleton,
+
+  /// An inline text link, such as a breadcrumb or a link-style button.
+  /// Paints nothing in most kits; its foreground is the link color.
+  link,
+
+  /// The bar at the top of a window or app that holds menus.
+  menubar,
+
+  /// One menu title in a [menubar]. `selected` is in the states while its
+  /// menu is open.
+  menubarItem,
+
+  /// A panel that slides in from an edge of the screen (sheet or drawer).
+  sheet,
+
+  /// The grab handle at the top of a bottom drawer.
+  sheetHandle,
+
+  /// A transient notification. `error` is in the states for a destructive
+  /// toast.
+  toast,
+
+  /// The header row of an accordion item. `selected` is in the states while
+  /// the item is expanded.
+  accordionTrigger,
+
+  /// The panel behind a sidebar.
+  sidebar,
+
+  /// One entry in a sidebar or other navigation list. `selected` is in the
+  /// states for the current page.
+  navItem,
+
+  /// The frame around a table.
+  table,
+
+  /// The header row of a table.
+  tableHeader,
+
+  /// One body row of a table. `selected` is in the states for a selected
+  /// row.
+  tableRow,
+
+  /// One day in a calendar. `selected` is in the states for a chosen day,
+  /// `disabled` for days outside the month or the allowed range.
+  calendarDay,
+
+  /// Today's date in a calendar. Takes the same states as [calendarDay].
+  calendarToday,
+
+  /// The band behind the days between the two ends of a selected range.
+  calendarRange,
+
+  /// One dot in a carousel's page indicator. `selected` is in the states for
+  /// the current page.
+  carouselIndicator,
+
+  /// The draggable divider between resizable panels.
+  resizeHandle,
+
+  /// The track of a scrollbar.
+  scrollbarTrack,
+
+  /// The thumb of a scrollbar.
+  scrollbarThumb,
+
+  /// A keyboard key, as in a shortcut hint.
+  kbd,
 }
 
 /// What a skin is asked to paint: a [part] in a set of [states].

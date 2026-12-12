@@ -45,16 +45,35 @@ The gallery's tests (`example/test/layout_parity_test.dart`) pump the same
 page under every kit at every density and check that every shared widget
 lands on exactly the same rectangle.
 
-## Widgets in this first slice
+## Widgets
 
-Button, icon button, toggle, badge, card, alert, label (with helper and
-error text), input, text area, select, checkbox (with tristate), radio
-group, switch, slider, progress, separator, tabs, tooltip, dialog, avatar,
-skeleton, plus `KitText` and `KitIcon` for text and glyphs.
+**Basics:** button (primary, secondary, outline, ghost, destructive, link),
+icon button, toggle, toggle group, badge, card, alert, label, kbd, link,
+avatar, skeleton, separator, progress, `KitText` and `KitIcon`.
+
+**Forms:** input (with leading and trailing slots), text area, select,
+combobox, date picker, one-time code input, checkbox (with tristate), radio
+group, switch, slider, and `KitTextFormField` for Flutter's `Form`.
+
+**Overlays:** tooltip, popover, hover card, dialog, alert dialog, sheet
+(any side), drawer (drag to dismiss), toasts (`KitToaster.show`), dropdown
+menu with checkbox items and submenus, context menu, menubar, command
+(inline or as a palette).
+
+**Navigation:** tabs, breadcrumb, pagination, navigation menu, sidebar.
+
+**Data and layout:** table, data table (filter, sort, select, pages),
+calendar (single day or range), carousel, accordion, collapsible,
+resizable panels, scroll area.
+
+| Retro95 | Glass dark | Plain |
+| --- | --- | --- |
+| ![](doc/screenshots/catalog_retro95.jpg) | ![](doc/screenshots/catalog_glass_dark.jpg) | ![](doc/screenshots/catalog_plain.jpg) |
 
 ## Writing a kit
 
-Copy `lib/src/plain/plain_skin.dart`: implement `paint`, `foreground`,
-`focus`, `shape` and `barrier`, then expose a `KitThemeData` factory.
+See [PORTING.md](PORTING.md). In short: copy
+`lib/src/plain/plain_skin.dart`, implement `paint`, `foreground`, `focus`,
+`shape` and `barrier`, then expose a `KitThemeData` factory.
 Kit-specific extras (a taskbar, health bars, gauges) stay in the kit's own
 package as optional add-ons; they are outside the swap guarantee.

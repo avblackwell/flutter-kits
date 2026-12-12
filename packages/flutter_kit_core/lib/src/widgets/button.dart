@@ -22,7 +22,10 @@ enum KitButtonVariant {
   ghost(KitPart.buttonGhost),
 
   /// A button for a dangerous action.
-  destructive(KitPart.buttonDestructive);
+  destructive(KitPart.buttonDestructive),
+
+  /// A button that looks like a text link.
+  link(KitPart.link);
 
   const KitButtonVariant(this.part);
 

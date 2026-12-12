@@ -182,6 +182,72 @@ class KitMetrics with Diagnosticable {
   /// Padding inside the list that holds tabs.
   double get tabListPadding => 4;
 
+  /// Width of the popover panel when the caller gives none.
+  double get popoverWidth => 288;
+
+  /// Width of a menu panel's minimum.
+  double get menuMinWidth => 192;
+
+  /// Height of a menubar.
+  double get menubarHeight => controlHeight(KitControlSize.md);
+
+  /// Width of a sheet that slides in from the left or right.
+  double get sheetWidth => 384;
+
+  /// Size of the grab handle on a bottom drawer.
+  Size get sheetHandleSize => const Size(64, 6);
+
+  /// Width of a toast.
+  double get toastWidth => 356;
+
+  /// Height of an accordion item's header row.
+  double get accordionTriggerHeight => controlHeight(KitControlSize.lg);
+
+  /// Width of a sidebar.
+  double get sidebarWidth => 256;
+
+  /// Height of one entry in a sidebar or navigation list.
+  double get navItemHeight => controlHeight(KitControlSize.sm);
+
+  /// Height of a table's header row.
+  double get tableHeaderHeight => controlHeight(KitControlSize.md);
+
+  /// Height of a table body row.
+  double get tableRowHeight => controlHeight(KitControlSize.lg);
+
+  /// Horizontal padding inside a table cell.
+  double get tableCellPaddingX => spaceMd;
+
+  /// Side of one day cell in a calendar.
+  double get calendarDaySize => controlHeight(KitControlSize.sm) + 4;
+
+  /// Diameter of a carousel page dot.
+  double get carouselIndicatorSize => 8;
+
+  /// Height of a keyboard key hint.
+  double get kbdHeight => 20;
+
+  /// Horizontal padding inside a keyboard key hint.
+  double get kbdPaddingX => 4;
+
+  /// Thickness of the hit area of a resize handle between panels.
+  double get resizeHandleThickness => 8;
+
+  /// Thickness of a scrollbar.
+  double get scrollbarThickness => 10;
+
+  /// Minimum length of a scrollbar thumb.
+  double get scrollbarMinThumb => 24;
+
+  /// Side of one slot in a one-time-code input.
+  double get otpSlotSize => controlHeight(KitControlSize.md);
+
+  /// Gap between an anchor and the floating panel it opens.
+  double get overlayGap => spaceXs;
+
+  /// Space kept between a floating panel and the edge of the screen.
+  double get overlayMargin => spaceSm;
+
   // ---------------------------------------------------------------- text
 
   /// Font size for a step on the type scale.

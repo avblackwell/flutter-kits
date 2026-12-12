@@ -5,6 +5,7 @@ import '../foundation/metrics.dart';
 import '../foundation/surface.dart';
 import '../theme/kit_part.dart';
 import '../theme/kit_theme.dart';
+import 'panels.dart';
 
 /// A [WidgetsApp] for the shared widgets.
 ///
@@ -102,7 +103,7 @@ class KitApp extends StatelessWidget {
               selectionColor: t.colors.selection,
               child: KitSurface(
                 part: KitPart.page,
-                child: child ?? const SizedBox.expand(),
+                child: KitToaster(child: child ?? const SizedBox.expand()),
               ),
             );
           },
