@@ -1,13 +1,18 @@
 /// An industrial control panel UI kit for Flutter.
 ///
-/// Wrap your app (or any subtree) in an [IndustrialThemeScope] and use the
-/// widgets below. Everything is drawn in code and depends only on
+/// For the shared `Kit*` widgets from `flutter_kit_core`, pass
+/// [IndustrialKit.dark] or [IndustrialKit.light] to `KitApp`; switching kits
+/// is then only a theme change.
+///
+/// The HMI add-ons (gauges, trends, lamps, alarm widgets and the rest) are
+/// optional extras: wrap a subtree in an [IndustrialThemeScope] to use them. Everything is drawn in code and depends only on
 /// `package:flutter/widgets.dart`.
 library;
 
 export 'src/foundation/alarm.dart';
 export 'src/foundation/painting.dart' show BevelBorder;
 export 'src/foundation/process_limits.dart';
+export 'src/kit/industrial_kit.dart';
 export 'src/theme/industrial_theme.dart';
 export 'src/theme/industrial_theme_data.dart';
 export 'src/widgets/alarms.dart';
