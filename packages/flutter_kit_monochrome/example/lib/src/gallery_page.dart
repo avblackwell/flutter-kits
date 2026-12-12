@@ -52,14 +52,16 @@ class _GalleryPageState extends State<GalleryPage> {
   void _close(String id) => setState(() => _open.remove(id));
 
   void _about() {
-    showMonoAlert<void>(
-      context: context,
-      kind: MonoAlertKind.note,
-      title: 'Monochrome Kit',
-      message: 'A one-bit desktop UI kit for Flutter. Every pixel here is drawn in code.',
-      actions: const <MonoAlertAction<void>>[
-        MonoAlertAction<void>(label: 'OK', value: null, isDefault: true),
-      ],
+    unawaited(
+      showMonoAlert<void>(
+        context: context,
+        kind: MonoAlertKind.note,
+        title: 'Monochrome Kit',
+        message: 'A one-bit desktop UI kit for Flutter. Every pixel here is drawn in code.',
+        actions: const <MonoAlertAction<void>>[
+          MonoAlertAction<void>(label: 'OK', value: null, isDefault: true),
+        ],
+      ),
     );
   }
 

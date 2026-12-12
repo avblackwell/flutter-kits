@@ -5,6 +5,8 @@
 /// `flutter_kit_core`, so switching kits is a theme change. The original
 /// `Glossy*` widgets, wrapped in a [GlossyTheme], remain as optional extras.
 /// The kit depends only on `package:flutter/widgets.dart`.
+/// @docImport 'src/kit/glossy_kit.dart';
+/// @docImport 'src/theme/glossy_theme.dart';
 library;
 
 export 'src/kit/glossy_kit.dart';

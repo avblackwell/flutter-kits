@@ -1,3 +1,4 @@
+# Example apps follow the workspace lints, without the public API docs rule.
 analyzer:
   exclude:
     - build/**
@@ -7,11 +8,8 @@ analyzer:
     - windows/**
     - macos/**
     - linux/**
-include: package:flutter_lints/flutter.yaml
+include: ../../../analysis_options.yaml
 
 linter:
   rules:
-    - prefer_const_constructors
-    - prefer_final_locals
-    - prefer_single_quotes
-    - sort_child_properties_last
+    public_member_api_docs: false

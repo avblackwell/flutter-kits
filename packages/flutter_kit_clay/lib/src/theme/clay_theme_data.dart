@@ -1,3 +1,6 @@
+/// @docImport 'clay_theme.dart';
+library;
+
 import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/foundation.dart';
@@ -36,7 +39,7 @@ class ClayThemeData with Diagnosticable {
     this.minTapTarget = 48,
     this.duration = const Duration(milliseconds: 180),
     this.curve = Curves.easeOutCubic,
-    this.fontFamily,
+    this.fontFamily = bundledFontFamily,
   });
 
   /// A warm off-white clay with peach and lavender accents.
@@ -188,7 +191,12 @@ class ClayThemeData with Diagnosticable {
   /// The curve of press, hover and toggle animations.
   final Curve curve;
 
+  /// The bundled rounded sans (Nunito, SIL Open Font License), the default
+  /// [fontFamily].
+  static const String bundledFontFamily = 'packages/flutter_kit_clay/Nunito';
+
   /// The font family for clay text, or null for the platform default.
+  /// Defaults to [bundledFontFamily].
   final String? fontFamily;
 
   /// The fill for the active part of a disabled control: a muted clay that
@@ -202,6 +210,7 @@ class ClayThemeData with Diagnosticable {
     height: 1.35,
     color: onSurface,
     fontWeight: FontWeight.w500,
+    fontVariations: const <FontVariation>[FontVariation.weight(500)],
   );
 
   /// Style for button and control labels.
@@ -211,6 +220,7 @@ class ClayThemeData with Diagnosticable {
     height: 1.2,
     color: onSurface,
     fontWeight: FontWeight.w700,
+    fontVariations: const <FontVariation>[FontVariation.weight(700)],
     letterSpacing: 0.2,
   );
 
@@ -221,6 +231,7 @@ class ClayThemeData with Diagnosticable {
     height: 1.3,
     color: onSurfaceMuted,
     fontWeight: FontWeight.w500,
+    fontVariations: const <FontVariation>[FontVariation.weight(500)],
   );
 
   /// Style for dialog and card titles.
@@ -230,6 +241,7 @@ class ClayThemeData with Diagnosticable {
     height: 1.25,
     color: onSurface,
     fontWeight: FontWeight.w800,
+    fontVariations: const <FontVariation>[FontVariation.weight(800)],
   );
 
   /// Style for large page headings.
@@ -239,6 +251,7 @@ class ClayThemeData with Diagnosticable {
     height: 1.15,
     color: onSurface,
     fontWeight: FontWeight.w900,
+    fontVariations: const <FontVariation>[FontVariation.weight(900)],
     letterSpacing: -0.4,
   );
 

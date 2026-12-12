@@ -122,29 +122,39 @@ class _BlobPainter extends CustomPainter {
     canvas.drawRect(rect, Paint()..color = baseColor);
     final double t = animation.value * 2 * math.pi;
     final double shortest = size.shortestSide;
-    for (int i = 0; i < colors.length; i++) {
-      // Each blob orbits its own anchor at its own phase.
-      final double phase = i * 1.7;
-      final Offset anchor = Offset(
-        size.width * (0.15 + 0.7 * ((i * 0.37) % 1)),
-        size.height * (0.12 + 0.76 * ((i * 0.61 + 0.2) % 1)),
-      );
-      final Offset center =
-          anchor +
-          Offset(math.cos(t + phase), math.sin(t * 0.8 + phase)) *
-              (shortest * 0.08);
-      final double radius = shortest * (0.42 + 0.08 * math.sin(t + i));
-      canvas.drawCircle(
-        center,
-        radius,
-        Paint()
-          ..shader = RadialGradient(
-            colors: <Color>[
-              colors[i].withValues(alpha: 0.85),
-              colors[i].withValues(alpha: 0),
-            ],
-          ).createShader(Rect.fromCircle(center: center, radius: radius)),
-      );
+    // On a tall page (a long scrolling screen) one set of blobs would leave
+    // most of it flat, and frosted glass over a flat colour just looks
+    // white. The set repeats every band of roughly a screen's height.
+    final double band = math.max(shortest * 1.1, 1);
+    final int bands = math.max(1, (size.height / band).ceil());
+    final double bandHeight = size.height / bands;
+    for (int b = 0; b < bands; b++) {
+      for (int i = 0; i < colors.length; i++) {
+        // Each blob orbits its own anchor at its own phase; each band
+        // shifts the pattern so it does not visibly repeat.
+        final int k = i + b * 2;
+        final double phase = k * 1.7;
+        final Offset anchor = Offset(
+          size.width * (0.15 + 0.7 * ((k * 0.37) % 1)),
+          bandHeight * (b + 0.12 + 0.76 * ((i * 0.61 + 0.2) % 1)),
+        );
+        final Offset center =
+            anchor +
+            Offset(math.cos(t + phase), math.sin(t * 0.8 + phase)) *
+                (shortest * 0.08);
+        final double radius = shortest * (0.42 + 0.08 * math.sin(t + k));
+        canvas.drawCircle(
+          center,
+          radius,
+          Paint()
+            ..shader = RadialGradient(
+              colors: <Color>[
+                colors[i].withValues(alpha: 0.85),
+                colors[i].withValues(alpha: 0),
+              ],
+            ).createShader(Rect.fromCircle(center: center, radius: radius)),
+        );
+      }
     }
   }
 

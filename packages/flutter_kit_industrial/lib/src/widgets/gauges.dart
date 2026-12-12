@@ -575,8 +575,9 @@ class _LinearGaugePainter extends CustomPainter {
   final Color fill;
 
   @override
-  void paint(Canvas canvas, Size size) {
+  void paint(Canvas canvas, Size canvasSize) {
     // Work in a vertical frame; rotate for horizontal.
+    Size size = canvasSize;
     if (!vertical) {
       canvas
         ..save()

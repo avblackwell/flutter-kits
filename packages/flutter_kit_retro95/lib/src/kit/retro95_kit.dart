@@ -34,7 +34,6 @@ abstract final class Retro95Kit {
       motion: KitMotion.none,
       typography: KitTypography(
         fontFamily: p.textStyle.fontFamily,
-        regular: FontWeight.w400,
         medium: FontWeight.w400,
         strong: FontWeight.w700,
       ),
@@ -87,6 +86,18 @@ class Retro95Skin extends KitSkin {
     ),
   );
 
+  bool get _highContrast => palette.face.computeLuminance() < 0.2;
+
+  /// The fill of a latched toolbar button or the pushed-in look. The classic
+  /// light grey would sit under white text in high contrast, so that palette
+  /// keeps its black face.
+  Color get _latchedFill => _highContrast ? palette.face : palette.light;
+
+  /// Link text: navy on grey, and the high-contrast desktop's yellow on
+  /// black (its purple selection colour is too dark to read as text).
+  Color get _linkColor =>
+      _highContrast ? const Color(0xFFFFFF00) : palette.selection;
+
   Widget _flat(Color fill, {Color? border}) => DecoratedBox(
     decoration: BoxDecoration(
       color: fill,
@@ -129,7 +140,7 @@ class Retro95Skin extends KitSkin {
             : const SizedBox.shrink(),
       KitPart.toggle =>
         selected || pressed
-            ? _bevel(Retro95BevelStyle.sunkenThin, fill: palette.light)
+            ? _bevel(Retro95BevelStyle.sunkenThin, fill: _latchedFill)
             : hovered
             ? _bevel(Retro95BevelStyle.raisedThin)
             : const SizedBox.shrink(),
@@ -166,13 +177,21 @@ class Retro95Skin extends KitSkin {
       KitPart.separator => CustomPaint(
         painter: _EtchedLinePainter(palette.shadow, palette.highlight),
       ),
-      KitPart.tabList => const SizedBox.shrink(),
-      // Tabs behave like a row of latching buttons: the active one stays
-      // pushed in.
-      KitPart.tab =>
-        selected || pressed
-            ? _bevel(Retro95BevelStyle.pressed, fill: palette.light)
-            : _bevel(Retro95BevelStyle.raised),
+      // A property-sheet tab strip: the panel's top edge runs along the
+      // bottom of the strip, and the active tab breaks through it.
+      KitPart.tabList => CustomPaint(
+        painter: _TabStripPainter(palette.highlight, palette.light),
+      ),
+      KitPart.tab => CustomPaint(
+        painter: _TabPainter(
+          colors: _edges,
+          face: palette.face,
+          selected: selected,
+          // The active tab reaches down over the strip's padding so it
+          // joins the panel edge drawn by the strip.
+          reach: KitMetricsScope.of(context).tabListPadding,
+        ),
+      ),
       KitPart.tooltip => _flat(palette.tooltip, border: palette.darkShadow),
       KitPart.menuItem =>
         hovered || pressed
@@ -264,7 +283,7 @@ class Retro95Skin extends KitSkin {
       KitPart.calendarDay ||
       KitPart.calendarToday =>
         spec.has(WidgetState.selected) ? palette.selectionText : palette.text,
-      KitPart.link => palette.selection,
+      KitPart.link => _linkColor,
       KitPart.toast =>
         spec.has(WidgetState.error) ? theme.colors.destructive : palette.text,
       KitPart.dialogHeader => palette.titleText,
@@ -413,6 +432,84 @@ class _BlocksPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_BlocksPainter old) => old.color != color;
+}
+
+/// The bottom edge of a tab strip: the top edge of the panel below it.
+class _TabStripPainter extends CustomPainter {
+  const _TabStripPainter(this.highlight, this.light);
+
+  final Color highlight;
+  final Color light;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas
+      ..drawRect(
+        Rect.fromLTWH(0, size.height - 2, size.width, 1),
+        Paint()..color = highlight,
+      )
+      ..drawRect(
+        Rect.fromLTWH(0, size.height - 1, size.width, 1),
+        Paint()..color = light,
+      );
+  }
+
+  @override
+  bool shouldRepaint(_TabStripPainter old) =>
+      old.highlight != highlight || old.light != light;
+}
+
+/// One tab of a property sheet: raised top and sides with clipped corners.
+///
+/// Every tab reaches down by [reach], over the tab strip's padding, to the
+/// panel edge the strip draws along its bottom. Inactive tabs sit two pixels
+/// lower and redraw that panel edge under themselves; the active tab is full
+/// height and covers it, so it reads as joined to the panel below.
+class _TabPainter extends CustomPainter {
+  const _TabPainter({
+    required this.colors,
+    required this.face,
+    required this.selected,
+    required this.reach,
+  });
+
+  final Retro95BevelColors colors;
+  final Color face;
+  final bool selected;
+  final double reach;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final double top = selected ? 0 : 2;
+    final double bottom = size.height + reach;
+    final double w = size.width;
+    void px(double x, double y, double pw, double ph, Color c) =>
+        canvas.drawRect(Rect.fromLTWH(x, y, pw, ph), Paint()..color = c);
+    // Face.
+    px(1, top + 1, w - 2, bottom - top - 1, face);
+    // Top edge and clipped corners.
+    px(2, top, w - 4, 1, colors.highlight);
+    px(1, top + 1, 1, 1, colors.highlight);
+    px(w - 2, top + 1, 1, 1, colors.darkShadow);
+    // Left edge: highlight outside, light inside.
+    px(0, top + 2, 1, bottom - top - 2, colors.highlight);
+    px(1, top + 2, 1, bottom - top - 2, colors.light);
+    // Right edge: dark shadow outside, shadow inside.
+    px(w - 1, top + 2, 1, bottom - top - 2, colors.darkShadow);
+    px(w - 2, top + 2, 1, bottom - top - 2, colors.shadow);
+    if (!selected) {
+      // The panel's top edge continues under an inactive tab.
+      px(0, bottom - 2, w, 1, colors.highlight);
+      px(0, bottom - 1, w, 1, colors.light);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_TabPainter old) =>
+      old.colors != colors ||
+      old.face != face ||
+      old.selected != selected ||
+      old.reach != reach;
 }
 
 class _EtchedLinePainter extends CustomPainter {

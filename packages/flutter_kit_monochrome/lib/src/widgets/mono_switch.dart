@@ -95,7 +95,6 @@ class _MonoSwitchState extends State<MonoSwitch> {
               children: <Widget>[
                 MonoFocusRing(
                   focused: _focused && widget.label == null,
-                  padding: const EdgeInsets.all(2),
                   child: track,
                 ),
                 if (widget.label != null) ...<Widget>[

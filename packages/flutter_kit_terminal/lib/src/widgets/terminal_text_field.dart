@@ -140,7 +140,6 @@ class _TerminalTextFieldState extends State<TerminalTextField>
       backgroundCursorColor: theme.dim,
       cursorWidth: theme.cellWidth,
       cursorHeight: theme.textStyle.fontSize,
-      cursorOpacityAnimates: false,
       selectionColor: theme.foreground.withValues(alpha: 0.35),
       obscureText: widget.obscureText,
       obscuringCharacter: '*',
@@ -151,7 +150,6 @@ class _TerminalTextFieldState extends State<TerminalTextField>
         if (widget.maxLength != null)
           LengthLimitingTextInputFormatter(widget.maxLength),
       ],
-      maxLines: 1,
       rendererIgnoresPointer: true,
       onChanged: widget.onChanged,
       onSubmitted: widget.onSubmitted,

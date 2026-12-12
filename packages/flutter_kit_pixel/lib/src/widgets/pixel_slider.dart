@@ -75,7 +75,7 @@ class _PixelSliderState extends State<PixelSlider> {
       widget.divisions != null ? _range / widget.divisions! : _range / 20;
 
   double _snap(double v) {
-    final double clamped = v.clamp(widget.min, widget.max).toDouble();
+    final double clamped = v.clamp(widget.min, widget.max);
     if (widget.divisions == null) {
       return clamped;
     }

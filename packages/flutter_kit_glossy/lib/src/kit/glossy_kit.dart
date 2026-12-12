@@ -202,6 +202,11 @@ class GlossySkin extends KitSkin {
 
   /// A recessed well with an inner shade at the top, like the original
   /// `GlossyWell`, plus the white lip under text fields.
+  /// The rim of an empty checkbox or radio. On the dark theme the sunken
+  /// fill is near black, so with the default dark hairline an empty radio
+  /// read as a filled one; a light rim keeps it hollow.
+  Color? get _emptyRim => _dark ? glossy.text.withValues(alpha: 0.5) : null;
+
   Widget _well(KitPart part, {Color? border, bool lip = false}) {
     final BorderRadius radius = _corners(part);
     return DecoratedBox(
@@ -378,14 +383,10 @@ class GlossySkin extends KitSkin {
         ),
       ),
       KitPart.input => _well(p, lip: true, border: error ? dangerText : null),
-      KitPart.checkbox =>
+      KitPart.checkbox || KitPart.radio =>
         selected
             ? _gel(p, glossy.accent, states)
-            : _well(p, border: error ? dangerText : null),
-      KitPart.radio =>
-        selected
-            ? _gel(p, glossy.accent, states)
-            : _well(p, border: error ? dangerText : null),
+            : _well(p, border: error ? dangerText : _emptyRim),
       KitPart.switchTrack =>
         selected ? _gel(p, glossy.accent, const <WidgetState>{}) : _well(p),
       KitPart.switchThumb => _gel(
@@ -589,9 +590,11 @@ class GlossySkin extends KitSkin {
       KitPart.resizeHandle ||
       KitPart.scrollbarTrack => glossy.text,
     };
-    return spec.has(WidgetState.disabled)
-        ? color.withValues(alpha: color.a * 0.6)
-        : color;
+    if (!spec.has(WidgetState.disabled)) return color;
+    // A disabled gel fades towards the panel, so white text on it fades
+    // away too; dimmed body text stays readable on the faded gel.
+    final Color base = color == onGel ? glossy.text : color;
+    return base.withValues(alpha: base.a * 0.6);
   }
 
   @override

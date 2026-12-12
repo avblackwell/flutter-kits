@@ -1,6 +1,5 @@
-import 'dart:ui' show SemanticsRole;
-
 import 'dart:math' as math;
+import 'dart:ui' show SemanticsRole;
 
 import 'package:flutter/widgets.dart';
 

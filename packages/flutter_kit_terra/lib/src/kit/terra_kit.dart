@@ -215,7 +215,7 @@ class TerraPalette with Diagnosticable {
 abstract final class TerraKit {
   /// Warm off-white panels and deep blue selection.
   static KitThemeData light({String? fontFamily}) =>
-      fromPalette(TerraPalette.light, name: 'Terra', fontFamily: fontFamily);
+      fromPalette(TerraPalette.light, fontFamily: fontFamily);
 
   /// The same structure in charcoal.
   static KitThemeData dark({String? fontFamily}) => fromPalette(
@@ -249,7 +249,6 @@ abstract final class TerraKit {
           'Bitstream Vera Sans',
           'Tahoma',
         ],
-        regular: FontWeight.w400,
         medium: FontWeight.w700,
         strong: FontWeight.w700,
       ),

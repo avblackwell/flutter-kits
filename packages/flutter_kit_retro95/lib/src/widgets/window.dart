@@ -1,3 +1,7 @@
+/// @docImport 'layout.dart';
+/// @docImport 'menu.dart';
+library;
+
 import 'package:flutter/widgets.dart';
 
 import '../foundation/bevel.dart';

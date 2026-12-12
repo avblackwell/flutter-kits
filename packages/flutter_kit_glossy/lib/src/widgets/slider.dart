@@ -69,8 +69,8 @@ class _GlossySliderState extends State<GlossySlider> {
       ? (widget.max - widget.min) / widget.divisions!
       : (widget.max - widget.min) / 20;
 
-  double _snap(double v) {
-    v = v.clamp(widget.min, widget.max);
+  double _snap(double value) {
+    final double v = value.clamp(widget.min, widget.max);
     if (widget.divisions == null) return v;
     final steps = ((v - widget.min) / _step).round();
     return widget.min + steps * _step;

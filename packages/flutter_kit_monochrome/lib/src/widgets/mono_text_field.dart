@@ -157,7 +157,6 @@ class _MonoTextFieldState extends State<MonoTextField>
       style: style,
       cursorColor: theme.ink,
       cursorWidth: theme.pixel,
-      cursorOpacityAnimates: false,
       backgroundCursorColor: theme.ink,
       selectionColor: theme.selectionColor,
       selectionControls: emptyTextSelectionControls,

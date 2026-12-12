@@ -1,12 +1,5 @@
-include: package:flutter_lints/flutter.yaml
-
+# Example apps follow the workspace lints, without the public API docs rule.
 analyzer:
-  language:
-    strict-casts: true
-    strict-inference: true
-    strict-raw-types: true
-  errors:
-    deprecated_member_use: error
   exclude:
     - build/**
     - android/**
@@ -15,11 +8,8 @@ analyzer:
     - windows/**
     - macos/**
     - linux/**
+include: ../../../analysis_options.yaml
 
 linter:
   rules:
-    - prefer_const_constructors
-    - prefer_const_declarations
-    - prefer_final_locals
-    - prefer_single_quotes
-    - unawaited_futures
+    public_member_api_docs: false

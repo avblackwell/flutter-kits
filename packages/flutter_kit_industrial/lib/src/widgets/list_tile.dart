@@ -1,3 +1,7 @@
+/// @docImport 'lamps.dart';
+/// @docImport 'trend.dart';
+library;
+
 import 'package:flutter/widgets.dart';
 
 import '../foundation/painting.dart';

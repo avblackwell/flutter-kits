@@ -1,3 +1,6 @@
+/// @docImport 'brutal_button.dart';
+library;
+
 import 'dart:ui' show SemanticsRole;
 
 import 'package:flutter/widgets.dart';

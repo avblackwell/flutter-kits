@@ -74,7 +74,7 @@ class _GlossyMenuAnchorState extends State<GlossyMenuAnchor> {
           link: _link,
           child: OverlayPortal(
             controller: _portal,
-            overlayChildBuilder: (context) => _buildPanel(context),
+            overlayChildBuilder: _buildPanel,
             child: widget.builder(context, _portal.isShowing, _toggle),
           ),
         ),

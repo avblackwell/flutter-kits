@@ -10,10 +10,13 @@ void main() {
 /// Root of the gallery. Uses [WidgetsApp] so the kit has no dependency on
 /// Material or Cupertino.
 class SketchGalleryApp extends StatefulWidget {
-  const SketchGalleryApp({super.key, this.fontFamily});
+  const SketchGalleryApp({
+    super.key,
+    this.fontFamily = SketchThemeData.bundledFontFamily,
+  });
 
-  /// Optional font for all kit text. Bundle a handwriting font in your own
-  /// app's pubspec and pass its family name here.
+  /// The font for all kit text. The default is the bundled Architects
+  /// Daughter; pass null to use the platform font.
   final String? fontFamily;
 
   @override

@@ -1,3 +1,6 @@
+/// @docImport '../theme/industrial_theme.dart';
+library;
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_kit_core/flutter_kit_core.dart';
 
@@ -309,7 +312,9 @@ class IndustrialSkin extends KitSkin {
       KitPart.checkbox => _plate(
         p,
         raised: false,
-        fill: selected && !disabled
+        // A checked box keeps its accent fill when disabled (the whole part
+        // is faded below), so its tick does not vanish into the dark plate.
+        fill: selected
             ? t.accent
             : (error ? Color.lerp(t.panelSunken, t.alarm, 0.25) : null),
       ),
@@ -521,7 +526,11 @@ class IndustrialSkin extends KitSkin {
       ),
       KitPart.kbd => _plate(p, raised: true, fill: t.panelRaised),
     };
-    return disabled ? Opacity(opacity: 0.45, child: painted) : painted;
+    // Fade disabled parts, but less on the dark panel, where a sunken plate
+    // at 45% all but disappeared.
+    return disabled
+        ? Opacity(opacity: _lcdFields ? 0.6 : 0.55, child: painted)
+        : painted;
   }
 
   /// A short indicator bar under the content, like the lamp strip on the
@@ -575,7 +584,10 @@ class IndustrialSkin extends KitSkin {
       KitPart.link => t.accent,
       KitPart.input => _lcdFields ? t.screenInk : t.ink,
       KitPart.tooltip => t.screenInk,
-      KitPart.alertDestructive => t.alarm,
+      // On the light panel the alarm red is darkened towards the ink so the
+      // message stays readable; the red stripe still carries the state.
+      KitPart.alertDestructive =>
+        _lcdFields ? t.alarm : Color.lerp(t.alarm, t.ink, 0.4)!,
       KitPart.menuItem =>
         hot
             ? _onColor(t, spec.has(WidgetState.error) ? t.alarm : t.accent)
@@ -624,8 +636,9 @@ class IndustrialSkin extends KitSkin {
       KitPart.scrollbarTrack ||
       KitPart.scrollbarThumb => t.ink,
     };
+    // The part itself is already faded, so its text needs less dimming.
     return spec.has(WidgetState.disabled)
-        ? color.withValues(alpha: color.a * 0.5)
+        ? color.withValues(alpha: color.a * 0.7)
         : color;
   }
 

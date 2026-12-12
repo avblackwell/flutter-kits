@@ -1,3 +1,6 @@
+/// @docImport '../foundation/glass_icon.dart';
+library;
+
 import 'package:flutter/widgets.dart';
 
 import '../foundation/glass_interaction.dart';

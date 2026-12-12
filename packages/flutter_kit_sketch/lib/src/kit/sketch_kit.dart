@@ -21,7 +21,7 @@ import '../theme/sketch_theme.dart';
 abstract final class SketchKit {
   /// Graphite on off-white paper.
   static KitThemeData paper({
-    String? fontFamily,
+    String? fontFamily = SketchThemeData.bundledFontFamily,
     List<String>? fontFamilyFallback,
   }) => fromSketch(
     SketchThemeData.paper(
@@ -32,7 +32,7 @@ abstract final class SketchKit {
 
   /// Chalk on a dark slate board.
   static KitThemeData chalkboard({
-    String? fontFamily,
+    String? fontFamily = SketchThemeData.bundledFontFamily,
     List<String>? fontFamilyFallback,
   }) => fromSketch(
     SketchThemeData.chalkboard(
@@ -57,8 +57,10 @@ abstract final class SketchKit {
       typography: KitTypography(
         fontFamily: s.fontFamily,
         fontFamilyFallback: s.fontFamilyFallback,
-        medium: FontWeight.w600,
-        strong: FontWeight.w700,
+        // The handwriting face has one weight; a faked bold smudges it, so
+        // emphasis comes from size alone.
+        medium: FontWeight.w400,
+        strong: FontWeight.w400,
       ),
       colors: KitColors(
         background: s.paperColor,
@@ -752,7 +754,11 @@ class SketchSkin extends KitSkin {
     final bool hovered = spec.has(WidgetState.hovered);
     final bool pressed = spec.has(WidgetState.pressed);
     if (spec.has(WidgetState.disabled)) {
-      return s.mutedInkColor;
+      // A selected toggle keeps its highlighter wash when disabled; muted
+      // chalk on yellow vanishes, so it gets faded dark ink instead.
+      return selected && spec.part == KitPart.toggle
+          ? s.onHighlightColor.withValues(alpha: 0.6)
+          : s.mutedInkColor;
     }
     return switch (spec.part) {
       // Text on a full highlighter wash.

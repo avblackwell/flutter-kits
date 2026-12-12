@@ -1,3 +1,6 @@
+/// @docImport 'brutalist_theme.dart';
+library;
+
 import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/foundation.dart';
@@ -285,8 +288,18 @@ class BrutalistTextStyles with Diagnosticable {
   final TextStyle caption;
 
   /// Returns a copy with [fontFamily] applied to every style.
+  ///
+  /// Each style also gets a `wght` font variation matching its weight, so a
+  /// variable font such as the bundled Space Grotesk renders at that weight.
   BrutalistTextStyles apply({String? fontFamily}) {
-    TextStyle f(TextStyle s) => s.copyWith(fontFamily: fontFamily);
+    TextStyle f(TextStyle s) => s.copyWith(
+      fontFamily: fontFamily,
+      fontVariations: <FontVariation>[
+        FontVariation.weight(
+          (s.fontWeight ?? FontWeight.w400).value.toDouble(),
+        ),
+      ],
+    );
     return BrutalistTextStyles(
       display: f(display),
       title: f(title),
@@ -365,8 +378,17 @@ class BrutalistThemeData with Diagnosticable {
     this.motionDuration = const Duration(milliseconds: 90),
   });
 
+  /// The bundled grotesk family (Space Grotesk, SIL Open Font License),
+  /// used for all text by default. Pass another family, or null for the
+  /// platform default.
+  static const String bundledFontFamily =
+      'packages/flutter_kit_brutalist/SpaceGrotesk';
+
   /// The default light theme.
-  factory BrutalistThemeData.light({String? fontFamily, double radius = 0}) {
+  factory BrutalistThemeData.light({
+    String? fontFamily = bundledFontFamily,
+    double radius = 0,
+  }) {
     return BrutalistThemeData(
       colors: const BrutalistColors.light(),
       textStyles: const BrutalistTextStyles.fallback().apply(
@@ -377,7 +399,10 @@ class BrutalistThemeData with Diagnosticable {
   }
 
   /// The default dark theme.
-  factory BrutalistThemeData.dark({String? fontFamily, double radius = 0}) {
+  factory BrutalistThemeData.dark({
+    String? fontFamily = bundledFontFamily,
+    double radius = 0,
+  }) {
     return BrutalistThemeData(
       colors: const BrutalistColors.dark(),
       textStyles: const BrutalistTextStyles.fallback().apply(

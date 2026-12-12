@@ -1,3 +1,6 @@
+/// @docImport '../widgets/app.dart';
+library;
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 

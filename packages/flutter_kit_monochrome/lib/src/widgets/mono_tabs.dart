@@ -221,7 +221,7 @@ class _BaselinePainter extends CustomPainter {
 
 /// A [MonoTabBar] above a framed panel showing the selected page.
 ///
-/// Manages its own selection unless [selectedIndex] and [onChanged] are
+/// Manages its own selection unless `selectedIndex` and `onChanged` are
 /// supplied.
 class MonoTabView extends StatefulWidget {
   /// Creates a tab view.
@@ -283,11 +283,7 @@ class _MonoTabViewState extends State<MonoTabView> {
                     theme.stroke,
                     theme.stroke,
                   ),
-              child: IndexedStack(
-                index: _index,
-                sizing: StackFit.loose,
-                children: widget.children,
-              ),
+              child: IndexedStack(index: _index, children: widget.children),
             ),
           ),
         ),

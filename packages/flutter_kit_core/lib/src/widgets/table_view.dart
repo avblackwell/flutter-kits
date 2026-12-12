@@ -116,7 +116,7 @@ class KitTableViewColumn<T> {
 /// Only the rows on screen are built, so it handles large data sets. Rows
 /// are [KitMetrics.listItemHeight] tall. Give it a bounded size.
 ///
-/// * Selection and keyboard work as in [KitListView]: Shift and Ctrl/Cmd
+/// * Selection and keyboard work as in `KitListView`: Shift and Ctrl/Cmd
 ///   with clicks and arrow keys, Home, End, Page Up and Down, Ctrl/Cmd+A,
 ///   and typing to jump to a row by [rowLabel].
 /// * Click a header to sort (see [sortMode]). Drag the divider between

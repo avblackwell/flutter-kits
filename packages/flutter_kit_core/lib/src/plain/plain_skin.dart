@@ -437,9 +437,13 @@ class PlainSkin extends KitSkin {
       KitPart.calendarDay ||
       KitPart.calendarToday => selected ? c.primaryForeground : c.foreground,
     };
-    return spec.has(WidgetState.disabled)
-        ? color.withValues(alpha: color.a * 0.5)
-        : color;
+    if (!spec.has(WidgetState.disabled)) return color;
+    // The fill of a disabled filled button is already faded to half; fading
+    // its light text too would make it unreadable.
+    if (color == c.primaryForeground || color == c.destructiveForeground) {
+      return color;
+    }
+    return color.withValues(alpha: color.a * 0.5);
   }
 
   @override

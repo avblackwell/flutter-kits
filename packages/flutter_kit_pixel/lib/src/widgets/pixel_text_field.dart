@@ -139,7 +139,6 @@ class _PixelTextFieldState extends State<PixelTextField>
       backgroundCursorColor: theme.disabled,
       cursorWidth: theme.px(2),
       cursorHeight: fontSize,
-      cursorOpacityAnimates: false,
       selectionColor: theme.secondary.withValues(alpha: 0.5),
       selectionControls: emptyTextSelectionControls,
       keyboardType: widget.keyboardType,
@@ -151,7 +150,6 @@ class _PixelTextFieldState extends State<PixelTextField>
       ],
       onChanged: widget.onChanged,
       onSubmitted: widget.onSubmitted,
-      maxLines: 1,
       rendererIgnoresPointer: true,
     );
 

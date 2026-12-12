@@ -30,14 +30,13 @@ abstract final class CyberKit {
       brightness: Brightness.dark,
       skin: CyberSkin(c),
       motion: KitMotion(
-        fast: const Duration(milliseconds: 120),
         normal: c.motionDuration,
         slow: const Duration(milliseconds: 260),
       ),
       typography: KitTypography(
         fontFamily: c.fontFamily,
         fontFamilyFallback: c.fontFamilyFallback,
-        monoFontFamily: c.fontFamily,
+        monoFontFamily: CyberThemeData.bundledMonoFontFamily,
         medium: FontWeight.w600,
         strong: FontWeight.w700,
       ),
@@ -143,8 +142,6 @@ class CyberSkin extends KitSkin {
     KitPart.sliderThumb ||
     KitPart.carouselIndicator ||
     KitPart.avatar ||
-    KitPart.checkbox ||
-    KitPart.switchThumb ||
     KitPart.kbd => ChamferCorners.all,
     KitPart.badgePrimary ||
     KitPart.badgeSecondary ||
@@ -211,7 +208,8 @@ class CyberSkin extends KitSkin {
     final bool hovered = s.contains(WidgetState.hovered);
     return _frame(
       part,
-      fill: color.withValues(alpha: pressed ? 0.28 : (hovered ? 0.14 : rest)),
+      // Kept faint: the label is drawn in the same neon colour.
+      fill: color.withValues(alpha: pressed ? 0.12 : (hovered ? 0.08 : rest)),
       border: color,
       glow: glowWhenHot && (hovered || pressed) ? 0.8 : 0,
     );
@@ -256,9 +254,10 @@ class CyberSkin extends KitSkin {
     final Color muted = cyber.onSurfaceMuted;
     final KitPart p = spec.part;
     final Widget painted = switch (p) {
+      // The grid backdrop under faint CRT scanlines.
       KitPart.page => CyberTheme(
         data: cyber,
-        child: const CyberGridBackground(),
+        child: const CyberScanlines(child: CyberGridBackground()),
       ),
       KitPart.card => _frame(
         p,

@@ -550,7 +550,7 @@ class _GalleryPageState extends State<GalleryPage> {
                 SketchStickyNote(
                   child: Text('Remember: make the logo bigger!'),
                 ),
-                SketchArrow(direction: AxisDirection.right),
+                SketchArrow(),
               ],
             ),
             const Wrap(

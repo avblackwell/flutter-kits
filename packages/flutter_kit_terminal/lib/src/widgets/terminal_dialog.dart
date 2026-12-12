@@ -1,3 +1,6 @@
+/// @docImport 'terminal_button.dart';
+library;
+
 import 'package:flutter/widgets.dart';
 
 import '../theme/terminal_theme.dart';

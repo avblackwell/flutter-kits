@@ -11,9 +11,43 @@ lint configuration and the conventions below.
 paint. Apps use those widgets and choose a kit with one theme argument,
 `KitApp(theme: Retro95Kit.classic())` or `KitApp(theme: GlassKit.light())`,
 and can switch at runtime. Sizes and spacing are defined once in the core
-library, so a switch never moves anything on screen. Retro95 and Glass ship
-kit themes today; the other kits will follow. Each kit's own `Retro95*`,
-`Glass*` (and so on) widgets remain as optional, kit-specific extras.
+library, so a switch never changes a control's height, padding, gap or tap
+area. Every kit ships a kit theme. Each kit's own `Retro95*`, `Glass*` (and
+so on) widgets remain as optional, kit-specific extras.
+
+**Text width is the one exception.** Each kit uses its own typeface, and
+widgets that size to their label (buttons, badges, tabs, menu titles) are
+as wide as that label is in the kit's font. A wide face such as Pixel's or
+Monochrome's can therefore wrap a row of buttons onto a second line where a
+narrow one does not, and move what follows. Heights, paddings and gaps stay
+identical; give a widget a fixed width if it must line up across kits.
+
+**Fonts.** On the web, family names such as `monospace` or `Consolas` do not
+resolve, so kits that depend on a style-defining face bundle an
+open-licensed one and use it by default:
+
+| Kit | Bundled font | License |
+| --- | --- | --- |
+| Brutalist | Space Grotesk | SIL OFL |
+| Clay | Nunito | SIL OFL |
+| Cyberpunk | Chakra Petch, Share Tech Mono | SIL OFL |
+| E-ink | Literata | SIL OFL |
+| Industrial | Barlow Semi Condensed, Share Tech Mono | SIL OFL |
+| Monochrome | ChicagoFLF | Public domain |
+| Pixel | PixelKitMono | Original, drawn for this kit |
+| Sketch | Architects Daughter | SIL OFL |
+| Terminal | IBM Plex Mono | SIL OFL |
+
+Glass, Glossy and Skeuomorphic use the platform sans, which suits them.
+Retro95 has no bundled font: no freely licensed recreation of the 1990s
+system face was found with a clear license, so pass one with
+`Retro95Kit.classic(fontFamily: ...)` if you have one. Every kit takes a
+`fontFamily` override.
+
+**Contrast.** `packages/flutter_kit_core/example/test/contrast_test.dart`
+paints every text-bearing part in every state for every kit and checks the
+skin's text colour against what was painted: at least 3:1, and 1.8:1 for
+disabled parts.
 
 Run the gallery with `cd packages/flutter_kit_core/example && flutter run`.
 
@@ -92,8 +126,9 @@ These keep sibling kits consistent so an app can swap one for another.
 8. **Original assets only.** Visuals are drawn in code; no copied icons,
    bitmaps or proprietary fonts.
 9. **Every widget has a widget test**, and every kit has a gallery app.
-   Each kit may keep its own `analysis_options.yaml`; kits without one use
-   the shared root file.
+   Lints come from the one root `analysis_options.yaml` (flutter_lints plus
+   extra rules, some borrowed from very_good_analysis); example apps add a
+   small file that includes it and relaxes API docs.
 10. CI (`.github/workflows/ci.yaml`) checks formatting, analysis and tests.
 
 ## License

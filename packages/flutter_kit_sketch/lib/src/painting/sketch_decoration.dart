@@ -1,3 +1,7 @@
+/// @docImport 'package:flutter/widgets.dart';
+/// @docImport '../widgets/sketch_box.dart';
+library;
+
 import 'dart:math' as math;
 import 'dart:ui' show lerpDouble;
 

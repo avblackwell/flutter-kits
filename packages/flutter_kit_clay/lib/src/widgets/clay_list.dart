@@ -1,3 +1,6 @@
+/// @docImport 'clay_toggles.dart';
+library;
+
 import 'package:flutter/widgets.dart';
 
 import '../foundation/clay_pressable.dart';

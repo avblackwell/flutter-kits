@@ -598,6 +598,16 @@ class SkeuoSkin extends KitSkin {
         selected || hovered || pressed ? palette.engraving : c.muted,
       KitPart.tab => selected || hovered ? palette.engraving : c.muted,
       KitPart.tableHeader || KitPart.tableColumnHeader => c.muted,
+      // A selected row is washed with the highlighter; on the saddle's
+      // yellow that needs dark ink, on the ebony's blue the light engraving.
+      KitPart.tableRow when selected =>
+        Color.alphaBlend(
+                  palette.highlighter,
+                  palette.leather,
+                ).computeLuminance() >
+                0.3
+            ? palette.ink
+            : palette.engraving,
       // Debossed into wood or leather.
       KitPart.page ||
       KitPart.card ||

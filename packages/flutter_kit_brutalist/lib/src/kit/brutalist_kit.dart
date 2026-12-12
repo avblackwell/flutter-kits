@@ -20,16 +20,20 @@ abstract final class BrutalistKit {
   /// Black ink on warm off-white paper.
   ///
   /// A [radius] such as 8 gives the softer "neo" variant.
-  static KitThemeData light({String? fontFamily, double radius = 0}) =>
-      fromBrutalist(
-        BrutalistThemeData.light(fontFamily: fontFamily, radius: radius),
-      );
+  static KitThemeData light({
+    String? fontFamily = BrutalistThemeData.bundledFontFamily,
+    double radius = 0,
+  }) => fromBrutalist(
+    BrutalistThemeData.light(fontFamily: fontFamily, radius: radius),
+  );
 
   /// Near-white ink on charcoal paper. Tones stay loud with black text.
-  static KitThemeData dark({String? fontFamily, double radius = 0}) =>
-      fromBrutalist(
-        BrutalistThemeData.dark(fontFamily: fontFamily, radius: radius),
-      );
+  static KitThemeData dark({
+    String? fontFamily = BrutalistThemeData.bundledFontFamily,
+    double radius = 0,
+  }) => fromBrutalist(
+    BrutalistThemeData.dark(fontFamily: fontFamily, radius: radius),
+  );
 
   /// Builds a kit theme from any [BrutalistThemeData].
   static KitThemeData fromBrutalist(BrutalistThemeData b) {
@@ -424,9 +428,12 @@ class BrutalistSkin extends KitSkin {
       KitPart.scrollbarTrack ||
       KitPart.scrollbarThumb => _c.ink,
     };
-    return spec.has(WidgetState.disabled)
-        ? color.withValues(alpha: color.a * 0.55)
-        : color;
+    if (!spec.has(WidgetState.disabled)) return color;
+    // Disabled parts lose their tone fill for the muted one, so on-tone ink
+    // (always dark) would vanish on the dark theme's muted fill. Use the
+    // page ink instead; it reads on muted in both themes.
+    final Color base = color == _c.onTone ? _c.ink : color;
+    return base.withValues(alpha: base.a * 0.55);
   }
 
   @override

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_kit_core/flutter_kit_core.dart';
 
@@ -442,24 +444,26 @@ class _GalleryPageState extends State<GalleryPage> {
   }
 
   void _openDialog(BuildContext context) {
-    showKitDialog<void>(
-      context: context,
-      builder: (BuildContext context) => KitDialog(
-        title: 'Delete project?',
-        description:
-            'This removes the project and its files. You cannot undo this.',
-        actions: <Widget>[
-          KitButton(
-            onPressed: () => Navigator.pop(context),
-            label: 'Cancel',
-            variant: KitButtonVariant.outline,
-          ),
-          KitButton(
-            onPressed: () => Navigator.pop(context),
-            label: 'Delete',
-            variant: KitButtonVariant.destructive,
-          ),
-        ],
+    unawaited(
+      showKitDialog<void>(
+        context: context,
+        builder: (BuildContext context) => KitDialog(
+          title: 'Delete project?',
+          description:
+              'This removes the project and its files. You cannot undo this.',
+          actions: <Widget>[
+            KitButton(
+              onPressed: () => Navigator.pop(context),
+              label: 'Cancel',
+              variant: KitButtonVariant.outline,
+            ),
+            KitButton(
+              onPressed: () => Navigator.pop(context),
+              label: 'Delete',
+              variant: KitButtonVariant.destructive,
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -45,12 +45,7 @@ void main() {
       );
       expect(
         tester.getSemantics(find.bySemanticsLabel('Off')),
-        matchesSemantics(
-          label: 'Off',
-          isButton: true,
-          hasEnabledState: true,
-          hasTapAction: false,
-        ),
+        matchesSemantics(label: 'Off', isButton: true, hasEnabledState: true),
       );
       handle.dispose();
     });
@@ -88,7 +83,6 @@ void main() {
         matchesSemantics(
           label: 'Encrypt',
           hasCheckedState: true,
-          isChecked: false,
           hasEnabledState: true,
           isEnabled: true,
           hasTapAction: true,
@@ -150,7 +144,6 @@ void main() {
         matchesSemantics(
           label: 'Overclock',
           hasToggledState: true,
-          isToggled: false,
           hasEnabledState: true,
           isEnabled: true,
           hasTapAction: true,

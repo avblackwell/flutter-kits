@@ -160,7 +160,12 @@ class _GlyphPainter extends CustomPainter {
           px(cx + 1 - i, cy - 3 + i, 1, len);
         case Retro95Glyph.arrowRight:
           px(cx - 2 + i, cy - 3 + i, 1, len);
-        default:
+        case Retro95Glyph.close ||
+            Retro95Glyph.minimize ||
+            Retro95Glyph.maximize ||
+            Retro95Glyph.restore ||
+            Retro95Glyph.check ||
+            Retro95Glyph.help:
           break;
       }
     }

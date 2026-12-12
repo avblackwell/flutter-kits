@@ -225,7 +225,7 @@ class _Retro95ScrollbarState extends State<Retro95Scrollbar> {
           thumb = GestureDetector(
             onVerticalDragUpdate: _vertical ? drag : null,
             onHorizontalDragUpdate: _vertical ? null : drag,
-            child: const Retro95Bevel(style: Retro95BevelStyle.raised),
+            child: const Retro95Bevel(),
           );
         }
         return GestureDetector(

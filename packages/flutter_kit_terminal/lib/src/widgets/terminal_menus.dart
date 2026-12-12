@@ -279,10 +279,9 @@ class TerminalMenuBar extends StatelessWidget {
                             focusNode: node,
                             selected: isOpen,
                             onActivate: toggle,
-                            shortcuts: <ShortcutActivator, Intent>{
-                              const SingleActivator(
-                                LogicalKeyboardKey.arrowDown,
-                              ): const ActivateIntent(),
+                            shortcuts: const <ShortcutActivator, Intent>{
+                              SingleActivator(LogicalKeyboardKey.arrowDown):
+                                  ActivateIntent(),
                             },
                             builder:
                                 (
@@ -383,9 +382,8 @@ class TerminalDropdown<T> extends StatelessWidget {
             child: TerminalControl(
               focusNode: node,
               onActivate: onChanged == null ? null : toggle,
-              shortcuts: <ShortcutActivator, Intent>{
-                const SingleActivator(LogicalKeyboardKey.arrowDown):
-                    const ActivateIntent(),
+              shortcuts: const <ShortcutActivator, Intent>{
+                SingleActivator(LogicalKeyboardKey.arrowDown): ActivateIntent(),
               },
               builder: (BuildContext context, Set<WidgetState> states) {
                 final TerminalInk ink = TerminalInk.resolve(theme, states);

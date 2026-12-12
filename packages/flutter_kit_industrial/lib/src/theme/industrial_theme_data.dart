@@ -1,3 +1,6 @@
+/// @docImport 'industrial_theme.dart';
+library;
+
 import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/foundation.dart';
@@ -104,6 +107,16 @@ class IndustrialThemeData with Diagnosticable {
     titleStyle: _title(const Color(0xFF1C1F22)),
   );
 
+  /// The bundled condensed sans (Barlow Semi Condensed, SIL Open Font
+  /// License) used for labels, body text and titles.
+  static const String bundledFontFamily =
+      'packages/flutter_kit_industrial/BarlowSemiCondensed';
+
+  /// The bundled monospace family (Share Tech Mono, SIL Open Font License)
+  /// used for readouts.
+  static const String bundledMonoFontFamily =
+      'packages/flutter_kit_industrial/ShareTechMono';
+
   static const List<String> _monoFallback = <String>[
     'Roboto Mono',
     'SF Mono',
@@ -115,26 +128,33 @@ class IndustrialThemeData with Diagnosticable {
 
   static TextStyle _label(Color c) => TextStyle(
     color: c,
+    fontFamily: bundledFontFamily,
     fontSize: 11,
     height: 1.2,
     fontWeight: FontWeight.w700,
     letterSpacing: 1.3,
   );
 
-  static TextStyle _body(Color c) =>
-      TextStyle(color: c, fontSize: 14, height: 1.35);
+  static TextStyle _body(Color c) => TextStyle(
+    color: c,
+    fontFamily: bundledFontFamily,
+    fontSize: 14,
+    height: 1.35,
+  );
 
   static TextStyle _value(Color c) => TextStyle(
     color: c,
     fontSize: 20,
     height: 1.1,
     fontWeight: FontWeight.w600,
+    fontFamily: bundledMonoFontFamily,
     fontFamilyFallback: _monoFallback,
     fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
   );
 
   static TextStyle _title(Color c) => TextStyle(
     color: c,
+    fontFamily: bundledFontFamily,
     fontSize: 13,
     height: 1.2,
     fontWeight: FontWeight.w800,
