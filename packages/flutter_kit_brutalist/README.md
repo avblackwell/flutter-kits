@@ -10,6 +10,22 @@ slam down onto their own shadow when pressed.
 | --- | --- | --- |
 | ![](doc/screenshots/gallery_dark.png) | ![](doc/screenshots/menu.png) | ![](doc/screenshots/dialog.png) |
 
+## Use it as a theme for the shared widgets
+
+`BrutalistKit` paints the shared `Kit*` widgets from `flutter_kit_core`.
+Swapping it for any other kit changes only the paint; sizes and spacing
+stay put.
+
+```dart
+KitApp(theme: BrutalistKit.light(), home: const MyHome());
+// Also: BrutalistKit.dark(), BrutalistKit.light(radius: 8),
+// or BrutalistKit.fromBrutalist(myBrutalistThemeData).
+```
+
+Under the shared widgets, hover pushes a control's hard shadow further out
+and a press flattens it, without moving the box. The `Brutal*` widgets below
+remain available as kit-only extras.
+
 ## Highlights
 
 - **No Material or Cupertino dependency.** Everything is built on

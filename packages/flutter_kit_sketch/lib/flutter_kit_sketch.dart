@@ -1,10 +1,13 @@
 /// A hand-drawn sketch UI kit for Flutter.
 ///
 /// Wrap your app in a [SketchScope] (or [AnimatedSketchTheme]) and use the
-/// `Sketch*` widgets. Everything is drawn in code with seeded wobble, so
+/// `Sketch*` widgets. To paint the shared `Kit*` widgets of
+/// `flutter_kit_core` in the sketch style instead, pass [SketchKit.paper] or
+/// [SketchKit.chalkboard] to `KitApp`. Everything is drawn in code with seeded wobble, so
 /// outlines look hand-made but stay stable between frames.
 library;
 
+export 'src/kit/sketch_kit.dart';
 export 'src/painting/sketch_decoration.dart';
 export 'src/painting/sketcher.dart';
 export 'src/theme/sketch_theme.dart';

@@ -13,6 +13,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_kit_core:
+    path: ../flutter_kit_core
 
 dev_dependencies:
   flutter_test:

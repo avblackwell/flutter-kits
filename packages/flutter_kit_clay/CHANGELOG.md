@@ -1,3 +1,8 @@
+## Unreleased
+
+* Kit theme for the shared `flutter_kit_core` widgets: `ClayKit.light()`,
+  `ClayKit.dark()` and `ClayKit.fromSeed()`. Depends on `flutter_kit_core`.
+
 ## 0.1.0
 
 * First release: `ClayDecoration`, `ClaySurface`, theming (`ClayTheme`,
