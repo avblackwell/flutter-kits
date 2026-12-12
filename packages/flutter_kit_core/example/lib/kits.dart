@@ -1,5 +1,6 @@
 import 'package:flutter_kit_core/flutter_kit_core.dart';
 import 'package:flutter_kit_glass/flutter_kit_glass.dart';
+import 'package:flutter_kit_glossy/flutter_kit_glossy.dart';
 import 'package:flutter_kit_retro95/flutter_kit_retro95.dart';
 import 'package:flutter_kit_terminal/flutter_kit_terminal.dart';
 
@@ -27,7 +28,13 @@ enum GalleryKit {
   terminal('Terminal'),
 
   /// An amber-phosphor terminal.
-  terminalAmber('Terminal amber');
+  terminalAmber('Terminal amber'),
+
+  /// Candy gel and brushed metal.
+  glossy('Glossy'),
+
+  /// Candy gel and brushed metal, dark.
+  glossyDark('Glossy dark');
 
   const GalleryKit(this.label);
 
@@ -44,5 +51,7 @@ enum GalleryKit {
     GalleryKit.glassDark => GlassKit.dark(),
     GalleryKit.terminal => TerminalKit.green(),
     GalleryKit.terminalAmber => TerminalKit.amber(),
+    GalleryKit.glossy => GlossyKit.light(),
+    GalleryKit.glossyDark => GlossyKit.dark(),
   };
 }

@@ -1,10 +1,13 @@
 /// A glossy 2000s-style UI kit for Flutter: candy-gel buttons, reflections,
 /// soft drop shadows and brushed metal panels, drawn entirely in code.
 ///
-/// Wrap your app in a [GlossyTheme] and use the `Glossy*` widgets. The kit
-/// depends only on `package:flutter/widgets.dart`.
+/// Use [GlossyKit] as the theme of the shared `Kit*` widgets from
+/// `flutter_kit_core`, so switching kits is a theme change. The original
+/// `Glossy*` widgets, wrapped in a [GlossyTheme], remain as optional extras.
+/// The kit depends only on `package:flutter/widgets.dart`.
 library;
 
+export 'src/kit/glossy_kit.dart';
 export 'src/painting/brushed_metal_painter.dart';
 export 'src/painting/gel_painter.dart';
 export 'src/painting/glyphs.dart';
