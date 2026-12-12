@@ -5,6 +5,7 @@ import 'package:flutter_kit_cyberpunk/flutter_kit_cyberpunk.dart';
 import 'package:flutter_kit_eink/flutter_kit_eink.dart';
 import 'package:flutter_kit_glass/flutter_kit_glass.dart';
 import 'package:flutter_kit_glossy/flutter_kit_glossy.dart';
+import 'package:flutter_kit_industrial/flutter_kit_industrial.dart';
 import 'package:flutter_kit_monochrome/flutter_kit_monochrome.dart';
 import 'package:flutter_kit_pixel/flutter_kit_pixel.dart';
 import 'package:flutter_kit_retro95/flutter_kit_retro95.dart';
@@ -76,7 +77,13 @@ enum GalleryKit {
   clay('Clay'),
 
   /// Soft clay, dark.
-  clayDark('Clay dark');
+  clayDark('Clay dark'),
+
+  /// The dark industrial control room.
+  industrial('Industrial'),
+
+  /// The light industrial cabinet.
+  industrialLight('Industrial light');
 
   const GalleryKit(this.label);
 
@@ -107,5 +114,7 @@ enum GalleryKit {
     GalleryKit.cyberpunkAcid => CyberKit.acid(),
     GalleryKit.clay => ClayKit.light(),
     GalleryKit.clayDark => ClayKit.dark(),
+    GalleryKit.industrial => IndustrialKit.dark(),
+    GalleryKit.industrialLight => IndustrialKit.light(),
   };
 }
